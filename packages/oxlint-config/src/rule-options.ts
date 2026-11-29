@@ -58,6 +58,7 @@ declare module 'oxlint' {
     'zod/no-coerce-boolean'?: AllowWarnDeny;
     'zod/no-conflicting-checks'?: RuleWithOptions<NoConflictingChecksOptions>;
     'zod/no-duplicate-schema-methods'?: AllowWarnDeny;
+    'zod/no-duplicate-union-members'?: AllowWarnDeny;
     'zod/no-dynamic-schema-value'?: AllowWarnDeny;
     'zod/no-empty-custom-schema'?: AllowWarnDeny;
     'zod/no-function-scoped-schema'?: AllowWarnDeny;
