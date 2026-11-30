@@ -1,3 +1,11 @@
+## @2digits/eslint-config@5.13.5
+
+### Update the ESLint plugins
+
+Updated ESLint React to 5.30.7, the JSDoc plugin to 65.6.1, the Zod plugin to 5.4.0, the TOML plugin to 1.5.1, the YAML
+plugin to 3.10.1, `jsonc-eslint-parser` to 3.3.2 and `eslint-config-prettier` to 10.1.9. The Zod plugin's new
+`zod/no-duplicate-union-members` rule is enabled as an error, like in the Oxlint config.
+
 ## @2digits/eslint-config@5.13.4
 
 ### Update the ESLint plugins

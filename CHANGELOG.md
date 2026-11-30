@@ -1,3 +1,10 @@
+## @2digits/config-monorepo@0.1.27
+
+### Update the workspace tooling
+
+- Updated `eslint` to `10.16.0`, `knip` to `6.49.0`, `pkg-pr-new` to `0.0.95` and `renovate` to `45.4.0`
+- Updated `@effect/vitest` to `4.1.7`
+
 ## @2digits/config-monorepo@0.1.26
 
 ### Update the workspace tooling

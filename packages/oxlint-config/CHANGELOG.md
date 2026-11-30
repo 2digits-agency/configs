@@ -1,3 +1,17 @@
+## @2digits/oxlint-config@3.6.0
+
+### Add the opt-in `no-non-ascii` rule
+
+- Enable `2digits/no-non-ascii` to report literal symbols and emoji in code, comments, strings, and JSX, including the middle dot, bullets and ellipsis. Its message steers towards real UI components instead of text glyphs for icons, controls, separators, and indicators.
+- Letters with accents, currency signs, and other punctuation are allowed.
+- The rule is off by default, so the default lint policy is unchanged.
+
+### Update `oxlint-tsgolint` and the Zod plugin
+
+Updated `oxlint-tsgolint` to 7.0.2009 and `eslint-plugin-zod` to 5.4.0. Its new `zod/no-duplicate-union-members` rule is
+enabled as an error, so repeated members in `z.union()`, `z.discriminatedUnion()`, `z.enum()` and `z.literal()` are
+reported.
+
 ## @2digits/oxlint-config@3.5.1
 
 ### Update Oxfmt and Oxlint
