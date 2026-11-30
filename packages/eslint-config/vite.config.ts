@@ -1,11 +1,13 @@
 import { writeFile } from 'node:fs/promises';
 
+import blacksmith from '@useblacksmith/vitest';
 import { composer } from 'eslint-flat-config-utils';
 import { flatConfigsToRulesDTS } from 'eslint-typegen/core';
 import { builtinRules } from 'eslint/use-at-your-own-risk';
 import { defineConfig } from 'vite-plus';
 
 export default defineConfig({
+  plugins: [blacksmith({ runAllTests: !process.env.CI })],
   pack: {
     entry: ['src/index.ts'],
     dts: {

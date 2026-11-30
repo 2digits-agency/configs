@@ -1,6 +1,15 @@
 {
   "globalDependencies": ["pnpm-lock.yaml"],
-  "globalPassThroughEnv": ["FORCE_COLOR", "COREPACK_HOME", "ENABLE_EXPERIMENTAL_COREPACK"],
+  "globalPassThroughEnv": [
+    "FORCE_COLOR",
+    "COREPACK_HOME",
+    "ENABLE_EXPERIMENTAL_COREPACK",
+    "CI",
+    "ACTIONS_RESULTS_URL",
+    "ACTIONS_CACHE_MODE",
+    "GITHUB_REPOSITORY",
+    "GITHUB_WORKFLOW_REF"
+  ],
   "ui": "tui",
   "tasks": {
     "topo": {
