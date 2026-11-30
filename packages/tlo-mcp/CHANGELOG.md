@@ -1,3 +1,9 @@
+## @2digits/tlo-mcp@2.7.1
+
+### Update `effect` to 4.1.7
+
+The package now builds on `effect` 4.1.7 and `@effect/platform-node` 4.1.7.
+
 ## @2digits/tlo-mcp@2.7.0
 
 ### Update `effect` to 4.1.6

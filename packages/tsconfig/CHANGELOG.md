@@ -1,3 +1,12 @@
+## @2digits/tsconfig@1.2.14
+
+### Update `@effect/tsgo` to 0.74.1 and enable `sqlTaggedRowTypeToSqlSchema`
+
+The Effect config now expects `@effect/tsgo` 0.74.1 and reports the new `sqlTaggedRowTypeToSqlSchema` diagnostic as an
+error. It flags Effect's `sql` tagged template when it is given an explicit row type, such as ``sql<UserRow>`SELECT …` ``,
+because that type is only asserted. Use `SqlSchema` (`findAll`, `findOne`, `findOneOption`, `findNonEmpty` or `void`)
+with a `Result` Schema instead, so rows are decoded at runtime.
+
 ## @2digits/tsconfig@1.2.13
 
 ### Update `@effect/tsgo` to 0.73.7
