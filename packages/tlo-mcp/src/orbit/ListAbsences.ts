@@ -13,7 +13,7 @@ export class Absence extends Schema.Class<Absence, { readonly brand: unique symb
   note: Schema.String.pipe(Schema.optionalKey),
 }) {}
 
-// `s`: free text can contain a bare LF inside Orbit's CRLF-delimited lines.
+// The `s` flag: free text can contain a bare LF inside Orbit's CRLF-delimited lines.
 const AbsenceLine = Line(
   /^- (?<date>\S+) \| .+? \| (?<type>(?:(?! \| ).)+) (?<minutes>\d+h\d*) \| (?<state>[A-Z]+)(?: approval)?(?: — (?<note>.+?))? {2}\(api_id: (?<id>[A-Z0-9]{15})\)$/s,
   {
