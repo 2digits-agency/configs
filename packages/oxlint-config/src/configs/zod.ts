@@ -26,6 +26,7 @@ export function zod(options: OptionsOverrides = {}): Array<FlatConfigItem> {
           { checkConfusingCases: true, checkImpossibleCases: true, checkInapplicableChecks: true },
         ],
         'zod/no-duplicate-schema-methods': 'error',
+        'zod/no-duplicate-union-members': 'error',
         'zod/no-dynamic-schema-value': 'error',
         'zod/no-empty-custom-schema': 'error',
         'zod/no-function-scoped-schema': 'error',

@@ -10162,6 +10162,11 @@ Backward pagination arguments
    */
   'zod/no-duplicate-schema-methods'?: Linter.RuleEntry<[]>
   /**
+   * Disallow repeated members in `z.union()`, `z.discriminatedUnion()`, `z.enum()` and `z.literal()`
+   * @see https://github.com/marcalexiei/eslint-zod/blob/HEAD/plugins/eslint-plugin-zod/docs/rules/no-duplicate-union-members.md
+   */
+  'zod/no-duplicate-union-members'?: Linter.RuleEntry<[]>
+  /**
    * Disallow non-static values passed as arguments in a Zod schema expression
    * @see https://github.com/marcalexiei/eslint-zod/blob/HEAD/plugins/eslint-plugin-zod/docs/rules/no-dynamic-schema-value.md
    */
