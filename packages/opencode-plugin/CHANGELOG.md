@@ -1,3 +1,9 @@
+## @2digits/opencode-plugin@0.2.63
+
+### Update `posthog-node` to 6.2.1
+
+The plugin now sends its events with `posthog-node` 6.2.1.
+
 ## @2digits/opencode-plugin@0.2.62
 
 ### Update `posthog-node` to 6.2.0

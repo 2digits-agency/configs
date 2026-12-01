@@ -1,3 +1,10 @@
+## @2digits/config-monorepo@0.1.28
+
+### Update the workspace tooling
+
+- Updated Node.js to `26.14.0` and pnpm to `12.25.1`
+- Updated `renovate` to `45.6.5` and `vitest` to `5.1.2`
+
 ## @2digits/config-monorepo@0.1.27
 
 ### Update the workspace tooling

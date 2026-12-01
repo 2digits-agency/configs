@@ -1,3 +1,10 @@
+## @2digits/eslint-config@5.13.6
+
+### Update the JSDoc plugin and require Node.js 26.14.0
+
+Updated the JSDoc plugin to 65.6.2 and `tailwind-csstree` to 0.4.3. The package's `engines` field and the Node.js
+version the `n` plugin checks against are now 26.14.0.
+
 ## @2digits/eslint-config@5.13.5
 
 ### Update the ESLint plugins
