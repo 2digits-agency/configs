@@ -87,6 +87,22 @@ export const propertyName = Match.type<ESTree.ObjectProperty | ESTree.TSProperty
   Match.orElse(() => Opt.none<string>()),
 );
 
+const dataProperty = Match.type<ESTree.ObjectExpression['properties'][number]>().pipe(
+  Match.when({ type: 'Property', method: false, kind: 'init' }, Opt.some<ESTree.ObjectProperty>),
+  Match.orElse(() => Opt.none<ESTree.ObjectProperty>()),
+);
+
+/**
+ * A `key: value` or shorthand property, including computed keys; spreads, methods and accessors are none.
+ *
+ * @param property Object literal member.
+ */
+export function isDataProperty(
+  property: ESTree.ObjectExpression['properties'][number],
+): property is ESTree.ObjectProperty {
+  return Opt.isSome(dataProperty(property));
+}
+
 /**
  * A `key: value` or shorthand property; spreads, methods, accessors and computed keys are none.
  *
@@ -104,7 +120,7 @@ export const objectProperty = Fn.dual<
   Arr.findFirst(
     node.properties,
     (property): property is ESTree.ObjectProperty =>
-      property.type === 'Property' && Opt.contains(propertyName(property), name),
+      isDataProperty(property) && Opt.contains(propertyName(property), name),
   ),
 );
 
