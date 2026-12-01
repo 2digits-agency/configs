@@ -37,6 +37,10 @@ new RuleTester({ languageOptions: { parserOptions: { lang: 'ts' }, sourceType: '
         code: `${header}\nexport class Status extends Domain.View('Status', { ...shared, from: [DailyImport] }) {}`,
         errors: [{ messageId: 'missing' }],
       },
+      {
+        code: `${header}\nexport class Status extends Domain.View('Status', { version() {} }) {}`,
+        errors: [{ messageId: 'missing' }],
+      },
     ],
   },
 );

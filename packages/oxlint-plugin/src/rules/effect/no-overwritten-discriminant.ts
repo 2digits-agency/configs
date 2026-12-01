@@ -3,7 +3,7 @@ import * as Arr from 'effect/Array';
 import * as Effect from 'effect/Effect';
 import * as Opt from 'effect/Option';
 
-import { propertyName } from '../../internal/ast';
+import { isDataProperty, propertyName } from '../../internal/ast';
 import { ruleMeta } from '../../internal/meta';
 
 export const noOverwrittenDiscriminant = Rule.define({
@@ -21,7 +21,7 @@ export const noOverwrittenDiscriminant = Rule.define({
       Arr.findFirstWithIndex(
         node.properties,
         (property): property is ESTree.ObjectProperty =>
-          property.type === 'Property' && Opt.contains(propertyName(property), '_tag'),
+          isDataProperty(property) && Opt.contains(propertyName(property), '_tag'),
       ).pipe(
         Opt.filter(([, index]) =>
           Arr.some(Arr.drop(node.properties, index + 1), (later) => later.type === 'SpreadElement'),
