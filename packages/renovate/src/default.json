@@ -16,9 +16,14 @@
   "updateNotScheduled": false,
   "packageRules": [
     { "groupName": "2DIGITS Configs", "matchPackageNames": ["/^@2digits//"] },
+    { "groupName": "AI SDK", "matchPackageNames": ["ai", "/^@ai-sdk//"] },
     { "groupName": "Better Auth", "matchPackageNames": ["better-auth", "/^@better-auth//"] },
+    { "groupName": "Cloudflare", "matchPackageNames": ["wrangler", "miniflare", "/^@cloudflare//"] },
+    { "groupName": "Drizzle", "matchPackageNames": ["/^drizzle-/", "eslint-plugin-drizzle"] },
     { "groupName": "ESLint React", "matchPackageNames": ["/^@eslint-react//"] },
     { "groupName": "Effect", "matchPackageNames": ["effect", "/^@effect//"] },
+    { "groupName": "Effect Machine", "matchPackageNames": ["/^@typeonce/.*effect-machine/"] },
+    { "groupName": "Fallow", "matchPackageNames": ["fallow", "fallow-rs/fallow"] },
     { "groupName": "Hey API", "matchPackageNames": ["/^@hey-api//"] },
     { "groupName": "Notificare", "matchPackageNames": ["/^react-native-notificare/"] },
     { "groupName": "Orval", "matchPackageNames": ["orval", "/^@orval//"] },
@@ -29,7 +34,13 @@
     { "groupName": "T3 env", "matchPackageNames": ["/^@t3-oss/env-/"] },
     { "groupName": "Tanstack DB", "matchSourceUrls": ["https://github.com/tanstack/db"] },
     { "groupName": "Tanstack Pacer", "matchSourceUrls": ["https://github.com/tanstack/pacer"] },
+    {
+      "groupName": "TypeScript",
+      "matchPackageNames": ["typescript", "@typescript/native-preview", "tsrs", "oxlint-tsgolint"]
+    },
     { "groupName": "Unified & Rehype", "matchPackageNames": ["unified", "/^rehype-/"] },
+    { "groupName": "e2e", "matchPackageNames": ["e2e", "/^@e2e-dev//"] },
+    { "groupName": "evlog", "matchPackageNames": ["evlog", "/^@evlog//"] },
     { "groupName": "nativewind", "matchPackageNames": ["nativewind", "react-native-css-interop", "react-native-css"] },
     { "groupName": "next-intl", "matchSourceUrls": ["https://github.com/amannn/next-intl"] },
     { "groupName": "oRPC", "matchSourceUrls": ["https://github.com/unnoq/orpc", "https://github.com/middleapi/orpc"] },
