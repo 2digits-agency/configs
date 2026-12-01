@@ -1,28 +1,22 @@
 core:changelogs:
-  - content: "---\npackages:\n  \"@2digits/config-monorepo\":\n    type: patch\n---\n\n### Update the workspace tooling\n\n- Updated `eslint` to `10.16.0`, `knip` to `6.49.0`, `pkg-pr-new` to `0.0.95` and `renovate` to `45.4.0`\n- Updated `@effect/vitest` to `4.1.7`\n"
-    filename: 2026-11-29-c11801b5.md
+  - content: "---\npackages:\n  \"@2digits/config-monorepo\":\n    type: patch\n---\n\n### Update the workspace tooling\n\n- Updated Node.js to `26.14.0` and pnpm to `12.25.1`\n- Updated `renovate` to `45.6.5` and `vitest` to `5.1.2`\n"
+    filename: 2026-12-01-71c4a8e6.md
     v: 0.0.0
-  - content: "---\npackages:\n  \"@2digits/eslint-config\":\n    type: patch\n---\n\n### Update the ESLint plugins\n\nUpdated ESLint React to 5.30.7, the JSDoc plugin to 65.6.1, the Zod plugin to 5.4.0, the TOML plugin to 1.5.1, the YAML\nplugin to 3.10.1, `jsonc-eslint-parser` to 3.3.2 and `eslint-config-prettier` to 10.1.9. The Zod plugin's new\n`zod/no-duplicate-union-members` rule is enabled as an error, like in the Oxlint config.\n"
-    filename: 2026-11-29-204a816b.md
+  - content: "---\npackages:\n  \"@2digits/eslint-config\":\n    type: patch\n---\n\n### Update the JSDoc plugin and require Node.js 26.14.0\n\nUpdated the JSDoc plugin to 65.6.2 and `tailwind-csstree` to 0.4.3. The package's `engines` field and the Node.js\nversion the `n` plugin checks against are now 26.14.0.\n"
+    filename: 2026-12-01-5a1c9e02.md
     v: 0.0.0
-  - content: "---\npackages:\n  \"@2digits/opencode-plugin\":\n    type: patch\n---\n\n### Update `posthog-node` to 6.2.0\n\nThe plugin now sends its events with `posthog-node` 6.2.0.\n"
-    filename: 2026-11-29-fca161e1.md
+  - content: "---\npackages:\n  \"@2digits/opencode-plugin\":\n    type: patch\n---\n\n### Update `posthog-node` to 6.2.1\n\nThe plugin now sends its events with `posthog-node` 6.2.1.\n"
+    filename: 2026-12-01-0f6b93d5.md
     v: 0.0.0
-  - content: "---\npackages:\n  npm:@2digits/oxlint-plugin:\n    type: minor\n  npm:@2digits/oxlint-config:\n    type: minor\n---\n\n### Add the opt-in `no-non-ascii` rule\n\n- Enable `2digits/no-non-ascii` to report literal symbols and emoji in code, comments, strings, and JSX, including the middle dot, bullets and ellipsis. Its message steers towards real UI components instead of text glyphs for icons, controls, separators, and indicators.\n- Letters with accents, currency signs, and other punctuation are allowed.\n- The rule is off by default, so the default lint policy is unchanged.\n"
-    filename: 2026-11-25-0ebfa5.md
+  - content: "---\npackages:\n  \"@2digits/oxlint-config\":\n    type: patch\n  \"@2digits/oxfmt-config\":\n    type: patch\n---\n\n### Update Oxlint to 1.96.0 and Oxfmt to 0.81.0\n\nThe configs now target `oxlint` 1.96.0 and `oxfmt` 0.81.0.\n"
+    filename: 2026-12-01-b37d40f1.md
     v: 0.0.0
-  - content: "---\npackages:\n  \"@2digits/oxlint-config\":\n    type: patch\n---\n\n### Update `oxlint-tsgolint` and the Zod plugin\n\nUpdated `oxlint-tsgolint` to 7.0.2009 and `eslint-plugin-zod` to 5.4.0. Its new `zod/no-duplicate-union-members` rule is\nenabled as an error, so repeated members in `z.union()`, `z.discriminatedUnion()`, `z.enum()` and `z.literal()` are\nreported.\n"
-    filename: 2026-11-29-3e0a403d.md
-    v: 0.0.0
-  - content: "---\npackages:\n  \"@2digits/oxlint-plugin\":\n    type: patch\n  \"@2digits/tlo-mcp\":\n    type: patch\n---\n\n### Update `effect` to 4.1.7\n\nThe package now builds on `effect` 4.1.7 and `@effect/platform-node` 4.1.7.\n"
-    filename: 2026-11-29-87d9fff5.md
-    v: 0.0.0
-  - content: "---\npackages:\n  \"@2digits/tsconfig\":\n    type: patch\n---\n\n### Update `@effect/tsgo` to 0.74.1 and enable `sqlTaggedRowTypeToSqlSchema`\n\nThe Effect config now expects `@effect/tsgo` 0.74.1 and reports the new `sqlTaggedRowTypeToSqlSchema` diagnostic as an\nerror. It flags Effect's `sql` tagged template when it is given an explicit row type, such as ``sql<UserRow>`SELECT …` ``,\nbecause that type is only asserted. Use `SqlSchema` (`findAll`, `findOne`, `findOneOption`, `findNonEmpty` or `void`)\nwith a `Result` Schema instead, so rows are decoded at runtime.\n"
-    filename: 2026-11-29-56598223.md
+  - content: "---\npackages:\n  \"@2digits/oxlint-plugin\":\n    type: patch\n---\n\n### Ignore methods and accessors named like data properties\n\n`effect/no-manual-tagged-construction`, `effect/no-overwritten-discriminant` and the Alchemy rules that read object\nproperties, such as `alchemy-domain-require-view-version`, now only count `key: value` and shorthand properties. A method\nor getter named `_tag` or `version` no longer counts as that property. The plugin also builds on `@oxlint/plugins`\n1.96.0.\n"
+    filename: 2026-12-01-e8d24c7a.md
     v: 0.0.0
 core:packages:
   - changelogIds:
-      - 2026-11-29-c11801b5.md
+      - 2026-12-01-71c4a8e6.md
     id: npm:@2digits/config-monorepo
     updated: true
   - id: npm:@2digits/cli
@@ -30,39 +24,35 @@ core:packages:
   - id: npm:@2digits/constants
     updated: false
   - changelogIds:
-      - 2026-11-29-204a816b.md
+      - 2026-12-01-5a1c9e02.md
     id: npm:@2digits/eslint-config
     updated: true
   - id: npm:@2digits/eslint-plugin
     updated: false
   - changelogIds:
-      - 2026-11-29-fca161e1.md
+      - 2026-12-01-0f6b93d5.md
     id: npm:@2digits/opencode-plugin
     updated: true
-  - id: npm:@2digits/oxfmt-config
-    updated: false
   - changelogIds:
-      - 2026-11-25-0ebfa5.md
-      - 2026-11-29-3e0a403d.md
+      - 2026-12-01-b37d40f1.md
+    id: npm:@2digits/oxfmt-config
+    updated: true
+  - changelogIds:
+      - 2026-12-01-b37d40f1.md
     id: npm:@2digits/oxlint-config
     updated: true
   - changelogIds:
-      - 2026-11-25-0ebfa5.md
-      - 2026-11-29-87d9fff5.md
+      - 2026-12-01-e8d24c7a.md
     id: npm:@2digits/oxlint-plugin
     updated: true
   - id: npm:@2digits/prettier-config
     updated: false
   - id: npm:@2digits/renovate-config
     updated: false
-  - changelogIds:
-      - 2026-11-29-87d9fff5.md
-    id: npm:@2digits/tlo-mcp
-    updated: true
-  - changelogIds:
-      - 2026-11-29-56598223.md
-    id: npm:@2digits/tsconfig
-    updated: true
+  - id: npm:@2digits/tlo-mcp
+    updated: false
+  - id: npm:@2digits/tsconfig
+    updated: false
 npm:packages:
   - id: npm:@2digits/config-monorepo
   - id: npm:@2digits/cli

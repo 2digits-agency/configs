@@ -1,3 +1,9 @@
+## @2digits/oxlint-config@3.6.1
+
+### Update Oxlint to 1.96.0 and Oxfmt to 0.81.0
+
+The configs now target `oxlint` 1.96.0 and `oxfmt` 0.81.0.
+
 ## @2digits/oxlint-config@3.6.0
 
 ### Add the opt-in `no-non-ascii` rule

@@ -1,3 +1,12 @@
+## @2digits/oxlint-plugin@0.15.1
+
+### Ignore methods and accessors named like data properties
+
+`effect/no-manual-tagged-construction`, `effect/no-overwritten-discriminant` and the Alchemy rules that read object
+properties, such as `alchemy-domain-require-view-version`, now only count `key: value` and shorthand properties. A method
+or getter named `_tag` or `version` no longer counts as that property. The plugin also builds on `@oxlint/plugins`
+1.96.0.
+
 ## @2digits/oxlint-plugin@0.15.0
 
 ### Add the opt-in `no-non-ascii` rule
