@@ -52,7 +52,7 @@ const BOARD_LIMIT = 100;
 
 export const GetBoardContext = Tool.make('GetBoardContext', {
   description:
-    'Read-only view of one todo board in one call: its columns in order (api_ids for MoveTodo, done flag) with their cards, each with due date, owner and, unless details is false, description, checklist progress and linked tasks. Pass the board api_id or a name that matches exactly one board. Use Orbit write tools (MoveTodo, AddMessage) for changes.',
+    'Read-only view of one todo board in one call: its columns in order (api_ids for MoveTodo, done flag) with their cards, each with due date, owner and, unless details is false, description, checklist progress and linked tasks. Pass the board api_id or a name that matches exactly one board. Use Orbit write tools (CreateTodo, UpdateTodo, MoveTodo, LinkTodo, AddMessage) for changes.',
   parameters: Schema.Struct({
     board: Schema.String.annotate({ description: 'Board api_id, or (part of) its name' }),
     includeDone: Schema.Boolean.annotate({ description: 'Include done cards (default false)' }).pipe(

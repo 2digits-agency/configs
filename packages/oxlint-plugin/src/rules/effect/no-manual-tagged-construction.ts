@@ -3,7 +3,7 @@ import * as Arr from 'effect/Array';
 import * as Effect from 'effect/Effect';
 import * as Opt from 'effect/Option';
 
-import { isStringLiteral, propertyName } from '../../internal/ast';
+import { isDataProperty, isStringLiteral, propertyName } from '../../internal/ast';
 import { ruleMeta } from '../../internal/meta';
 import { isMatchPatternObject } from './internal/tagged-values';
 
@@ -31,7 +31,7 @@ export const noManualTaggedConstruction = Rule.define({
             Arr.findFirst(
               node.properties,
               (property) =>
-                property.type === 'Property' &&
+                isDataProperty(property) &&
                 Opt.contains(propertyName(property), '_tag') &&
                 isStringLiteral(property.value),
             ),

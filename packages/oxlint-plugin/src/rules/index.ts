@@ -1,7 +1,11 @@
+import { alchemyDomainApiExplicitMembers } from './alchemy/alchemy-domain-api-explicit-members';
 import { alchemyDomainBlockFileName } from './alchemy/alchemy-domain-block-file-name';
+import { alchemyDomainEventName } from './alchemy/alchemy-domain-event-name';
 import { alchemyDomainPureDecide } from './alchemy/alchemy-domain-pure-decide';
 import { alchemyDomainPureImports } from './alchemy/alchemy-domain-pure-imports';
+import { alchemyDomainRequireDescription } from './alchemy/alchemy-domain-require-description';
 import { alchemyDomainRequireViewVersion } from './alchemy/alchemy-domain-require-view-version';
+import { alchemyDomainStackProviders } from './alchemy/alchemy-domain-stack-providers';
 import { alchemyDomainTotalHandlers } from './alchemy/alchemy-domain-total-handlers';
 import { alchemyNoCloudflareInitFinalizer } from './alchemy/alchemy-no-cloudflare-init-finalizer';
 import { alchemyNoDeprecatedDockerConstraints } from './alchemy/alchemy-no-deprecated-docker-constraints';
@@ -60,6 +64,7 @@ import { preferEffectDuration } from './effect/prefer-effect-duration';
 import { preferEffectDurationConstants } from './effect/prefer-effect-duration-constants';
 import { preferEffectDurationTypes } from './effect/prefer-effect-duration-types';
 import { preferEffectEncoding } from './effect/prefer-effect-encoding';
+import { preferEffectExactNumbers } from './effect/prefer-effect-exact-numbers';
 import { preferEffectFileSystem } from './effect/prefer-effect-filesystem';
 import { preferEffectFilter } from './effect/prefer-effect-filter';
 import { preferEffectFormatParser } from './effect/prefer-effect-format-parser';
@@ -72,9 +77,11 @@ import { preferEffectMatchStatus } from './effect/prefer-effect-match-status';
 import { preferEffectNdjson } from './effect/prefer-effect-ndjson';
 import { preferEffectNetAddress } from './effect/prefer-effect-net-address';
 import { preferEffectNumber } from './effect/prefer-effect-number';
+import { preferEffectPassword } from './effect/prefer-effect-password';
 import { preferEffectPath } from './effect/prefer-effect-path';
 import { preferEffectPredicate } from './effect/prefer-effect-predicate';
 import { preferEffectSse } from './effect/prefer-effect-sse';
+import { preferEffectTextDiff } from './effect/prefer-effect-text-diff';
 import { preferEffectUrl } from './effect/prefer-effect-url';
 import { preferEffectUrlParams } from './effect/prefer-effect-url-params';
 import { preferEffectUserDirectories } from './effect/prefer-effect-user-directories';
@@ -86,6 +93,7 @@ import { preferUninterruptible } from './effect/prefer-uninterruptible';
 import { preferWithSpan } from './effect/prefer-with-span';
 import { preferYieldNow } from './effect/prefer-yield-now';
 import { preserveCaughtError } from './effect/preserve-caught-error';
+import { requireBigDecimalMoney } from './effect/require-big-decimal-money';
 import { requireDualTypeArguments } from './effect/require-dual-type-arguments';
 import { requireSchemaClassBrand } from './effect/require-schema-class-brand';
 import { requireTryPromiseAbortSignal } from './effect/require-try-promise-abort-signal';
@@ -94,6 +102,7 @@ import { noConstantThunk } from './functions/no-constant-thunk';
 import { noForwardingLambda } from './functions/no-forwarding-lambda';
 import { noSingleUsePrivateFunction } from './functions/no-single-use-private-function';
 import { noTrivialWrapper } from './functions/no-trivial-wrapper';
+import { noNonAscii } from './no-non-ascii';
 import { noUtcIsoSlicing } from './no-utc-iso-slicing';
 import { paddingLineBetweenStatements } from './padding-line-between-statements';
 import { noBrowserApiInRender } from './react/no-browser-api-in-render';
@@ -106,6 +115,10 @@ export const rules = {
   'alchemy-domain-pure-imports': alchemyDomainPureImports,
   'alchemy-domain-require-view-version': alchemyDomainRequireViewVersion,
   'alchemy-domain-total-handlers': alchemyDomainTotalHandlers,
+  'alchemy-domain-api-explicit-members': alchemyDomainApiExplicitMembers,
+  'alchemy-domain-event-name': alchemyDomainEventName,
+  'alchemy-domain-require-description': alchemyDomainRequireDescription,
+  'alchemy-domain-stack-providers': alchemyDomainStackProviders,
   'alchemy-no-cloudflare-init-finalizer': alchemyNoCloudflareInitFinalizer,
   'alchemy-no-deprecated-docker-constraints': alchemyNoDeprecatedDockerConstraints,
   'alchemy-no-deprecated-resource': alchemyNoDeprecatedResource,
@@ -146,6 +159,7 @@ export const rules = {
   'no-manual-tagged-type': noManualTaggedType,
   'no-millis-arithmetic': noMillisArithmetic,
   'no-multi-shot-effect-callback': noMultiShotEffectCallback,
+  'no-non-ascii': noNonAscii,
   'no-non-json-schema-annotation': noNonJsonSchemaAnnotation,
   'no-option-of-service': noOptionOfService,
   'no-overwritten-discriminant': noOverwrittenDiscriminant,
@@ -171,6 +185,7 @@ export const rules = {
   'prefer-effect-duration-constants': preferEffectDurationConstants,
   'prefer-effect-duration-types': preferEffectDurationTypes,
   'prefer-effect-encoding': preferEffectEncoding,
+  'prefer-effect-exact-numbers': preferEffectExactNumbers,
   'prefer-effect-filesystem': preferEffectFileSystem,
   'prefer-effect-filter': preferEffectFilter,
   'prefer-effect-format-parser': preferEffectFormatParser,
@@ -183,9 +198,11 @@ export const rules = {
   'prefer-effect-ndjson': preferEffectNdjson,
   'prefer-effect-net-address': preferEffectNetAddress,
   'prefer-effect-number': preferEffectNumber,
+  'prefer-effect-password': preferEffectPassword,
   'prefer-effect-path': preferEffectPath,
   'prefer-effect-predicate': preferEffectPredicate,
   'prefer-effect-sse': preferEffectSse,
+  'prefer-effect-text-diff': preferEffectTextDiff,
   'prefer-effect-url': preferEffectUrl,
   'prefer-effect-url-params': preferEffectUrlParams,
   'prefer-effect-user-directories': preferEffectUserDirectories,
@@ -197,6 +214,7 @@ export const rules = {
   'prefer-with-span': preferWithSpan,
   'prefer-yield-now': preferYieldNow,
   'preserve-caught-error': preserveCaughtError,
+  'require-big-decimal-money': requireBigDecimalMoney,
   'require-dual-type-arguments': requireDualTypeArguments,
   'require-schema-class-brand': requireSchemaClassBrand,
   'require-try-promise-abort-signal': requireTryPromiseAbortSignal,

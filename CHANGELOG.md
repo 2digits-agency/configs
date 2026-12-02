@@ -1,3 +1,40 @@
+## @2digits/config-monorepo@0.1.28
+
+### Update the workspace tooling
+
+- Updated Node.js to `26.14.0` and pnpm to `12.25.1`
+- Updated `renovate` to `45.6.5` and `vitest` to `5.1.2`
+
+## @2digits/config-monorepo@0.1.27
+
+### Update the workspace tooling
+
+- Updated `eslint` to `10.16.0`, `knip` to `6.49.0`, `pkg-pr-new` to `0.0.95` and `renovate` to `45.4.0`
+- Updated `@effect/vitest` to `4.1.7`
+
+## @2digits/config-monorepo@0.1.26
+
+### Update the workspace tooling
+
+- Updated `renovate` to `44.263.5`, `tsrs` to `7.1.0-beta.tsrs5` and `tinyexec` to `1.4.0`
+- Updated `@effect/vitest` to `4.1.6`, `@oxc-node/cli` to `1.0.3`, `@types/node` to `26.6.11` and `@types/react` to
+  `19.3.3`
+
+## @2digits/config-monorepo@0.1.25
+
+### Update knip, renovate and tsrs
+
+- Updated `knip` to `6.47.0`, `renovate` to `44.256.1` and `tsrs` to `7.1.0-beta.tsrs3`
+- Updated `@effect/vitest` to `4.1.5` and `baseline-browser-mapping` to `2.11.39`
+
+## @2digits/config-monorepo@0.1.24
+
+### Update pnpm, knip, turbo, vitest and renovate
+
+- Updated `pnpm` to `12.22.0`, `knip` to `6.46.1`, `turbo` to `2.11.13`, `vitest` to `5.1.1` and `renovate` to `44.253.4`
+- The `fix` script now calls `pnpm run` with its script regex, because knip 6.46 reads a bare `pnpm '/regex/'` as a binary call
+- Updated the GitButler skill to `0.5.2287`
+
 ## @2digits/config-monorepo@0.1.23
 
 ### Update Vite+, renovate and pkg-pr-new

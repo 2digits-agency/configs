@@ -1,6 +1,6 @@
 {
   "name": "@2digits/config-monorepo",
-  "version": "0.1.23",
+  "version": "0.1.28",
   "private": true,
   "description": "Streamline your workflow with a bunch of default configs for things like eslint, tsconfig and prettier!",
   "keywords": [],
@@ -14,7 +14,7 @@
     "clean": "find . -name node_modules -o -name .turbo -o -name dist -type d -prune | xargs rm -rf",
     "dev": "turbo run dev docs:dev",
     "docs": "turbo run docs",
-    "fix": "pnpm '/^(lint|lint:oxlint|format):fix$/'",
+    "fix": "pnpm run '/^(lint|lint:oxlint|format):fix$/'",
     "format": "oxfmt . --check",
     "format:fix": "oxfmt .",
     "knip": "knip",
@@ -57,17 +57,17 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.21.0",
+      "version": "12.25.1",
       "onFail": "download"
     },
     "runtime": {
       "name": "node",
-      "version": "26.13.1",
+      "version": "26.14.0",
       "onFail": "download"
     }
   },
   "engines": {
-    "node": "26.13.1"
+    "node": "26.14.0"
   },
-  "packageManager": "pnpm@12.21.0"
+  "packageManager": "pnpm@12.25.1"
 }

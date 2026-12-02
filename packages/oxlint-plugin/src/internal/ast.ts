@@ -87,6 +87,22 @@ export const propertyName = Match.type<ESTree.ObjectProperty | ESTree.TSProperty
   Match.orElse(() => Opt.none<string>()),
 );
 
+const dataProperty = Match.type<ESTree.ObjectExpression['properties'][number]>().pipe(
+  Match.when({ type: 'Property', method: false, kind: 'init' }, Opt.some<ESTree.ObjectProperty>),
+  Match.orElse(() => Opt.none<ESTree.ObjectProperty>()),
+);
+
+/**
+ * A `key: value` or shorthand property, including computed keys; spreads, methods and accessors are none.
+ *
+ * @param property Object literal member.
+ */
+export function isDataProperty(
+  property: ESTree.ObjectExpression['properties'][number],
+): property is ESTree.ObjectProperty {
+  return Opt.isSome(dataProperty(property));
+}
+
 /**
  * A `key: value` or shorthand property; spreads, methods, accessors and computed keys are none.
  *
@@ -104,7 +120,7 @@ export const objectProperty = Fn.dual<
   Arr.findFirst(
     node.properties,
     (property): property is ESTree.ObjectProperty =>
-      property.type === 'Property' && Opt.contains(propertyName(property), name),
+      isDataProperty(property) && Opt.contains(propertyName(property), name),
   ),
 );
 
@@ -279,6 +295,46 @@ export function callbackCall(node: FunctionNode): Opt.Option<ESTree.CallExpressi
  */
 export function containsRange(outer: Ranged, inner: Ranged): boolean {
   return outer.range[0] <= inner.range[0] && inner.range[1] <= outer.range[1];
+}
+
+/**
+ * The method a call invokes on a receiver, such as `split` for `header.split(';')`.
+ *
+ * @param node Call.
+ */
+export function calledMethod(node: ESTree.CallExpression): Opt.Option<string> {
+  return node.callee.type === 'MemberExpression' ? staticPropertyName(node.callee) : Opt.none();
+}
+
+/**
+ * The receiver of a method call, such as `header` for `header.split(';')`.
+ *
+ * @param node Call.
+ */
+export function callReceiver(node: ESTree.CallExpression): Opt.Option<ESTree.Expression> {
+  return node.callee.type === 'MemberExpression' && node.callee.object.type !== 'Super'
+    ? Opt.some(node.callee.object)
+    : Opt.none();
+}
+
+/**
+ * The expression raw header text comes from, through `?.`, `??`, `||`, type assertions and `String(…)`.
+ *
+ * @param node Expression.
+ */
+export function headerTextSource(node: ESTree.Expression): ESTree.Expression {
+  const target = unwrapExpression(node);
+
+  const inner: Opt.Option<ESTree.Expression> =
+    target.type === 'ChainExpression'
+      ? Opt.some(target.expression)
+      : target.type === 'LogicalExpression'
+        ? Opt.some(target.left)
+        : target.type === 'CallExpression' && target.callee.type === 'Identifier' && target.callee.name === 'String'
+          ? argumentAt(target, 0)
+          : Opt.none();
+
+  return Opt.match(inner, { onNone: () => target, onSome: headerTextSource });
 }
 
 export function isStringLiteral(node: ESTree.Node): node is ESTree.StringLiteral {

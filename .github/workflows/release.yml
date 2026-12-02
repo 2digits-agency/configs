@@ -10,6 +10,7 @@ on:
 jobs:
   publish:
     name: ✉️ Tegami
+    # npm trusted publishing (OIDC) only accepts GitHub-hosted runners, so this job stays off Blacksmith.
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -18,8 +19,6 @@ jobs:
       pull-requests: write
     env:
       FORCE_COLOR: 1
-      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-      TURBO_TEAM: ${{ vars.TURBO_TEAM }}
 
     steps:
       - name: 🗃️ Checkout repository

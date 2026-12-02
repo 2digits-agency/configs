@@ -41,11 +41,20 @@ The package exports all rules as `rules`, their names as `RuleName`, and the def
   [Effect encoding formats](#effect-encoding-formats).
 - Effect encoding streams and archives: `prefer-effect-sse`, `no-manual-sse`, and `prefer-effect-archive`. See
   [Server-Sent Events and archives](#server-sent-events-and-archives).
+- Exact numbers, money and text diffs: `prefer-effect-exact-numbers`, `require-big-decimal-money`, and
+  `prefer-effect-text-diff`. See [Exact numbers, money and text diffs](#exact-numbers-money-and-text-diffs).
 - Effect and Alchemy import policy: namespace imports from PascalCase submodule entrypoints, canonical Effect aliases,
-  and no root-barrel module imports. `@effect/vitest` and lowercase unstable barrels are intentionally exempt.
+  and no root-barrel module imports. `@effect/vitest`, the Effect Atom packages (`@effect/atom*`, `@effect-atom/*`) and lowercase unstable barrels
+  are intentionally exempt.
 - Alchemy v2 practices: every other `alchemy-*` rule.
 - Alchemy Domain modeling rules from the `@alchemy.run/domain` agent skill: the `alchemy-domain-*` rules. See
   [Alchemy Domain models](#alchemy-domain-models).
+- UI components over text glyphs: opt in to `2digits/no-non-ascii` to flag literal symbols and emoji anywhere in the
+  source, including comments, strings, and JSX: arrows, check marks, math signs, emoji sequences, and the bullets,
+  middle dot and ellipsis that are drawn as separators. Letters with accents, currency signs, `©`, `®`, `™`, `°`, and
+  other punctuation such as typographic quotes and dashes are text and are allowed. Use an icon component for a
+  decorative arrow or a semantic control for an action, rather than encoding the same glyph as an escape or HTML
+  entity. The rule reports each glyph by its first code point and does not autofix.
 - Schema compiler hoisting from t3code: `no-inline-schema-compile` reports `Schema.decode*`, `Schema.encode*`,
   `Schema.is`, and `Schema.asserts` compilers that are built and invoked inside a function body when their schema
   could be hoisted to module scope.
@@ -109,10 +118,25 @@ model correct. They only look at calls on a `@alchemy.run/domain` import, so oth
 - `alchemy-domain-block-file-name` requires one block per file, named after its kind (`Account.aggregate.ts`,
   `WithdrawMoney.command.ts`, `FraudCheck.external.ts`, `CurrentActor.context.ts`). Events and rejections may share
   the file of the command, external system or stream that uses them; in their own `.event.ts` or `.rejection.ts` file, one per file. Test and story files are skipped.
-- `alchemy-domain-pure-imports` restricts block files (`*.aggregate.ts`, `*.command.ts`, `*.middleware.ts`, ...) that
-  import `@alchemy.run/domain` to relative imports, `effect` and `@alchemy.run/domain`.
+- `alchemy-domain-pure-imports` restricts block files (`*.aggregate.ts`, `*.command.ts`, `*.query.ts`, ...) that
+  import `@alchemy.run/domain` to relative imports, `effect`, `@alchemy.run/domain` and `@alchemy.run/domain/Story`.
+  Entrypoints that host or publish the model (`/Cloudflare`, `/Http`, `/Ai`, `/Cli`) belong in the server package.
+- `alchemy-domain-require-description` requires a `{ description }` as the last argument of every declaration
+  (`Domain.RequestContext` excepted). `toMcp` tools, `toCli` help and the `toHttpApi` OpenAPI document show it. Test and
+  story files are skipped.
+- `alchemy-domain-api-explicit-members` requires a `Domain.Api` to list `commands`, `views`, `streams` and `queries`. A
+  kind it leaves out is served whole, including whatever the model gains later; write `[]` for none.
+- `alchemy-domain-event-name` warns about events named after a field change (`*Changed`, `*Updated`, `*Modified`,
+  `*Set`) and commands named after a field they set (`Set*`, `Update*`, `Change*`, `Modify*`). Name the business fact
+  instead: `MoneyWithdrawn`, not `BalanceChanged`.
+- `alchemy-domain-stack-providers` requires the Stack in `alchemy.run.ts` that registers `Cloudflare.providers()` to
+  register `DomainCloudflare.providers()` from `@alchemy.run/domain/Cloudflare` too; without them the deploy fails with
+  no provider for `Cloudflare.Domain.Backfill`. It is not in the recommended set, since a Stack alone does not show
+  whether it hosts a model: `@2digits/oxlint-config` enables it when `@alchemy.run/domain` is installed.
 
-None of them autofix. The rules are syntax-only, so a helper called from `decide` or `evolve` is not followed.
+None of them autofix. The rules are syntax-only. `alchemy-domain-pure-decide` and `alchemy-domain-total-handlers` follow
+a helper declared in the same file one level deep, whether a section passes it as a handler or calls it, and check it
+for every section that uses it; helpers in other files are not followed.
 
 ## Endpoint header schema keys
 
@@ -453,6 +477,19 @@ have no autofixes.
   a `get('cookie')` or `get('set-cookie')` header read or a binding or member whose name contains `cookie`. Plain
   Set-Cookie strings are fixtures or expected wire values and are allowed, as are header names in lists and sets and
   Set-Cookie values forwarded unchanged, which `Cookies` would normalize.
+- `prefer-effect-headers` reports native `new Headers(…)`, which `Headers.fromInput` replaces, and header logic that
+  Effect 4.1.6 ships helpers for: splitting, matching or searching a Link header
+  (`response.headers.get('link')?.split(',')`, `/<([^>]+)>/.exec(linkHeader)`, `linkHeader.includes('rel="next"')`);
+  building a Link value from data (`` `<${url}>; rel="next"` `` or `'<' + url + '>; rel="next"'`); and joining a
+  header's current value with a new one by a comma in a data-first `Headers.set`, `HttpClientRequest.setHeader` or
+  `HttpServerResponse.setHeader` (``Headers.set(headers, 'vary', `${headers.vary}, Accept`)``). Use
+  `HttpClientResponse.links` or `link`, `Headers.parseLink` or `Schema.LinkHeaderFromString`, `Headers.formatLink`,
+  and `Headers.append`, `HttpClientRequest.appendHeader` or `HttpServerResponse.appendHeader`. Text counts as a Link
+  header only when it comes from a `get('link')` read, a `link` member of a headers object or a binding named
+  `linkHeader`, so HTML bodies with `rel="next"` links are left alone. An append counts only when the value reads the
+  header from the setter's own destination (`headers`, or `response.headers` for `response`): a value copied from
+  another response is a replacement. `Cookie` and `Set-Cookie` are skipped, because their values are not joined by
+  `, `.
 
 ## Effect binary encodings
 
@@ -471,7 +508,12 @@ UTF-8 text and run the same in Node.js, browsers, and Workers, and their decoder
 - `no-manual-encoding` reports, in files that import Effect, hand-written conversions: a `replace`/`replaceAll` chain
   or a `pipe` of `Str.replace`/`Str.replaceAll` steps that swaps both `+`/`-` and `/`/`_` (use `Base64Url.encode` or
   `Base64Url.decode`), and `byte.toString(16)` padded to two digits with `'0'` through `.padStart`, `Str.padStart`,
-  or `pipe` (use `Hex.encode`). A single swap, such as `.replace(/\+/g, ' ')`, is allowed.
+  or `pipe` (use `Hex.encode`). A single swap, such as `.replace(/\+/g, ' ')`, is allowed. It also reports `=`
+  padding handled by hand: `Base64.encode(x)` with its `=` removed through `.replace(/=+$/, '')`, `.replaceAll('=', '')`
+  or a `Str.replace` step (use `Base64.encodeUnpadded`), and `'='.repeat(…)`, `.padEnd(…, '=')` or
+  `Str.padEnd(…, '=')` whose length rounds a string's `.length` to a multiple of four with `s.length % 4`,
+  `s.length & 3` or `Math.ceil(s.length / 4) * 4` (use `Base64.decodeLenient`, which decodes unpadded Base64 and
+  Base64Url). Separators such as `'='.repeat(40)` or `'='.repeat(width / 4)` are allowed.
 - `no-encoding-get-or-throw` reports `Result.getOrThrow` and `Result.getOrThrowWith` on a `Base64`, `Base64Url`, or
   `Hex` decoder, directly or as a `pipe` step with only `Result.map` steps before it, because it turns the typed
   `EncodingError` back into an exception. Use `yield* Effect.fromResult(Base64.decode(x))`, `Result.match`, or
@@ -530,6 +572,43 @@ These rules only run in files that import Effect and report without autofixes.
   `dirs.config`, `dirs.data`, `dirs.cache` and `dirs.state` follow the XDG, macOS and Windows conventions, and
   `dirs.home` returns the home directory. `tmpdir()`, other `node:os` functions and environment records passed to a
   `ConfigProvider` are not reported.
+- `prefer-effect-password` reports imports of `argon2`, `@node-rs/argon2`, `argon2-browser`, `pbkdf2`,
+  `@noble/hashes/argon2`, `@noble/hashes/pbkdf2` and `crypto-js/pbkdf2`, and calls of `pbkdf2` and `pbkdf2Sync` from
+  `node:crypto`. Use the `Password` service from `effect/crypto`: it hashes with Argon2id or PBKDF2 into PHC strings,
+  verifies a hash with the costs it states, and reports when a hash needs a rehash. Argon2id needs a `Kdf` layer that
+  provides it, such as `NodeCrypto.layerKdf`. To derive a key rather than store a password, use `Kdf`. `bcrypt`,
+  `bcryptjs` and `scrypt` are not reported, because `Password` cannot verify their hashes. `Password` is marked
+  unstable.
+
+## Exact numbers, money and text diffs
+
+These rules only run in files that import Effect and report without autofixes.
+
+- `prefer-effect-exact-numbers` points arbitrary-precision libraries and numbers handled as text at the Effect module
+  that fits:
+  - `decimal.js`, `decimal.js-light`, `big.js`, `bignumber.js` and `currency.js` at `BigDecimal`, `fraction.js` and
+    `fractional` at `Rational`, and `big-integer`, `bn.js` and `jsbi` at native `bigint` with `effect/BigInt`.
+  - `parseFloat(x.toFixed(n))`, `Number.parseFloat(…)`, `Number(…)` and `+x.toFixed(n)` at `Num.round(x, n)`, or
+    `BigDecimal.round` for values that must stay exact. Only the globals count: a local `parseFloat`, a
+    parameter named `Number` or Effect's imported `Number` module is skipped, and so are a shadowed `String` or `Math`.
+  - The text of a number split on `'.'` at `BigDecimal`: `x.toFixed(2).split('.')`, and `String(n)`, `n.toString()`
+    and `` `${n}` `` of a numeric expression such as `a / b`, `Math.*()` or `Number(…)`. `version.split('.')` and
+    other strings are not reported.
+  - Text split on `'/'` into a numerator and denominator, as in `const [num, den] = text.split('/').map(Number)`, at
+    `Rational.fromString`. Dates and paths split on `'/'` are not reported.
+- `require-big-decimal-money` reports schema fields whose name says they hold money, such as `price`, `unitPrice`,
+  `amountCents`, `service_fee`, `balance` or `subtotal`, and whose schema decodes to a plain number:
+  `Schema.Number`, `Finite` or `Int`, also wrapped in `optional`, `NullOr` and similar, refined with `.check(…)` or
+  piped through modifiers. Use `Schema.BigDecimal`, whose JSON codec encodes a string, or
+  `Schema.BigDecimalFromString` in place of `Schema.NumberFromString` and `FiniteFromString`, and calculate with
+  `BigDecimal`. Names that end in `Id`, `Rate`, `Percent`, `Count`, `At` and similar are not amounts. `amount` and
+  `total` alone do not make a name money, because they as often count results, followers or tickets: `totalPrice` is
+  reported, `totalAmount` is not.
+- `prefer-effect-text-diff` reports `diff` (jsdiff) exports that `TextDiff` from `effect` replaces: `diffLines`
+  (`TextDiff.lines`), `diffChars` (`TextDiff.codePoints`), `diffArrays` (`TextDiff.diff`), `structuredPatch`
+  (`TextDiff.hunks`), and `createPatch`, `createTwoFilesPatch` and `formatPatch` (`TextDiff.unified`), by name or
+  through a namespace import, and the `fast-diff` and `diff-sequences` packages. Word, sentence, CSS and JSON diffs and
+  `applyPatch` or `parsePatch` have no `TextDiff` counterpart and stay allowed.
 
 ## anti-slop Effect rules
 

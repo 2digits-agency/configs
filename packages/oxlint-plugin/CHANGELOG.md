@@ -1,3 +1,113 @@
+## @2digits/oxlint-plugin@0.15.1
+
+### Ignore methods and accessors named like data properties
+
+`effect/no-manual-tagged-construction`, `effect/no-overwritten-discriminant` and the Alchemy rules that read object
+properties, such as `alchemy-domain-require-view-version`, now only count `key: value` and shorthand properties. A method
+or getter named `_tag` or `version` no longer counts as that property. The plugin also builds on `@oxlint/plugins`
+1.96.0.
+
+## @2digits/oxlint-plugin@0.15.0
+
+### Add the opt-in `no-non-ascii` rule
+
+- Enable `2digits/no-non-ascii` to report literal symbols and emoji in code, comments, strings, and JSX, including the middle dot, bullets and ellipsis. Its message steers towards real UI components instead of text glyphs for icons, controls, separators, and indicators.
+- Letters with accents, currency signs, and other punctuation are allowed.
+- The rule is off by default, so the default lint policy is unchanged.
+
+### Update `effect` to 4.1.7
+
+The package now builds on `effect` 4.1.7 and `@effect/platform-node` 4.1.7.
+
+## @2digits/oxlint-plugin@0.14.0
+
+### Update `effect` to 4.1.6
+
+The package now builds on `effect` 4.1.6 and `@effect/platform-node` 4.1.6. TLO MCP also updates `@opentunnel/client`
+to 0.7.0.
+
+### Report hand-written Link headers and header appends
+
+`prefer-effect-headers` now also reports splitting, matching or searching text read from a Link header, building a
+Link value from data, and joining a header's current value with a new one by a comma in a data-first `Headers.set`,
+`HttpClientRequest.setHeader` or `HttpServerResponse.setHeader` that reads the header from its own destination.
+Pipeable setters, values copied from another response, and `Cookie` and `Set-Cookie` are not checked. It points to the
+helpers Effect 4.1.6 adds: `HttpClientResponse.links` and `link`, `Headers.parseLink`, `Schema.LinkHeaderFromString`,
+`Headers.formatLink`, `Headers.append` and the `appendHeader` setters.
+
+## @2digits/oxlint-plugin@0.13.1
+
+### Allow named imports from Effect Atom packages
+
+`@effect/atom`, `@effect/atom-react`, `@effect/atom-solid` and `@effect/atom-vue` are no longer in the Effect language
+service's `namespaceImportPackages`, so `import { useAtomValue } from '@effect/atom-react'` no longer reports
+`preferNamespaceImport`. The `no-effect-alchemy-barrel-imports` and `prefer-effect-alchemy-namespace-imports` oxlint
+rules also leave imports from `@effect/atom*` alone, as they already did for `@effect-atom/*`.
+
+### Update Oxfmt and Oxlint
+
+Updated Oxfmt to 0.80.0, Oxlint and its plugin API to 1.95.0, and the type-aware linter to 7.0.2008.
+
+## @2digits/oxlint-plugin@0.13.0
+
+### Prefer Effect BigDecimal, Rational, Password and TextDiff
+
+Four new recommended rules for files that import Effect, and new checks in `no-manual-encoding`:
+
+- `require-big-decimal-money` reports schema fields named for money, such as `price`, `amountCents` or `service_fee`, that decode to `Schema.Number`, `Finite` or `Int`. Use `Schema.BigDecimal`, or `Schema.BigDecimalFromString` in place of `NumberFromString`.
+- `prefer-effect-exact-numbers` names the Effect module for arbitrary-precision libraries and numbers handled as text: `decimal.js`, `big.js` and `bignumber.js` become `BigDecimal`, `fraction.js` becomes `Rational`, `bn.js` and `jsbi` become native `bigint` with `effect/BigInt`, `parseFloat(x.toFixed(2))` becomes `Num.round`, a number's text split on `'.'` becomes `BigDecimal`, and a fraction split on `'/'` becomes `Rational.fromString`.
+- `prefer-effect-password` reports Argon2 and PBKDF2 libraries and `pbkdf2` from `node:crypto`. Use the `Password` service from `effect/crypto`, new in Effect 4.1.5.
+- `prefer-effect-text-diff` reports `diff` (jsdiff) exports that `TextDiff` replaces, such as `diffLines` and `structuredPatch`, and the `fast-diff` and `diff-sequences` packages.
+- `no-manual-encoding` now reports `=` stripped from `Base64.encode` output (use `Base64.encodeUnpadded`) and Base64 padded to a multiple of four by hand (use `Base64.decodeLenient`).
+
+### Update `effect` to 4.1.5
+
+The package now builds on `effect` 4.1.5 and `@effect/platform-node` 4.1.5.
+
+### New Alchemy Domain rules
+
+- `alchemy-domain-require-description` requires a `{ description }` on every Domain declaration, which `toMcp`, `toCli`
+  and the `toHttpApi` OpenAPI document show.
+- `alchemy-domain-api-explicit-members` requires a `Domain.Api` to list `commands`, `views`, `streams` and `queries`, so
+  it never serves what the model gains later by default.
+- `alchemy-domain-event-name` warns about events and commands named after a field change, such as `RosterChanged` or
+  `SetRoster`.
+- `alchemy-domain-stack-providers` requires `DomainCloudflare.providers()` next to `Cloudflare.providers()` in
+  `alchemy.run.ts`. `@2digits/oxlint-config` enables it through its new `alchemy` option, on by default when
+  `@alchemy.run/domain` is installed.
+
+### Alchemy Domain rules cover more
+
+- The rules know `Domain.Query` and `.query.ts` files.
+- `alchemy-domain-pure-imports` reports `@alchemy.run/domain` entrypoints other than the root and `/Story`, such as
+  `/Http` or `/Cloudflare`, in domain block files.
+- `alchemy-domain-pure-decide` and `alchemy-domain-total-handlers` follow helpers declared in the same file, whether a
+  section passes them as a handler (`evolve: { Opened: opened }`) or calls them.
+
+## @2digits/oxlint-plugin@0.12.0
+
+### `preserve-caught-error` covers more Effect error handlers
+
+The rule now also reports:
+
+- `Effect.catchCause` handlers.
+- `XError.make(…)` constructions, such as `Schema.TaggedError` classes.
+- PascalCase errors without an `Error` suffix, such as `new BadRequest(…)`, when the handler returns them, passes them to `Effect.fail` or `yield*`s them.
+
+A handler is no longer reported when the step right before it logs the failure, such as `Effect.tapError(Effect.logError)`. Only `Effect.map`, `Effect.as*` and `Effect.withSpan` may sit in between. These cases are adapted from anti-slop's `require-cause-when-narrowing`.
+
+### Report hand-written tagged types
+
+Added `no-manual-tagged-type` to `recommendedRules`, adapted from [anti-slop](https://github.com/K-Mistele/anti-slop/blob/main/src/effect/rules/no-manual-tagged-type.ts). It reports a `_tag` written by hand in a type, such as `type Ready = { readonly _tag: 'Ready' }`: define the value with a tagged Schema or Data constructor and infer its type, such as `typeof Ready.Type`. Only literal tags are reported, so `{ readonly _tag: string }` constraints stay allowed, declaration files and `declare` blocks are skipped, and so is the filter of `Extract` or `Exclude`, such as `Extract<Payment, { _tag: 'Refund' }>`.
+
+### Prefer tagged error handlers over `Predicate.isTagged`
+
+Added `prefer-tagged-error-handling` to `recommendedRules`. It reports `Predicate.isTagged(error, 'A')` and `Predicate.isTagged('A')(error)` inside a broad Effect catch handler (`Effect.catch`, `Effect.catchIf` or `Effect.catchAll`): use `Effect.catchTag`/`Effect.catchTags`, or `Effect.catchReason`/`Effect.catchReasons` when the check is on the error's `reason`. It complements `no-manual-effect-error-tag`, which reports `_tag` comparisons in the same handlers.
+
+### Compile Schema guards with the Effect JIT compiler
+
+The plugin now enables `effect/schema/SchemaJITCompiler`, so the Schema guards and decoders in its rules compile to JavaScript on first use. If the runtime blocks `new Function`, they keep using the interpreter.
+
 ## @2digits/oxlint-plugin@0.11.0
 
 ### Update Oxlint to 1.94.0

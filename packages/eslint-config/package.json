@@ -1,6 +1,6 @@
 {
   "name": "@2digits/eslint-config",
-  "version": "5.13.0",
+  "version": "5.13.6",
   "description": "Effortlessly enforce best practices and catch errors with this comprehensive ESLint configuration for TypeScript, featuring popular plugins like @typescript-eslint, eslint-plugin-react, and eslint-plugin-unicorn.",
   "keywords": [
     "eslint-config"
@@ -95,6 +95,7 @@
     "@eslint/config-inspector": "catalog:",
     "@types/react": "catalog:",
     "@typescript-eslint/scope-manager": "catalog:",
+    "@useblacksmith/vitest": "catalog:",
     "dedent": "catalog:",
     "eslint": "catalog:",
     "eslint-typegen": "catalog:",
@@ -114,7 +115,7 @@
     "eslint": "catalog:"
   },
   "engines": {
-    "node": "26.13.1"
+    "node": "26.14.0"
   },
   "public": true
 }

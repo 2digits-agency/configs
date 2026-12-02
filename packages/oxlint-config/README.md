@@ -2,9 +2,9 @@
 
 Like `@2digits/eslint-config`, the default export `twoDigits(options, ...userConfigs)` builds the config from named
 [oxlint-flat-config](https://github.com/liangmiQwQ/oxlint-flat-config) objects (`2digits:javascript`,
-`2digits:typescript/rules`, ...). The `ts`, `react`, `vitest` and `zod` configs are enabled when their package is
-installed, and accept `overrides` for their rules. Your flat config objects apply after the built-in ones; later objects
-win, like ESLint:
+`2digits:typescript/rules`, ...). The `ts`, `react`, `vitest`, `zod` and `alchemy` configs are enabled when their
+package (`@alchemy.run/domain` for `alchemy`) is installed, and accept `overrides` for their rules. Your flat config
+objects apply after the built-in ones; later objects win, like ESLint:
 
 ```ts
 import { twoDigits } from '@2digits/oxlint-config';
@@ -53,6 +53,31 @@ last. `react.overrides` controls the general React rules; use `react.web.overrid
 The general React preset also rejects nested component definitions with `react/no-unstable-nested-components`.
 `allowAsProps: true` preserves translation callbacks and render props; inline component props are deliberately not
 rejected by this rule. The existing React Compiler checks, including `react/static-components`, remain enabled.
+
+## Trial: unsafe class instance assignments
+
+With Oxlint 1.95 or later, try `typescript/no-unsafe-class-instance-assignment` in a separate lint run before enabling it
+in CI. It reports structurally compatible objects used where a class instance is expected, including test doubles that
+never ran the constructor. Instances created with `new` are still accepted.
+
+For the trial, set the rule to `warn` through `ts.overrides` and pass `{ options: { denyWarnings: false } }` as a second
+argument to `twoDigits`. The preset treats warnings as failures by default, so keep that override out of the regular CI
+config: it affects all warnings, not just this rule.
+
+## Opt-in: UI components over text glyphs
+
+Use `2digits/no-non-ascii` to catch glyphs used in place of icons, controls, or visual indicators. For example, use a
+button with an icon component instead of a bare arrow glyph for a navigation action. The rule flags literal symbols
+and emoji, plus the bullets, middle dot and ellipsis, also in comments and strings. Letters with accents, currency
+signs and other punctuation are allowed. It stays off by default, because a symbol can also be intentional text.
+
+```ts
+import { twoDigits } from '@2digits/oxlint-config';
+
+export default twoDigits({}, { rules: { '2digits/no-non-ascii': 'warn' }, options: { denyWarnings: false } });
+```
+
+`denyWarnings: false` keeps warnings from failing the lint run. This option applies to all warnings, not just this rule.
 
 ## Shared defaults
 

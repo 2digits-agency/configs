@@ -1,3 +1,49 @@
+## @2digits/tlo-mcp@2.8.0
+
+### Expose `CreateTodo`, `UpdateTodo` and `LinkTodo`
+
+The gateway now forwards Orbit's `CreateTodo`, `UpdateTodo` and `LinkTodo` tools, so agents can create cards on a board, edit a card's title, description, owner, due date, priority or label, and link a card to a project task, ticket or other object. Each remains a single Orbit write that Executor approves separately. `GetBoardContext` lists them among the write tools for board changes.
+
+## @2digits/tlo-mcp@2.7.1
+
+### Update `effect` to 4.1.7
+
+The package now builds on `effect` 4.1.7 and `@effect/platform-node` 4.1.7.
+
+## @2digits/tlo-mcp@2.7.0
+
+### Update `effect` to 4.1.6
+
+The package now builds on `effect` 4.1.6 and `@effect/platform-node` 4.1.6. TLO MCP also updates `@opentunnel/client`
+to 0.7.0.
+
+### Serve an `orbit-timesheets` skill
+
+The gateway now serves an Agent Skill, `skill://tlo-mcp/orbit-timesheets/SKILL.md`, with the rules for reading and
+changing Orbit time: what to read first, which tasks and tickets to book on, and how to write entries without double
+writes. Clients with the MCP Skills extension list it with `skills/list`; others can read it as a resource, and the
+server instructions point to it.
+
+## @2digits/tlo-mcp@2.6.0
+
+### Update `effect` to 4.1.5
+
+The package now builds on `effect` 4.1.5 and `@effect/platform-node` 4.1.5.
+
+### Keep project prices and task rates exact
+
+`UpdateProject`'s `fixedPrice` and `UpdateProjectTask`'s `rate` are now decimal strings, such as `"1250.50"` and `"95.50"`, decoded as an exact `BigDecimal` instead of a floating-point number. Orbit still receives `BILLING_BUDGET` and `RATE` as JSON numbers. Callers that sent a number must send the amount as a string.
+
+## @2digits/tlo-mcp@2.5.1
+
+### Login and gateway errors keep their underlying cause
+
+`OrbitAuthError` and `GatewayError` now carry the failure they replace as `cause`, so errors such as "Could not read credentials" or "Could not connect OpenTunnel" print the reason underneath them.
+
+### Update `@yielded/oauth` to 0.1.0-beta.49
+
+The gateway now builds on `@yielded/oauth` 0.1.0-beta.49.
+
 ## @2digits/tlo-mcp@2.5.0
 
 ### Forward `SetTicketOwner` and `LinkTicketToProject`

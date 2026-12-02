@@ -1,3 +1,39 @@
+## @2digits/opencode-plugin@0.2.63
+
+### Update `posthog-node` to 6.2.1
+
+The plugin now sends its events with `posthog-node` 6.2.1.
+
+## @2digits/opencode-plugin@0.2.62
+
+### Update `posthog-node` to 6.2.0
+
+The plugin now sends its events with `posthog-node` 6.2.0.
+
+## @2digits/opencode-plugin@0.2.61
+
+### Update `posthog-node` to 6.1.1
+
+The plugin now sends its events with `posthog-node` 6.1.1.
+
+## @2digits/opencode-plugin@0.2.60
+
+### Update PostHog to 6.0.6
+
+The telemetry integration now uses `posthog-node` 6.0.6.
+
+## @2digits/opencode-plugin@0.2.59
+
+### Update `posthog-node` to 6.0.5
+
+The plugin now sends its events with `posthog-node` 6.0.5.
+
+## @2digits/opencode-plugin@0.2.58
+
+### Update `posthog-node` to 6.0.4
+
+The plugin now sends its events with `posthog-node` 6.0.4.
+
 ## @2digits/opencode-plugin@0.2.57
 
 ### Update `@opencode-ai/plugin` to 1.19.6

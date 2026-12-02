@@ -1,3 +1,52 @@
+## @2digits/eslint-config@5.13.6
+
+### Update the JSDoc plugin and require Node.js 26.14.0
+
+Updated the JSDoc plugin to 65.6.2 and `tailwind-csstree` to 0.4.3. The package's `engines` field and the Node.js
+version the `n` plugin checks against are now 26.14.0.
+
+## @2digits/eslint-config@5.13.5
+
+### Update the ESLint plugins
+
+Updated ESLint React to 5.30.7, the JSDoc plugin to 65.6.1, the Zod plugin to 5.4.0, the TOML plugin to 1.5.1, the YAML
+plugin to 3.10.1, `jsonc-eslint-parser` to 3.3.2 and `eslint-config-prettier` to 10.1.9. The Zod plugin's new
+`zod/no-duplicate-union-members` rule is enabled as an error, like in the Oxlint config.
+
+## @2digits/eslint-config@5.13.4
+
+### Update the ESLint plugins
+
+Updated the JSDoc plugin to 65.5.6, `eslint-plugin-n` to 18.6.0, the SonarJS plugin to 4.2.3 and the Storybook plugin to
+10.6.9.
+
+## @2digits/eslint-config@5.13.3
+
+### Update ESLint React to 5.30.6
+
+The config now uses `@eslint-react/eslint-plugin` and `@eslint-react/kit` 5.30.6.
+
+### Update the ESLint toolchain
+
+Updated typescript-eslint to 8.74.0, the TanStack Query plugin to 5.108.4, the JSDoc plugin to 65.5.4, and the GraphQL
+ESLint plugin to 5.0.0.
+
+## @2digits/eslint-config@5.13.2
+
+### Update `eslint-plugin-storybook` to 10.6.8
+
+The Storybook rules now come from `eslint-plugin-storybook` 10.6.8.
+
+## @2digits/eslint-config@5.13.1
+
+### Update `@eslint/markdown` to 9.0.0 and other ESLint plugins
+
+- Updated `@eslint/markdown` to `9.0.0`
+- Updated `@eslint-react/eslint-plugin` and `@eslint-react/kit` to `5.30.5`
+- Updated `@tanstack/eslint-plugin-query` to `5.108.1`
+- Updated `eslint-plugin-jsdoc` to `65.5.0`, whose `jsdoc/imports-as-dependencies` rule now accepts options
+- Updated `eslint-plugin-turbo` to `2.11.13`
+
 ## @2digits/eslint-config@5.13.0
 
 ### Ban `Reflect.apply` and `Reflect.get`

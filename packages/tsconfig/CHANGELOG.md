@@ -1,3 +1,44 @@
+## @2digits/tsconfig@1.2.14
+
+### Update `@effect/tsgo` to 0.74.1 and enable `sqlTaggedRowTypeToSqlSchema`
+
+The Effect config now expects `@effect/tsgo` 0.74.1 and reports the new `sqlTaggedRowTypeToSqlSchema` diagnostic as an
+error. It flags Effect's `sql` tagged template when it is given an explicit row type, such as ``sql<UserRow>`SELECT …` ``,
+because that type is only asserted. Use `SqlSchema` (`findAll`, `findOne`, `findOneOption`, `findNonEmpty` or `void`)
+with a `Result` Schema instead, so rows are decoded at runtime.
+
+## @2digits/tsconfig@1.2.13
+
+### Update `@effect/tsgo` to 0.73.7
+
+The Effect config now expects `@effect/tsgo` 0.73.7 and changes two Effect language service options:
+
+- `deterministicKeys` now expects the tag of a `Schema.TaggedClass`, `Data.TaggedClass` or `Schema.TaggedRequest` to be the class name alone, instead of the package and file path followed by the class name
+- `@effect/atom-react`, `@effect/atom-solid` and `@effect/atom-vue` are barrel import packages, so `preferBarrelImport` asks for named imports from the package root instead of imports from their modules
+
+## @2digits/tsconfig@1.2.12
+
+### Allow named imports from Effect Atom packages
+
+`@effect/atom`, `@effect/atom-react`, `@effect/atom-solid` and `@effect/atom-vue` are no longer in the Effect language
+service's `namespaceImportPackages`, so `import { useAtomValue } from '@effect/atom-react'` no longer reports
+`preferNamespaceImport`. The `no-effect-alchemy-barrel-imports` and `prefer-effect-alchemy-namespace-imports` oxlint
+rules also leave imports from `@effect/atom*` alone, as they already did for `@effect-atom/*`.
+
+### Update Effect TypeScript tooling
+
+Updated `@effect/tsgo` to 0.73.4.
+
+## @2digits/tsconfig@1.2.11
+
+### Update `@effect/tsgo` to 0.73.2
+
+The Effect config now expects `@effect/tsgo` 0.73.2 and enables its three new diagnostics as errors:
+
+- `flatMapMapToZipWith` suggests `Effect.zipWith` when `Effect.flatMap` only maps an independent effect with its parameter
+- `promiseAllInEffect` flags `Promise.all` and `Promise.allSettled` fanning out over an array inside Effect code, where `Effect.forEach` or `Effect.all` with a `concurrency` option belongs
+- `promiseRaceInEffect` flags `Promise.race` and `Promise.any` inside Effect code, which leave the losing promises running
+
 ## @2digits/tsconfig@1.2.10
 
 ### Update `@effect/tsgo` to 0.70.0

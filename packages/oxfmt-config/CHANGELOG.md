@@ -1,3 +1,15 @@
+## @2digits/oxfmt-config@0.3.37
+
+### Update Oxlint to 1.96.0 and Oxfmt to 0.81.0
+
+The configs now target `oxlint` 1.96.0 and `oxfmt` 0.81.0.
+
+## @2digits/oxfmt-config@0.3.36
+
+### Update Oxfmt and Oxlint
+
+Updated Oxfmt to 0.80.0, Oxlint and its plugin API to 1.95.0, and the type-aware linter to 7.0.2008.
+
 ## @2digits/oxfmt-config@0.3.35
 
 ### Update `oxfmt` to 0.79.0
