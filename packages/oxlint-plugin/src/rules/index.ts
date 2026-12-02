@@ -51,6 +51,7 @@ import { noServiceOptionGetOrThrow } from './effect/no-service-option-get-or-thr
 import { noThrowInEffectCallback } from './effect/no-throw-in-effect-callback';
 import { noUppercaseHttpApiHeader } from './effect/no-uppercase-http-api-header';
 import { noZeroRetryTimes } from './effect/no-zero-retry-times';
+import { preferDataFirstCall } from './effect/prefer-data-first-call';
 import { preferDataMatch } from './effect/prefer-data-match';
 import { preferDirectEffectCombinators } from './effect/prefer-direct-effect-combinators';
 import { preferEffectAlchemyNamespaceImports } from './effect/prefer-effect-alchemy-namespace-imports';
@@ -172,6 +173,7 @@ export const rules = {
   'no-utc-iso-slicing': noUtcIsoSlicing,
   'no-zero-retry-times': noZeroRetryTimes,
   'padding-line-between-statements': paddingLineBetweenStatements,
+  'prefer-data-first-call': preferDataFirstCall,
   'prefer-data-match': preferDataMatch,
   'prefer-direct-effect-combinators': preferDirectEffectCombinators,
   'prefer-effect-alchemy-namespace-imports': preferEffectAlchemyNamespaceImports,

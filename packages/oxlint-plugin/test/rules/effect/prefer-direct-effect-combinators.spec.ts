@@ -25,6 +25,8 @@ const result = `import * as Result from 'effect/Result'; import * as Opt from 'e
 
 const fn = `import { flow, pipe } from 'effect/Function';`;
 
+const str = `import * as Str from 'effect/String';`;
+
 type Expected = readonly [code: string, messageId: string, output: string | null];
 
 /**
@@ -124,6 +126,26 @@ const fixes: ReadonlyArray<Expected> = [
     `${arr} import * as P from 'effect/Predicate'; Arr.filter(Arr.map(xs, (...args) => args[1]), P.isNotNullish)`,
     'pair',
     null,
+  ],
+  // String
+  [`${str} Str.isNonEmpty(Str.trim(line))`, 'pair', `${str} Str.hasNonWhitespace(line)`],
+  [`${str} Str.isEmpty(Str.trimStart(note))`, 'pair', `${str} !Str.hasNonWhitespace(note)`],
+  [`${str} Str.isNonEmpty(Str.trimEnd(a.b))`, 'pair', `${str} Str.hasNonWhitespace(a.b)`],
+  [
+    `${str} ${fn} pipe(key, Redacted.value, Str.trim, Str.isNonEmpty)`,
+    'pair',
+    `${str} ${fn} pipe(key, Redacted.value, Str.hasNonWhitespace)`,
+  ],
+  [`${str} text.pipe(Str.trim, Str.isEmpty)`, 'pair', `${str} !text.pipe(Str.hasNonWhitespace)`],
+  [
+    `${str} ${arr} ${fn} Arr.filter(rows, flow(Str.trim, Str.isNonEmpty))`,
+    'pair',
+    `${str} ${arr} ${fn} Arr.filter(rows, flow(Str.hasNonWhitespace))`,
+  ],
+  [
+    `import { String as S } from 'effect'; S.isNonEmpty(S.trim(x))`,
+    'pair',
+    `import { String as S } from 'effect'; S.hasNonWhitespace(x)`,
   ],
   // Result
   [
@@ -229,6 +251,11 @@ tester.run('prefer-direct-effect-combinators', preferDirectEffectCombinators, {
     `${arr} Arr.map(Arr.filter(xs, p), f)`,
     `${result} const valid = (x) => Result.isSuccess(check(x, 1))`,
     `${result} const valid = (x) => Result.isSuccess(make(x)(x))`,
+    // Only trimming then checking for emptiness is one hasNonWhitespace call.
+    `${str} Str.isNonEmpty(Str.toLowerCase(x))`,
+    `${str} Str.isNonEmpty(x) && Str.isNonEmpty(Str.trim(y).slice(1))`,
+    `${str} ${fn} pipe(x, Str.trim, Str.toUpperCase, Str.isNonEmpty)`,
+    `${str} Str.isNonEmpty(x.trim())`,
     // Not Effect imports.
     `import * as Opt from './option'; Opt.isSome(Opt.filter(o, p))`,
     `Opt.isSome(Opt.filter(o, p))`,

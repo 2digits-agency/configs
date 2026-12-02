@@ -25,11 +25,10 @@ tester.run('prefer-effect-format-parser', preferEffectFormatParser, {
     // Not an Effect file.
     "import { parse } from 'yaml'",
     `${effect}import { Toml, Yaml } from 'effect/encoding'`,
-    // Effect's Yaml, Toml, Ini, Json5 and Jsonc only parse, so serializers stay allowed.
-    `${effect}import { stringify } from 'yaml'`,
-    `${effect}import YAML from 'yaml'\nconst text = YAML.stringify(config)`,
+    // Effect's Toml, Ini, Json5 and Jsonc only parse, so their serializers stay allowed.
     `${effect}import * as toml from 'smol-toml'\nconst text = toml.stringify(config)`,
-    `${effect}import { dump } from 'js-yaml'`,
+    `${effect}import JSON5 from 'json5'\nconst text = JSON5.stringify(config)`,
+    `${effect}import { Document } from 'yaml'`,
     `${effect}import { XMLBuilder } from 'fast-xml-parser'`,
     `${effect}import { modify, applyEdits } from 'jsonc-parser'`,
     `${effect}import type { ParseOptions } from 'jsonc-parser'`,
@@ -40,6 +39,11 @@ tester.run('prefer-effect-format-parser', preferEffectFormatParser, {
     invalid("import { parse } from 'yaml'", 'Yaml', 'yaml parse'),
     invalid("import YAML from 'yaml'\nconst config = YAML.parse(text)", 'Yaml', 'yaml parse'),
     invalid("import * as yaml from 'js-yaml'\nconst config = yaml.load(text)", 'Yaml', 'js-yaml load'),
+    // Yaml.stringify and Yaml.parseAll replace the serializers and multi-document parsers.
+    invalid("import { stringify } from 'yaml'", 'Yaml', 'yaml stringify'),
+    invalid("import YAML from 'yaml'\nconst text = YAML.stringify(config)", 'Yaml', 'yaml stringify'),
+    invalid("import { dump } from 'js-yaml'", 'Yaml', 'js-yaml dump'),
+    invalid("import yaml from 'js-yaml'\nconst docs = yaml.loadAll(text)", 'Yaml', 'js-yaml loadAll'),
     invalid("import { parse as parseToml } from 'smol-toml'", 'Toml', 'smol-toml parse'),
     invalid("import TOML from '@iarna/toml'\nconst config = TOML.parse(text)", 'Toml', '@iarna/toml parse'),
     invalid("import ini from 'ini'\nconst config = ini.parse(text)", 'Ini', 'ini parse'),

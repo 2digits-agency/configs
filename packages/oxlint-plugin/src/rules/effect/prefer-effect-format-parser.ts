@@ -16,13 +16,16 @@ interface FormatPackage {
    */
   readonly module: string;
   /**
-   * The exports it replaces, or `all` when it replaces the whole package. Effect's Yaml, Toml, Ini, Json5 and Jsonc
-   * only parse, so their packages' serializers stay allowed.
+   * The exports it replaces, or `all` when it replaces the whole package. Effect's Toml, Ini, Json5 and Jsonc only
+   * parse, so their packages' serializers stay allowed; Yaml also prints, with `Yaml.stringify` and `stringifyAll`.
    */
   readonly members: 'all' | ReadonlyArray<string>;
 }
 
-const yaml: FormatPackage = { module: 'Yaml', members: ['load', 'parse', 'parseAllDocuments', 'parseDocument'] };
+const yaml: FormatPackage = {
+  module: 'Yaml',
+  members: ['dump', 'load', 'loadAll', 'parse', 'parseAllDocuments', 'parseDocument', 'stringify'],
+};
 
 const toml: FormatPackage = { module: 'Toml', members: ['parse'] };
 
