@@ -36,7 +36,7 @@ const dataFirstStrings: Readonly<Record<string, ArgumentCount>> = {
   substring: [0, 2],
 } satisfies Partial<Record<keyof typeof Str, ArgumentCount>>;
 
-function plainArguments(node: ESTree.CallExpression): Opt.Option<ReadonlyArray<ESTree.Expression>> {
+function plainArguments(node: ESTree.CallExpression) {
   return node.optional ||
     P.isNotNullish(node.typeArguments) ||
     Arr.some(node.arguments, (argument) => argument.type === 'SpreadElement')
@@ -44,7 +44,7 @@ function plainArguments(node: ESTree.CallExpression): Opt.Option<ReadonlyArray<E
     : Opt.some(node.arguments as ReadonlyArray<ESTree.Expression>);
 }
 
-const isOrderInsensitiveNode: (node: ESTree.Expression) => boolean = Match.type<ESTree.Expression>().pipe(
+const isOrderInsensitiveNode = Match.type<ESTree.Expression>().pipe(
   Match.when({ type: Match.is('Literal', 'Identifier') }, () => true),
   Match.when({ type: 'TemplateLiteral' }, (node) => Arr.isReadonlyArrayEmpty(node.expressions)),
   Match.when({ type: 'UnaryExpression', operator: '-' }, (node) => isOrderInsensitive(node.argument)),
