@@ -1,6 +1,7 @@
 /* oxlint-disable react-hooks/rules-of-hooks -- Effect service accessors are not React hooks. */
 import * as Arr from 'effect/Array';
 import * as Context from 'effect/Context';
+import * as Data from 'effect/Data';
 import * as Effect from 'effect/Effect';
 import * as Layer from 'effect/Layer';
 import * as P from 'effect/Predicate';
@@ -19,10 +20,13 @@ interface ExecutedCommand {
   readonly shell: boolean | string;
 }
 
+const ExitStatus = Data.taggedEnum<ChildProcessSpawner.ExitStatus>();
+
 function createMockProcess(): ChildProcessSpawner.ChildProcessHandle {
   return ChildProcessSpawner.makeHandle({
     pid: ChildProcessSpawner.ProcessId(12_345),
     exitCode: Effect.succeed(ChildProcessSpawner.ExitCode(0)),
+    exitStatus: Effect.succeed(ExitStatus.Exited({ code: ChildProcessSpawner.ExitCode(0) })),
     isRunning: Effect.succeed(false),
     kill: () => Effect.void,
     stderr: Stream.empty,

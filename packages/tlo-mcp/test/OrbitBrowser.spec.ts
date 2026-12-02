@@ -1,5 +1,6 @@
 import { describe, expect, it } from '@effect/vitest';
 import * as Arr from 'effect/Array';
+import * as Data from 'effect/Data';
 import * as Deferred from 'effect/Deferred';
 import * as Effect from 'effect/Effect';
 import * as Fiber from 'effect/Fiber';
@@ -22,6 +23,8 @@ import { listenForLogin } from '../src/oauth/callback.js';
 import { ORBIT_ORIGIN, type Session } from '../src/oauth/session.js';
 import { SessionStore } from '../src/oauth/store.js';
 import { PlatformLive } from '../src/platform.js';
+
+const ExitStatus = Data.taggedEnum<ChildProcessSpawner.ExitStatus>();
 
 vi.mock(import('../src/oauth/callback.js'), () => ({ listenForLogin: vi.fn<typeof listenForLogin>() }));
 
@@ -132,12 +135,15 @@ describe('orbit browser and operation cleanup', () => {
               }),
             );
 
+            const exitCode =
+              outcome === 'timeout' || outcome === 'interrupted'
+                ? Effect.never
+                : Effect.succeed(ChildProcessSpawner.ExitCode(outcome === 'success' ? 0 : 1));
+
             return ChildProcessSpawner.makeHandle({
               pid: ChildProcessSpawner.ProcessId(1),
-              exitCode:
-                outcome === 'timeout' || outcome === 'interrupted'
-                  ? Effect.never
-                  : Effect.succeed(ChildProcessSpawner.ExitCode(outcome === 'success' ? 0 : 1)),
+              exitCode,
+              exitStatus: Effect.map(exitCode, (code) => ExitStatus.Exited({ code })),
               isRunning: Effect.succeed(true),
               kill: () => Effect.void,
               stdin: Sink.drain,
