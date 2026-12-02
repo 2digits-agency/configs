@@ -24,6 +24,7 @@ import { dualNumericArityWithOptionalParameter } from './effect/dual-numeric-ari
 import { effectPromiseVsTryPromise } from './effect/effect-promise-vs-trypromise';
 import { noAlreadyStartedPromise } from './effect/no-already-started-promise';
 import { noAsyncEffectTry } from './effect/no-async-effect-try';
+import { noCauseBlindCatch } from './effect/no-cause-blind-catch';
 import { noDiscardedRunPromise } from './effect/no-discarded-run-promise';
 import { noDiscardedSchemaChecks } from './effect/no-discarded-schema-checks';
 import { noEffectAlchemyBarrelImports } from './effect/no-effect-alchemy-barrel-imports';
@@ -137,6 +138,7 @@ export const rules = {
   'effect-promise-vs-trypromise': effectPromiseVsTryPromise,
   'no-already-started-promise': noAlreadyStartedPromise,
   'no-async-effect-try': noAsyncEffectTry,
+  'no-cause-blind-catch': noCauseBlindCatch,
   'no-browser-api-in-render': noBrowserApiInRender,
   'no-constant-thunk': noConstantThunk,
   'no-discarded-run-promise': noDiscardedRunPromise,

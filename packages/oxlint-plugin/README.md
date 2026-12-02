@@ -81,6 +81,15 @@ The package exports all rules as `rules`, their names as `RuleName`, and the def
   handler also receives defects, so only `Effect.tapCause` exempts it. The `catchCause`, `.make`, PascalCase and logging cases are adapted from anti-slop's
   [`require-cause-when-narrowing`](https://github.com/K-Mistele/anti-slop/blob/main/src/effect/rules/require-cause-when-narrowing.ts);
   unlike upstream, a tap that does not log the failure, or that only logs one tag, does not exempt the handler.
+- Cause-blind recovery: `no-cause-blind-catch` reports `Effect.catchCause`, `Effect.matchCause`,
+  `matchCauseEffect` and their Eager variants whose failure handler ignores the Cause: no parameter, an `_` parameter,
+  or one the body never reads. Such a handler also recovers from defects and from interruptions inside the cause, such
+  as a joined fiber that was interrupted, in the same way as from a typed failure, and the cause is gone. (When the
+  fiber running it is interrupted, the handler is skipped.) It suggests `Effect.catch`, `match`, `matchEffect` or
+  `matchEager`, which let defects through; otherwise read the Cause, log it, or select causes with
+  `Effect.catchCauseIf`. A handler right after an `Effect.tapCause` step, or on a data-first `self` that is one, is
+  exempt, and so are test files. A handler that also builds a new error without the Cause is reported by
+  `preserve-caught-error` too; reading the Cause fixes both.
 - Local dates: `no-utc-iso-slicing` reports `.slice`, `.substring`, `.substr`, `.split`, `.replace` and `.replaceAll`
   on `x.toISOString()` or `DateTime.formatIso(x)`, and the matching `effect/String` steps in `pipe`, `flow` and
   `.pipe`. Both strings are UTC, so a sliced date is the previous day just after midnight in Europe/Amsterdam. Format
