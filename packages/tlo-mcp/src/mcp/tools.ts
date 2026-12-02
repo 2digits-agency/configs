@@ -59,7 +59,10 @@ export const EXPOSED_TOOLS: ReadonlyArray<string> = [
   'ListTodos',
   'GetTodo',
   'GetTodoDetail',
+  'CreateTodo',
+  'UpdateTodo',
   'MoveTodo',
+  'LinkTodo',
   'ListMessages',
   'AddMessage',
 
