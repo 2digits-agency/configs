@@ -1,67 +1,45 @@
 core:changelogs:
-  - content: "---\npackages:\n  \"@2digits/config-monorepo\":\n    type: patch\n---\n\n### Update the workspace tooling\n\n- Updated Node.js to `26.14.0` and pnpm to `12.25.1`\n- Updated `renovate` to `45.6.5` and `vitest` to `5.1.2`\n"
-    filename: 2026-12-01-71c4a8e6.md
-    v: 0.0.0
-  - content: "---\npackages:\n  \"@2digits/eslint-config\":\n    type: patch\n---\n\n### Update the JSDoc plugin and require Node.js 26.14.0\n\nUpdated the JSDoc plugin to 65.6.2 and `tailwind-csstree` to 0.4.3. The package's `engines` field and the Node.js\nversion the `n` plugin checks against are now 26.14.0.\n"
-    filename: 2026-12-01-5a1c9e02.md
-    v: 0.0.0
-  - content: "---\npackages:\n  \"@2digits/opencode-plugin\":\n    type: patch\n---\n\n### Update `posthog-node` to 6.2.1\n\nThe plugin now sends its events with `posthog-node` 6.2.1.\n"
-    filename: 2026-12-01-0f6b93d5.md
-    v: 0.0.0
-  - content: "---\npackages:\n  \"@2digits/oxlint-config\":\n    type: patch\n  \"@2digits/oxfmt-config\":\n    type: patch\n---\n\n### Update Oxlint to 1.96.0 and Oxfmt to 0.81.0\n\nThe configs now target `oxlint` 1.96.0 and `oxfmt` 0.81.0.\n"
-    filename: 2026-12-01-b37d40f1.md
-    v: 0.0.0
-  - content: "---\npackages:\n  \"@2digits/oxlint-plugin\":\n    type: patch\n---\n\n### Ignore methods and accessors named like data properties\n\n`effect/no-manual-tagged-construction`, `effect/no-overwritten-discriminant` and the Alchemy rules that read object\nproperties, such as `alchemy-domain-require-view-version`, now only count `key: value` and shorthand properties. A method\nor getter named `_tag` or `version` no longer counts as that property. The plugin also builds on `@oxlint/plugins`\n1.96.0.\n"
-    filename: 2026-12-01-e8d24c7a.md
+  - content: "---\npackages:\n  \"@2digits/tlo-mcp\":\n    type: minor\n---\n\n### Expose `CreateTodo`, `UpdateTodo` and `LinkTodo`\n\nThe gateway now forwards Orbit's `CreateTodo`, `UpdateTodo` and `LinkTodo` tools, so agents can create cards on a board, edit a card's title, description, owner, due date, priority or label, and link a card to a project task, ticket or other object. Each remains a single Orbit write that Executor approves separately. `GetBoardContext` lists them among the write tools for board changes.\n"
+    filename: 2026-12-02-tlo-todo-writes.md
     v: 0.0.0
 core:packages:
-  - changelogIds:
-      - 2026-12-01-71c4a8e6.md
-    id: npm:@2digits/config-monorepo
-    updated: true
+  - id: npm:@2digits/config-monorepo
+    updated: false
   - id: npm:@2digits/cli
+    updated: false
+  - id: npm:@2digits/eslint-config
     updated: false
   - id: npm:@2digits/constants
     updated: false
-  - changelogIds:
-      - 2026-12-01-5a1c9e02.md
-    id: npm:@2digits/eslint-config
-    updated: true
+  - id: npm:@2digits/opencode-plugin
+    updated: false
+  - id: npm:@2digits/oxfmt-config
+    updated: false
+  - id: npm:@2digits/oxlint-config
+    updated: false
   - id: npm:@2digits/eslint-plugin
     updated: false
-  - changelogIds:
-      - 2026-12-01-0f6b93d5.md
-    id: npm:@2digits/opencode-plugin
-    updated: true
-  - changelogIds:
-      - 2026-12-01-b37d40f1.md
-    id: npm:@2digits/oxfmt-config
-    updated: true
-  - changelogIds:
-      - 2026-12-01-b37d40f1.md
-    id: npm:@2digits/oxlint-config
-    updated: true
-  - changelogIds:
-      - 2026-12-01-e8d24c7a.md
-    id: npm:@2digits/oxlint-plugin
-    updated: true
+  - id: npm:@2digits/oxlint-plugin
+    updated: false
   - id: npm:@2digits/prettier-config
     updated: false
   - id: npm:@2digits/renovate-config
     updated: false
-  - id: npm:@2digits/tlo-mcp
-    updated: false
+  - changelogIds:
+      - 2026-12-02-tlo-todo-writes.md
+    id: npm:@2digits/tlo-mcp
+    updated: true
   - id: npm:@2digits/tsconfig
     updated: false
 npm:packages:
   - id: npm:@2digits/config-monorepo
   - id: npm:@2digits/cli
-  - id: npm:@2digits/constants
   - id: npm:@2digits/eslint-config
-  - id: npm:@2digits/eslint-plugin
+  - id: npm:@2digits/constants
   - id: npm:@2digits/opencode-plugin
   - id: npm:@2digits/oxfmt-config
   - id: npm:@2digits/oxlint-config
+  - id: npm:@2digits/eslint-plugin
   - id: npm:@2digits/oxlint-plugin
   - id: npm:@2digits/prettier-config
   - id: npm:@2digits/renovate-config
