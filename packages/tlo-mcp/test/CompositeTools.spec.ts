@@ -1032,9 +1032,14 @@ describe('composite errors', () => {
 
       const limited = yield* call('GetBoardContext', { board: 'anything' });
 
+      // McpServer's failure classification survives the rewrite.
       expect([limited.isError, limited._meta, textOf(limited)]).toStrictEqual([
         true,
-        { 'tlo-mcp/httpStatus': 429, 'tlo-mcp/retryAfter': '30' },
+        {
+          [McpSchema.TOOL_ERROR_META_KEY]: { kind: 'failure' },
+          'tlo-mcp/httpStatus': 429,
+          'tlo-mcp/retryAfter': '30',
+        },
         'Orbit rate limited this call; retry after 30. Not replayed.',
       ]);
     }).pipe(Effect.provide(requestContext), Effect.scoped),

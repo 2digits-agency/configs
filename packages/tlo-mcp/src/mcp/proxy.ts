@@ -5,6 +5,7 @@ import * as Layer from 'effect/Layer';
 import * as Opt from 'effect/Option';
 import * as P from 'effect/Predicate';
 import * as Schema from 'effect/Schema';
+import * as Struct from 'effect/Struct';
 import * as McpSchema from 'effect/ai/McpSchema';
 import * as McpServer from 'effect/ai/McpServer';
 
@@ -41,19 +42,32 @@ function rateLimited(retryAfter: string | undefined) {
 
 /**
  * McpServer returns a composite's `OrbitReadError` as JSON text and has no hook for `_meta`. Show the message instead,
- * and a rate limit the same way as forwarded tools.
+ * and a rate limit the same way as forwarded tools. The result keeps McpServer's `_meta`, such as its
+ * `McpSchema.ToolErrorInfo` classification.
  *
  * @param result
  */
 function readErrorResult(result: McpSchema.CallToolResult | McpSchema.InputRequired) {
-  const [block] = 'content' in result && result.isError === true ? result.content : [];
+  if (!('content' in result) || result.isError !== true) {
+    return result;
+  }
+
+  const [block] = result.content;
 
   return Opt.match(block?.type === 'text' ? decodeReadError(block.text) : Opt.none(), {
     onNone: () => result,
-    onSome: ({ message, status, retryAfter }) =>
-      status === 429
-        ? rateLimited(retryAfter)
-        : McpSchema.CallToolResult.make({ isError: true, content: [{ type: 'text', text: message }] }),
+    onSome: ({ message, status, retryAfter }) => {
+      const { content, _meta } =
+        status === 429
+          ? rateLimited(retryAfter)
+          : McpSchema.CallToolResult.make({ isError: true, content: [{ type: 'text', text: message }] });
+
+      return McpSchema.CallToolResult.make({
+        isError: true,
+        content,
+        _meta: Struct.assign(result._meta ?? {}, _meta ?? {}),
+      });
+    },
   });
 }
 
