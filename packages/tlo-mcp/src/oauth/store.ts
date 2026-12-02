@@ -38,7 +38,7 @@ export class SessionStore extends Context.Service<SessionStore, SessionStoreShap
 ) {}
 
 function quoteSecurity(value: string): string {
-  const escaped = Str.replaceAll(/["\\]/g, Str.String.raw`\$&`)(value);
+  const escaped = Str.replaceAll(value, /["\\]/g, Str.String.raw`\$&`);
 
   return `"${escaped}"`;
 }

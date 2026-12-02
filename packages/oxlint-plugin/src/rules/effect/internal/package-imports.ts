@@ -15,7 +15,7 @@ import { isStringLiteral, parentOf, staticPropertyName } from '../../../internal
 export function packageName(source: string): string {
   const [first, second] = Str.split(source, '/');
 
-  return P.isNotUndefined(second) && Str.startsWith('@')(first) ? `${first}/${second}` : first;
+  return P.isNotUndefined(second) && Str.startsWith(first, '@') ? `${first}/${second}` : first;
 }
 
 /**

@@ -123,9 +123,10 @@ function assignArguments(node: ESTree.ObjectExpression, sourceCode: OxlintSource
 
   if (!Arr.every(rest, isSpread)) {
     const overrides = Str.slice(
+      sourceCode.text,
       Tuple.get(second.range, 0),
       Tuple.get(Arr.lastNonEmpty(rest).range, 1),
-    )(sourceCode.text);
+    );
 
     return Opt.some(`${self}, { ${overrides} }`);
   }

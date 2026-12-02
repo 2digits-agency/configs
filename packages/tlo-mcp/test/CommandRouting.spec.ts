@@ -58,7 +58,7 @@ describe('command routing', () => {
 
         expect(routing.routes).toStrictEqual([route]);
 
-        if (Str.startsWith('gateway')(route)) {
+        if (Str.startsWith(route, 'gateway')) {
           expect(Exit.isFailure(exit)).toBeTruthy();
 
           if (Exit.isFailure(exit)) {

@@ -30,8 +30,9 @@ The package exports all rules as `rules`, their names as `RuleName`, and the def
 - Effect modules over native or hand-written logic: `prefer-effect-predicate`, `prefer-effect-array-ops`,
   `prefer-effect-number`, `prefer-equal`, and `prefer-struct-assign`. See
   [Effect modules over native logic](#effect-modules-over-native-logic).
-- Direct Effect combinators: `prefer-direct-effect-combinators` replaces indirect Option, Array, Result and Filter
-  chains with the API that does the same in one step. See [Direct Effect combinators](#direct-effect-combinators).
+- Direct Effect combinators: `prefer-direct-effect-combinators` replaces indirect Option, Array, Result, Filter and
+  String chains with the API that does the same in one step, and `prefer-data-first-call` calls String APIs data-first.
+  See [Direct Effect combinators](#direct-effect-combinators).
 - Syntax-safe Effect diagnostics proposed in open `Effect-TS/tsgo` issues: the remaining `cors-*`, `dual-*`,
   `no-*`, `prefer-*`, `preserve-*`, and `require-*` Effect rules.
 - Effect v4 API guidance for Array, DateTime, Duration, binary encodings, FileSystem, Filter, Headers, Match, Path, and Url,
@@ -80,6 +81,15 @@ The package exports all rules as `rules`, their names as `RuleName`, and the def
   handler also receives defects, so only `Effect.tapCause` exempts it. The `catchCause`, `.make`, PascalCase and logging cases are adapted from anti-slop's
   [`require-cause-when-narrowing`](https://github.com/K-Mistele/anti-slop/blob/main/src/effect/rules/require-cause-when-narrowing.ts);
   unlike upstream, a tap that does not log the failure, or that only logs one tag, does not exempt the handler.
+- Cause-blind recovery: `no-cause-blind-catch` reports `Effect.catchCause`, `Effect.matchCause`,
+  `matchCauseEffect` and their Eager variants whose failure handler ignores the Cause: no parameter, an `_` parameter,
+  or one the body never reads. Such a handler also recovers from defects and from interruptions inside the cause, such
+  as a joined fiber that was interrupted, in the same way as from a typed failure, and the cause is gone. (When the
+  fiber running it is interrupted, the handler is skipped.) It suggests `Effect.catch`, `match`, `matchEffect` or
+  `matchEager`, which let defects through; otherwise read the Cause, log it, or select causes with
+  `Effect.catchCauseIf`. A handler right after an `Effect.tapCause` step, or on a data-first `self` that is one, is
+  exempt, and so are test files. A handler that also builds a new error without the Cause is reported by
+  `preserve-caught-error` too; reading the Cause fixes both.
 - Local dates: `no-utc-iso-slicing` reports `.slice`, `.substring`, `.substr`, `.split`, `.replace` and `.replaceAll`
   on `x.toISOString()` or `DateTime.formatIso(x)`, and the matching `effect/String` steps in `pipe`, `flow` and
   `.pipe`. Both strings are UTC, so a sliced date is the previous day just after midnight in Europe/Amsterdam. Format
@@ -285,12 +295,13 @@ modules for structured text. Plain `JSON.parse` and `JSON.stringify` are left to
   `Csv.encodeString`/`encodeSchemaString`, which quote cells that contain the delimiter, quotes, or line breaks. A single
   comma list (`scopes.split(',')`), a multi-character separator such as `', '` or `'||'`, and line splits without a
   second split are not CSV and are allowed.
-- `prefer-effect-format-parser` reports parsers from third-party packages: `yaml` and `js-yaml` (use `Yaml`),
+- `prefer-effect-format-parser` reports parsers from third-party packages: `yaml` and `js-yaml` parsers and
+  serializers (`YAML.stringify`, `dump`, `loadAll`; use `Yaml.parse`, `parseAll`, `stringify` or `stringifyAll`),
   `smol-toml`, `@iarna/toml` and `toml` (`Toml`), `ini` (`Ini`), `json5` (`Json5`), `jsonc-parser`, `comment-json` and
   `strip-json-comments` (`Jsonc`), `papaparse`, `csv-parse`, `csv-stringify`, `csv-parser` and `fast-csv` (`Csv`),
   `fast-xml-parser`'s `XMLParser`, `xml2js`, `sax` and `@xmldom/xmldom`'s `DOMParser` (`Xml`), `ndjson` (`Ndjson`), and
-  `stream-json` and `@streamparser/json` (`JsonArray`). Effect's Yaml, Toml, Ini, Json5, and Jsonc only parse, so
-  serializers such as `YAML.stringify`, `js-yaml`'s `dump` and `smol-toml`'s `stringify` stay allowed.
+  `stream-json` and `@streamparser/json` (`JsonArray`). Effect's Toml, Ini, Json5, and Jsonc only parse, so their
+  serializers, such as `smol-toml`'s `stringify`, stay allowed.
 
 ## Effect modules over native logic
 
@@ -385,7 +396,7 @@ These rules only run in files that import Effect and complement the `preferEffec
 ## Direct Effect combinators
 
 `prefer-direct-effect-combinators` runs in files that import Effect. It reports two calls in a row that one Option, Array,
-Result or Filter API expresses, and callbacks that go through an API the outer call could apply itself. Each pattern
+Result, Filter or String API expresses, and callbacks that go through an API the outer call could apply itself. Each pattern
 matches the nested data-first form (`Opt.isSome(Opt.filter(o, p))`), `.pipe(...)` (`o.pipe(Opt.filter(p), Opt.isSome)`),
 `pipe(...)` and `flow(...)`, and a data-first call that starts a pipe (`Opt.some(x).pipe(Opt.filter(p))`). Calls are
 resolved through the file's imports, so `O.filter` after `import { Option as O } from 'effect'` or a named `filter`
@@ -413,6 +424,16 @@ import match too, and the fix reuses the namespace the chain already names, addi
   `getOrElse` → the `Result` getter.
 - Filter: `(x) => Result.isSuccess(f(x))` → `Filter.toPredicate(f)`; `(x) => Result.getSuccess(f(x))` →
   `Filter.toOption(f)`; `Opt.flatMap(o, Filter.toOption(f))` → `Opt.filterMap(o, f)`.
+- String: `Str.trim`, `Str.trimStart` or `Str.trimEnd` then `Str.isNonEmpty`/`isEmpty` → `Str.hasNonWhitespace`
+  (negated for `isEmpty`), new in Effect 4.2.0.
+
+`prefer-data-first-call` reports a data-last String API that is called at once, such as `Str.includes('x')(text)` or
+`Str.slice(0, n)(text)`, and fixes it to the data-first form Effect 4.2.0 added: `Str.includes(text, 'x')`. It covers
+`replace`, `replaceAll`, `slice`, `substring`, `includes`, `startsWith`, `endsWith`, `indexOf`, `lastIndexOf`,
+`localeCompare`, `match`, `matchAll`, `padStart`, `padEnd` and `repeat`. The fix needs `effect` 4.2.0 or later: before
+that, `Str.includes(text, 'x')` returns a function instead of a boolean. The fix is a suggestion when both the string
+and the other arguments can run code, such as `Str.includes(search())(read())`, because `self` then evaluates first.
+Data-last forms passed on, as in `Arr.filter(lines, Str.includes('x'))`, are not reported.
 
 Rewrites that keep the behavior are autofixed. The rest are suggestions or reports:
 
@@ -741,7 +762,7 @@ The exported `PaddingLineOption` type describes each configuration entry. No opt
 
 ### Other fixes
 
-Run `vpr lint:oxlint:fix` from the repository root to apply fixes from `consistent-schema-pipe`, `prefer-effect-duration`, `prefer-direct-effect-combinators`, `no-empty-effect-callback`,
+Run `vpr lint:oxlint:fix` from the repository root to apply fixes from `consistent-schema-pipe`, `prefer-effect-duration`, `prefer-direct-effect-combinators`, `prefer-data-first-call`, `no-empty-effect-callback`,
 `no-effect-alchemy-barrel-imports`, `prefer-effect-alchemy-namespace-imports`, `prefer-effect-number`,
 `prefer-effect-predicate`,
 `no-forwarding-lambda`, `alchemy-no-v1-worker-properties`, and `alchemy-no-deprecated-docker-constraints`.

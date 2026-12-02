@@ -230,7 +230,7 @@ export function functionUsesFirstParameter(node: FunctionNode): boolean {
     firstIdentifierParameter(node),
     (parameter) =>
       P.isNotNullish(node.body) &&
-      !Str.startsWith('_')(parameter.name) &&
+      !Str.startsWith(parameter.name, '_') &&
       containsIdentifier(node.body, parameter.name),
   );
 }

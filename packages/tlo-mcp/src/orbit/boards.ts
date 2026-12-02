@@ -119,7 +119,7 @@ const DetailText = Schema.Struct({
 function detailSections(text: string) {
   const [header = '', board = '', ...lines] = Arr.filter(
     Str.split(text, '\r\n'),
-    (line) => Str.isNonEmpty(Str.trim(line)) && line !== 'Linked:',
+    (line) => Str.hasNonWhitespace(line) && line !== 'Linked:',
   );
 
   return {

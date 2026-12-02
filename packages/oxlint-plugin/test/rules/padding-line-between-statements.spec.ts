@@ -275,7 +275,7 @@ tester.run('padding-line-between-statements', rule, {
       ] satisfies Array<[PaddingLineOption['prev'], string]>,
       ([prev, code]) => ({
         code,
-        output: Str.replace(/\n(\s*foo\(\);)/u, '\n\n$1')(code),
+        output: Str.replace(code, /\n(\s*foo\(\);)/u, '\n\n$1'),
         options: [Struct.assign(always, { prev })],
         errors: [{ messageId: 'expectedBlankLine' }],
       }),

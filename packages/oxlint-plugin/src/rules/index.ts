@@ -24,6 +24,7 @@ import { dualNumericArityWithOptionalParameter } from './effect/dual-numeric-ari
 import { effectPromiseVsTryPromise } from './effect/effect-promise-vs-trypromise';
 import { noAlreadyStartedPromise } from './effect/no-already-started-promise';
 import { noAsyncEffectTry } from './effect/no-async-effect-try';
+import { noCauseBlindCatch } from './effect/no-cause-blind-catch';
 import { noDiscardedRunPromise } from './effect/no-discarded-run-promise';
 import { noDiscardedSchemaChecks } from './effect/no-discarded-schema-checks';
 import { noEffectAlchemyBarrelImports } from './effect/no-effect-alchemy-barrel-imports';
@@ -51,6 +52,7 @@ import { noServiceOptionGetOrThrow } from './effect/no-service-option-get-or-thr
 import { noThrowInEffectCallback } from './effect/no-throw-in-effect-callback';
 import { noUppercaseHttpApiHeader } from './effect/no-uppercase-http-api-header';
 import { noZeroRetryTimes } from './effect/no-zero-retry-times';
+import { preferDataFirstCall } from './effect/prefer-data-first-call';
 import { preferDataMatch } from './effect/prefer-data-match';
 import { preferDirectEffectCombinators } from './effect/prefer-direct-effect-combinators';
 import { preferEffectAlchemyNamespaceImports } from './effect/prefer-effect-alchemy-namespace-imports';
@@ -136,6 +138,7 @@ export const rules = {
   'effect-promise-vs-trypromise': effectPromiseVsTryPromise,
   'no-already-started-promise': noAlreadyStartedPromise,
   'no-async-effect-try': noAsyncEffectTry,
+  'no-cause-blind-catch': noCauseBlindCatch,
   'no-browser-api-in-render': noBrowserApiInRender,
   'no-constant-thunk': noConstantThunk,
   'no-discarded-run-promise': noDiscardedRunPromise,
@@ -172,6 +175,7 @@ export const rules = {
   'no-utc-iso-slicing': noUtcIsoSlicing,
   'no-zero-retry-times': noZeroRetryTimes,
   'padding-line-between-statements': paddingLineBetweenStatements,
+  'prefer-data-first-call': preferDataFirstCall,
   'prefer-data-match': preferDataMatch,
   'prefer-direct-effect-combinators': preferDirectEffectCombinators,
   'prefer-effect-alchemy-namespace-imports': preferEffectAlchemyNamespaceImports,

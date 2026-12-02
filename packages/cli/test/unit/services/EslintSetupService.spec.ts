@@ -71,9 +71,9 @@ describe(EslintSetupService, () => {
           // Check config content
           const configContent = yield* fs.readFileString(configPath);
 
-          assertTrue(Str.includes('@2digits/eslint-config')(configContent));
+          assertTrue(Str.includes(configContent, '@2digits/eslint-config'));
 
-          assertTrue(Str.includes('export default twoDigits()')(configContent));
+          assertTrue(Str.includes(configContent, 'export default twoDigits()'));
 
           // Check package.json was updated
           const updatedPkg = yield* pm.readPackageJson({ id: tempDir });
@@ -447,9 +447,9 @@ describe(EslintSetupService, () => {
 
           const written = yield* fs.readFileString(configPath);
 
-          assertTrue(Str.includes('@2digits/eslint-config')(written));
+          assertTrue(Str.includes(written, '@2digits/eslint-config'));
 
-          assertTrue(Str.includes('export default twoDigits()')(written));
+          assertTrue(Str.includes(written, 'export default twoDigits()'));
         }),
       );
 
@@ -477,7 +477,7 @@ export default twoDigits({
 
           const written = yield* fs.readFileString(configPath);
 
-          assertTrue(Str.includes("ignores: ['apps/**', 'packages/**']")(written));
+          assertTrue(Str.includes(written, "ignores: ['apps/**', 'packages/**']"));
         }),
       );
 
@@ -504,7 +504,7 @@ export default twoDigits({
 
             const written = yield* fs.readFileString(configPath);
 
-            assertTrue(Str.includes('@2digits/eslint-config')(written));
+            assertTrue(Str.includes(written, '@2digits/eslint-config'));
           }
         }),
       );
@@ -725,7 +725,7 @@ export default twoDigits({
 
           const final = yield* fs.readFileString(configPath);
 
-          assertTrue(Str.includes('@2digits/eslint-config')(final));
+          assertTrue(Str.includes(final, '@2digits/eslint-config'));
         }),
       );
     }),

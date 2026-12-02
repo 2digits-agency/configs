@@ -34,7 +34,7 @@ export const requireTryPromiseAbortSignal = Rule.define({
               Opt.match(firstIdentifierParameter(thunk), {
                 onNone: () => ctx.report(Diagnostic.fromId({ node: thunk, messageId: 'missingSignal' })),
                 onSome: (signal) =>
-                  Str.startsWith('_')(signal.name) || functionUsesFirstParameter(thunk)
+                  Str.startsWith(signal.name, '_') || functionUsesFirstParameter(thunk)
                     ? Effect.void
                     : ctx.report(Diagnostic.fromId({ node: signal, messageId: 'unusedSignal' })),
               }),

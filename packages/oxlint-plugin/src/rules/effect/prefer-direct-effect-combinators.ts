@@ -44,7 +44,7 @@ import { isDetachableCallee, isEffectGuard, isSettledCallee } from '../functions
 import { functionResult } from './internal/callbacks';
 import { namespaceAlias } from './internal/import-style';
 
-type DataModule = 'Array' | 'Filter' | 'Option' | 'Result';
+type DataModule = 'Array' | 'Filter' | 'Option' | 'Result' | 'String';
 
 /**
  * An API of a data module, such as `Option.filter`, named by module and member whatever the file's import aliases.
@@ -53,7 +53,8 @@ type Api =
   | `Array.${Extract<keyof typeof Arr, string>}`
   | `Filter.${Extract<keyof typeof Filter, string>}`
   | `Option.${Extract<keyof typeof Opt, string>}`
-  | `Result.${Extract<keyof typeof Result, string>}`;
+  | `Result.${Extract<keyof typeof Result, string>}`
+  | `String.${Extract<keyof typeof Str, string>}`;
 
 /**
  * The data-first arity of each API a pattern starts from: `Option.filter(self, predicate)` takes 2, so
@@ -96,7 +97,14 @@ const arities: Readonly<Partial<Record<Api, 1 | 2>>> = {
   'Result.isSuccess': 1,
   'Result.map': 2,
   'Result.mapError': 2,
+  'String.isEmpty': 1,
+  'String.isNonEmpty': 1,
+  'String.trim': 1,
+  'String.trimEnd': 1,
+  'String.trimStart': 1,
 };
+
+const trims: ReadonlyArray<Api> = ['String.trim', 'String.trimStart', 'String.trimEnd'];
 
 /**
  * One call in a chain: `Option.filter(self, p)` data-first, or `Option.filter(p)` and `Option.isSome` as a data-last
@@ -653,6 +661,9 @@ const pairPatterns: ReadonlyArray<PairPattern> = [
   { inner: ['Array.head', 'Array.last'], outer: ['Option.isSome'], rewrite: to('Array.isReadonlyArrayNonEmpty') },
   { inner: ['Array.head', 'Array.last'], outer: ['Option.isNone'], rewrite: to('Array.isReadonlyArrayEmpty') },
   { inner: ['Array.reverse'], outer: ['Array.head'], rewrite: forArrays(to('Array.last')) },
+  // Any non-whitespace character survives trimming from either end, so all three trims check the same thing.
+  { inner: trims, outer: ['String.isNonEmpty'], rewrite: to('String.hasNonWhitespace') },
+  { inner: trims, outer: ['String.isEmpty'], rewrite: to('String.hasNonWhitespace', { negate: true }) },
   {
     inner: ['Result.map'],
     outer: ['Result.getOrElse'],
@@ -768,7 +779,7 @@ function replaceRange(sourceCode: OxlintSourceCode, node: ESTree.Node, range: Ra
 
   const [start, end] = node.range;
 
-  return `${Str.slice(start, Tuple.get(range, 0))(source)}${text}${Str.slice(Tuple.get(range, 1), end)(source)}`;
+  return `${Str.slice(source, start, Tuple.get(range, 0))}${text}${Str.slice(source, Tuple.get(range, 1), end)}`;
 }
 
 /**
@@ -988,13 +999,15 @@ const pairMessages = {
 } as const;
 
 /**
- * Prefer the Effect API that does in one step what a chain of Option, Array, Result or Filter calls does indirectly.
+ * Prefer the Effect API that does in one step what a chain of Option, Array, Result, Filter or String calls does
+ * indirectly.
  */
 export const preferDirectEffectCombinators = Rule.define({
   name: 'prefer-direct-effect-combinators',
   meta: ruleMeta({
     type: 'suggestion',
-    description: 'Prefer the direct Effect Option, Array, Result and Filter API over an indirect chain of calls.',
+    description:
+      'Prefer the direct Effect Option, Array, Result, Filter and String API over an indirect chain of calls.',
     messages: {
       pair: 'Use {{direct}} instead of {{inner}} followed by {{outer}}.',
       pairIfPure:

@@ -377,9 +377,10 @@ describe('getMyWorkday', () => {
       const { call } = yield* setup(
         Struct.assign(workdayReplies, {
           GetTimesheetWeek: Str.replace(
+            fixture('GetTimesheetWeek-mixed'),
             '- Mon 14:00 2h',
             '- Mon 07:30 1h ABSENCE Dentist  (api_id: ABEARLY00000001)\r\n- Mon 13:30 1h ABSENCE Doctor  (api_id: ABDOCTOR0000001)\r\n- Mon 14:00 2h',
-          )(fixture('GetTimesheetWeek-mixed')),
+          ),
         }),
       );
 
@@ -717,7 +718,7 @@ describe('ticket owner and project link', () => {
         ] as const,
         ([name, input]) =>
           Effect.flip(call(name, input)).pipe(
-            Effect.map(({ message }) => Str.startsWith(`Invalid parameters for tool '${name}'`)(message)),
+            Effect.map(({ message }) => Str.startsWith(message, `Invalid parameters for tool '${name}'`)),
           ),
         { concurrency: 1 },
       );
@@ -1032,9 +1033,14 @@ describe('composite errors', () => {
 
       const limited = yield* call('GetBoardContext', { board: 'anything' });
 
+      // McpServer's failure classification survives the rewrite.
       expect([limited.isError, limited._meta, textOf(limited)]).toStrictEqual([
         true,
-        { 'tlo-mcp/httpStatus': 429, 'tlo-mcp/retryAfter': '30' },
+        {
+          [McpSchema.TOOL_ERROR_META_KEY]: { kind: 'failure' },
+          'tlo-mcp/httpStatus': 429,
+          'tlo-mcp/retryAfter': '30',
+        },
         'Orbit rate limited this call; retry after 30. Not replayed.',
       ]);
     }).pipe(Effect.provide(requestContext), Effect.scoped),
@@ -1201,7 +1207,7 @@ describe('getBoardContext', () => {
       const { call } = yield* setup(
         Struct.assign(boardReplies, {
           ListBoardLists: Arr.join(
-            Arr.filter(Str.split(lists, '\r\n'), (line) => !Str.includes('KCNK9U9T62DZA49')(line)),
+            Arr.filter(Str.split(lists, '\r\n'), (line) => !Str.includes(line, 'KCNK9U9T62DZA49')),
             '\r\n',
           ),
         }),
@@ -1234,7 +1240,7 @@ class HttpRequestError extends Schema.TaggedError<HttpRequestError, { readonly b
   { cause: Schema.Unknown },
 ) {}
 
-const GATEWAY_KEY = Str.repeat(64)('b');
+const GATEWAY_KEY = Str.repeat('b', 64);
 
 const encodeJson = Schema.encodeEffect(Schema.Unknown.pipe(Schema.fromJsonString));
 

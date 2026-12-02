@@ -44,7 +44,7 @@ export const noNonAscii = Rule.define({
 
           yield* ctx.report({
             messageId: 'glyph',
-            data: { codePoint: Str.padStart(4, '0')(Str.toUpperCase(codePoint.value.toString(16))) },
+            data: { codePoint: Str.padStart(Str.toUpperCase(codePoint.value.toString(16)), 4, '0') },
             loc: {
               start: sourceCode.getLocFromIndex(index),
               end: sourceCode.getLocFromIndex(index + glyph.length),

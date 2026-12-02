@@ -65,7 +65,7 @@ function referenceFixes(variable: Variable, replacement: string, member: boolean
 
       const parent = identifier.parent;
 
-      if (reference.isWrite() || parent.type === 'ExportSpecifier' || Str.startsWith('JSX')(parent.type)) {
+      if (reference.isWrite() || parent.type === 'ExportSpecifier' || Str.startsWith(parent.type, 'JSX')) {
         return Opt.none();
       }
 

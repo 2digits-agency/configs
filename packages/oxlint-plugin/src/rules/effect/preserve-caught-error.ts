@@ -298,7 +298,7 @@ function constructsError(node: ESTree.Node, handler: FunctionNode, imports: Impo
     Opt.exists(
       Opt.flatMap(staticPath(errorClass), Arr.last),
       (name) =>
-        Str.endsWith('Error')(name) ||
+        Str.endsWith(name, 'Error') ||
         (/^\p{Lu}/u.test(name) && Opt.isNone(imports.path(errorClass)) && isFailureValue(node, handler, imports)),
     ),
   );

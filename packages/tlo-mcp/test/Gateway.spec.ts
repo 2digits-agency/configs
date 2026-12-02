@@ -17,7 +17,7 @@ import { gatewayKeyFile, gatewayRoutes, loadGatewayKey } from '../src/http/gatew
 import { OrbitClient } from '../src/mcp/OrbitClient.js';
 import { configDirectory, PlatformLive } from '../src/platform.js';
 
-const key = Str.repeat(64)('a');
+const key = Str.repeat('a', 64);
 
 const encodeJson = Schema.encodeEffect(Schema.Unknown.pipe(Schema.fromJsonString));
 

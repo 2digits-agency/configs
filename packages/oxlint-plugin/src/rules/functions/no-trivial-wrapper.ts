@@ -14,9 +14,9 @@ import { forwardedCall, isDetachableCallee, isEffectGuard, isTypeGuard } from '.
 const maxCalleeLength = 60;
 
 function calleeText(call: ESTree.CallExpression, sourceCode: OxlintSourceCode): string {
-  const text = Str.replaceAll(/\s+/gu, ' ')(sourceCode.getText(call.callee));
+  const text = Str.replaceAll(sourceCode.getText(call.callee), /\s+/gu, ' ');
 
-  return text.length > maxCalleeLength ? `${Str.slice(0, maxCalleeLength - 1)(text)}…` : text;
+  return text.length > maxCalleeLength ? `${Str.slice(text, 0, maxCalleeLength - 1)}…` : text;
 }
 
 /**

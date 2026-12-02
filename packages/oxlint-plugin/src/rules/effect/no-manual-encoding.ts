@@ -57,7 +57,7 @@ function patternCharacter(node: ESTree.Expression): Opt.Option<string> {
 
   const bracketed = /^\[(\\?.)\]$/u.exec(pattern)?.[1] ?? pattern;
 
-  return Opt.some(bracketed.length === 2 && Str.startsWith('\\')(bracketed) ? Str.slice(1)(bracketed) : bracketed);
+  return Opt.some(bracketed.length === 2 && Str.startsWith(bracketed, '\\') ? Str.slice(bracketed, 1) : bracketed);
 }
 
 /**

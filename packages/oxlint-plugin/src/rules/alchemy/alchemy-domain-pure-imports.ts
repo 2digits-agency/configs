@@ -17,9 +17,9 @@ const domainPackage = '@alchemy.run/domain';
 
 function isAllowed(source: string): boolean {
   return (
-    Str.startsWith('.')(source) ||
+    Str.startsWith(source, '.') ||
     source === 'effect' ||
-    Str.startsWith('effect/')(source) ||
+    Str.startsWith(source, 'effect/') ||
     source === domainPackage ||
     // Its other entrypoints host, publish or serve the model: `/Cloudflare`, `/Http`, `/Ai`, `/Cli`, `/Foldkit`.
     source === `${domainPackage}/Story`

@@ -354,7 +354,7 @@ const baseStatementTypes: Record<BasicStatementType, NodeTest> = {
     node.type === 'VariableDeclaration' &&
     Opt.exists(
       Arr.head(node.declarations),
-      ({ init }) => P.isNotNullish(init) && Str.startsWith('require(')(sourceCode.getText(init)),
+      ({ init }) => P.isNotNullish(init) && Str.startsWith(sourceCode.getText(init), 'require('),
     ),
   enum: keywordTester('TSEnumDeclaration', 'enum'),
   interface: keywordTester('TSInterfaceDeclaration', 'interface'),

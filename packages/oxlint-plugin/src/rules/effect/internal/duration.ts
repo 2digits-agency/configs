@@ -232,7 +232,7 @@ function formatNumber(value: number): string {
     return String(value);
   }
 
-  return Str.replaceAll(/\B(?=(?:\d{3})+$)/gu, '_')(String(value));
+  return Str.replaceAll(String(value), /\B(?=(?:\d{3})+$)/gu, '_');
 }
 
 /**

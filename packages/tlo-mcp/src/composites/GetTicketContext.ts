@@ -126,7 +126,7 @@ export const GetTicketContextHandler = Effect.gen(function* () {
     function onTicket({ work, description = '' }: TimeEntry) {
       const [number] = Str.split(description, ' ');
 
-      return Str.startsWith('ticket "')(work) && number === detail.number;
+      return Str.startsWith(work, 'ticket "') && number === detail.number;
     }
 
     // Orbit's text search also matches substrings (19087) and other fields, so a mention needs the number as a token.

@@ -24,7 +24,7 @@ tester.run('no-single-use-private-function', noSingleUsePrivateFunction, {
     'function walk(node) { return node.children.map(walk) }\nexport const tree = walk(root)',
     'function unused(x) { return x }',
     'function catalog<const A>(entries: A) { return entries }\nexport const routes = catalog([1, 2])',
-    `function r(e){return [${Str.repeat(200)('e,')}]}\nexport const a = r(1)`,
+    `function r(e){return [${Str.repeat('e,', 200)}]}\nexport const a = r(1)`,
     'function isMode(value: string): value is Mode { return modes.has(value) }\nexport const a = values.filter(isMode)',
     'function countdown(n) { return n > 0 ? countdown(n - 1) : 0 }',
     'const limit = 10\nexport const a = limit',

@@ -89,7 +89,7 @@ function isNumericExpression(node: ESTree.Expression, sourceCode: OxlintSourceCo
   return expression.type === 'CallExpression'
     ? Opt.exists(
         globalPath(sourceCode, expression.callee),
-        (path) => Str.startsWith('Math.')(path) || Arr.contains(numberParsers, path),
+        (path) => Str.startsWith(path, 'Math.') || Arr.contains(numberParsers, path),
       )
     : isNumericOperation(expression);
 }

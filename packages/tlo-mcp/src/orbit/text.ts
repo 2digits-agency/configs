@@ -97,7 +97,7 @@ export const Duration = Schema.String.check(Schema.isPattern(/^\d+h(?:[0-5]\d)?$
       return Number(hours) * 60 + Number(minutes);
     }),
     encode: SchemaGetter.transform(
-      (minutes) => `${Math.floor(minutes / 60)}h${Str.padStart(2, '0')(String(minutes % 60))}`,
+      (minutes) => `${Math.floor(minutes / 60)}h${Str.padStart(String(minutes % 60), 2, '0')}`,
     ),
   }),
 );
@@ -110,7 +110,7 @@ export const Duration = Schema.String.check(Schema.isPattern(/^\d+h(?:[0-5]\d)?$
 export const Timestamp = Schema.String.pipe(
   Schema.decodeTo(Schema.DateTimeZoned, {
     decode: SchemaGetter.transformEffect((local, options) => {
-      const iso = Str.replace(' ', 'T')(local);
+      const iso = Str.replace(local, ' ', 'T');
 
       return DateTime.makeZoned(`${iso}:00Z`, { timeZone: TIME_ZONE, adjustForTimeZone: true }).pipe(
         Opt.filter((zoned) => zoned.pipe(DateTime.formatIsoZoned, Str.startsWith(`${iso}:00`))),
@@ -166,7 +166,7 @@ export function Lines<TLine extends Schema.Top & { readonly Encoded: string }>(
       decode: SchemaGetter.transform((text) =>
         Arr.filter(
           Str.split(text, '\r\n'),
-          (row) => Str.isNonEmpty(Str.trim(row)) && !Arr.some(ignore, (pattern) => pattern.test(row)),
+          (row) => Str.hasNonWhitespace(row) && !Arr.some(ignore, (pattern) => pattern.test(row)),
         ),
       ),
       encode: SchemaGetter.forbiddenEncoding,
