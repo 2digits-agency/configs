@@ -90,7 +90,7 @@ export const noForwardingLambda = Rule.define({
     const report = Effect.fnUntraced(function* (node: FunctionNode, call: ESTree.CallExpression) {
       const text = sourceCode.getText(call.callee);
 
-      const callee = Str.includes('\n')(text) ? 'the callee' : `\`${text}\``;
+      const callee = Str.includes(text, '\n') ? 'the callee' : `\`${text}\``;
 
       const diagnostic = Diagnostic.fromId({ node, messageId: 'forwardingLambda', data: { callee } });
 

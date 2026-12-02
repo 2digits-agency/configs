@@ -161,7 +161,7 @@ describe('timesheet week parser', () => {
       const open = fixture(OPEN_WEEK);
 
       const swapped = yield* decode(GetTimesheetWeek)(
-        Str.replace('| Day | State | Logged | Planned |', '| Day | State | Planned | Logged |')(open),
+        Str.replace(open, '| Day | State | Logged | Planned |', '| Day | State | Planned | Logged |'),
       ).pipe(Effect.flip);
 
       expect(swapped.message).toContain('Unexpected line: "| Day | State | Planned | Logged |');
@@ -172,7 +172,7 @@ describe('timesheet week parser', () => {
 
       expect(noDays.message).toBe('Expected a value with a length of 7\n  at ["days"]');
 
-      const duration = yield* decode(GetTimesheetWeek)(Str.replace('- Mon 09:00 0h15', '- Mon 09:00 0h99')(open)).pipe(
+      const duration = yield* decode(GetTimesheetWeek)(Str.replace(open, '- Mon 09:00 0h15', '- Mon 09:00 0h99')).pipe(
         Effect.flip,
       );
 
@@ -181,7 +181,7 @@ describe('timesheet week parser', () => {
       );
 
       const date = yield* decode(ListTimeEntries)(
-        Str.replace('- 2026-10-20 12:10', '- 2026-02-30 12:10')(fixture('ListTimeEntries-ticket')),
+        Str.replace(fixture('ListTimeEntries-ticket'), '- 2026-10-20 12:10', '- 2026-02-30 12:10'),
       ).pipe(Effect.flip);
 
       expect(date.message).toBe('Expected an existing yyyy-MM-dd HH:mm\n  at ["entries"][0]["start"]');
@@ -193,27 +193,27 @@ describe('timesheet week parser', () => {
       const open = fixture(OPEN_WEEK);
 
       const noColumns = yield* decode(GetTimesheetWeek)(
-        Str.replace('| Day | State | Logged | Planned | Absence | Capacity |\r\n', '')(open),
+        Str.replace(open, '| Day | State | Logged | Planned | Absence | Capacity |\r\n', ''),
       ).pipe(Effect.flip);
 
       expect(noColumns.message).toBe('Expected a value with a length of 1\n  at ["columns"]');
 
       const shifted = yield* decode(GetTimesheetWeek)(
-        Str.replace('| Tue 2026-10-27 |', '| Mon 2026-10-27 |')(open),
+        Str.replace(open, '| Tue 2026-10-27 |', '| Mon 2026-10-27 |'),
       ).pipe(Effect.flip);
 
       expect(shifted.message).toContain('Expected day rows Mon to Sun with consecutive dates from the week start');
 
       const mixed = fixture('GetTimesheetWeek-mixed');
 
-      const scheduled = yield* decode(GetTimesheetWeek)(Str.replace('[PLANNED]', '[SCHEDULED]')(mixed)).pipe(
+      const scheduled = yield* decode(GetTimesheetWeek)(Str.replace(mixed, '[PLANNED]', '[SCHEDULED]')).pipe(
         Effect.flip,
       );
 
       expect(scheduled.message).toContain('Unexpected line: "- Wed 10:00 0h30 [SCHEDULED]');
 
       const awaiting = yield* decode(GetTimesheetWeek)(
-        Str.replace('(pending approval)', '(awaiting approval)')(fixture('GetTimesheetWeek-planned')),
+        Str.replace(fixture('GetTimesheetWeek-planned'), '(pending approval)', '(awaiting approval)'),
       ).pipe(Effect.flip);
 
       expect(awaiting.message).toContain('Unexpected line: "- Mon 09:00 8h ABSENCE (awaiting approval)');
@@ -246,7 +246,7 @@ describe('list parsers', () => {
       const text = fixture('ListTimeEntries-ticket');
 
       const capped = yield* decode(ListTimeEntries)(
-        Str.replace('4 time entries:', '100 time entries (more exist — narrow the filters):')(text),
+        Str.replace(text, '4 time entries:', '100 time entries (more exist — narrow the filters):'),
       );
 
       expect([(yield* decode(ListTimeEntries)(text)).truncated, capped.truncated]).toStrictEqual([false, true]);
@@ -258,7 +258,7 @@ describe('list parsers', () => {
   it.effect('reads time entries whose description contains a bare line feed', () =>
     Effect.gen(function* () {
       const { entries } = yield* decode(ListTimeEntries)(
-        Str.replace('— Work note', '— Work\nnote')(fixture('ListTimeEntries-ticket')),
+        Str.replace(fixture('ListTimeEntries-ticket'), '— Work note', '— Work\nnote'),
       );
 
       expect(Opt.getOrUndefined(Arr.findFirst(entries, (entry) => entry.id === 'ACNC5EVRCW4A2GT'))?.description).toBe(
@@ -270,7 +270,7 @@ describe('list parsers', () => {
   it.effect('keeps a " — " and quotes inside a ticket name in the work', () =>
     Effect.gen(function* () {
       const { days } = yield* decode(GetTimesheetWeek)(
-        Str.replaceAll('Support ticket A', 'Support — ticket A')(fixture(OPEN_WEEK)),
+        Str.replaceAll(fixture(OPEN_WEEK), 'Support ticket A', 'Support — ticket A'),
       );
 
       const entry = Opt.flatMap(Arr.head(days), (monday) =>
@@ -283,7 +283,7 @@ describe('list parsers', () => {
       );
 
       const { days: quoted } = yield* decode(GetTimesheetWeek)(
-        Str.replaceAll('Support ticket A', 'Support "case" — ticket A')(fixture(OPEN_WEEK)),
+        Str.replaceAll(fixture(OPEN_WEEK), 'Support ticket A', 'Support "case" — ticket A'),
       );
 
       assertSome(
@@ -340,13 +340,13 @@ describe('list parsers', () => {
   it.effect('reads planning work and absence notes that contain a bare line feed', () =>
     Effect.gen(function* () {
       const [planned] = yield* decode(ListPlannedEntries)(
-        Str.replace('/ Morning stand-up 2026 |', '/ Morning\nstand-up 2026 |')(fixture('ListPlannedEntries')),
+        Str.replace(fixture('ListPlannedEntries'), '/ Morning stand-up 2026 |', '/ Morning\nstand-up 2026 |'),
       );
 
       expect(planned?.work).toBe('2050 Stand-up 2026 / Morning\nstand-up 2026');
 
       const absences = yield* decode(ListAbsences)(
-        Str.replace('— privé ', '— privé\nmiddag ')(fixture('ListAbsences')),
+        Str.replace(fixture('ListAbsences'), '— privé ', '— privé\nmiddag '),
       );
 
       expect(Opt.getOrUndefined(Arr.findFirst(absences, ({ id }) => id === 'AB1MRN24STSHJZ2'))?.note).toBe(
@@ -560,13 +560,13 @@ describe('lines seen live', () => {
   it.effect('fails on an unknown card owner, and keeps a pipe in an absence user name out of the type', () =>
     Effect.gen(function* () {
       const owner = yield* decode(GetTodoDetail)(
-        Str.replace('Owner: unassigned', 'Owner: someone-else')(fixture('GetTodoDetail-label')),
+        Str.replace(fixture('GetTodoDetail-label'), 'Owner: unassigned', 'Owner: someone-else'),
       ).pipe(Effect.flip);
 
       expect(owner.message).toContain('Unexpected line: "Owner: someone-else"');
 
       const [absence] = yield* decode(ListAbsences)(
-        Str.replace('| Alex Example |', '| Alex | Example |')(fixture('ListAbsences')),
+        Str.replace(fixture('ListAbsences'), '| Alex Example |', '| Alex | Example |'),
       );
 
       expect(absence?.type).toBe('Holiday');
@@ -600,7 +600,7 @@ describe('format changes', () => {
   it.effect('fail with a SchemaError naming the line Orbit sent', () =>
     Effect.gen(function* () {
       const week = yield* decode(GetTimesheetWeek)(
-        Str.replace('| Mon 2026-10-26 | OPEN | 8h |', '| Mon 2026-10-26 | OPEN | 8 hours |')(fixture(OPEN_WEEK)),
+        Str.replace(fixture(OPEN_WEEK), '| Mon 2026-10-26 | OPEN | 8h |', '| Mon 2026-10-26 | OPEN | 8 hours |'),
       ).pipe(Effect.flip);
 
       expect(Schema.isSchemaError(week)).toBeTruthy();
@@ -610,7 +610,7 @@ describe('format changes', () => {
       );
 
       const tasks = yield* decode(ListMyTasks)(
-        Str.replace('| 1h | PTEQ4TF9Y52WMP6 |', '| 1h | ? |')(fixture('ListMyTasks')),
+        Str.replace(fixture('ListMyTasks'), '| 1h | PTEQ4TF9Y52WMP6 |', '| 1h | ? |'),
       ).pipe(Effect.flip);
 
       expect(tasks.message).toContain('Unexpected line: "| 1929 2D | Existing business Sales');
@@ -618,7 +618,7 @@ describe('format changes', () => {
       expect(tasks.message).toContain('at [0]');
 
       const absences = yield* decode(ListAbsences)(
-        Str.replace('| APPROVED  (api_id', '| ON HOLD  (api_id')(fixture('ListAbsences')),
+        Str.replace(fixture('ListAbsences'), '| APPROVED  (api_id', '| ON HOLD  (api_id'),
       ).pipe(Effect.flip);
 
       expect(absences.message).toContain('Unexpected line');
@@ -628,7 +628,7 @@ describe('format changes', () => {
   it.effect('fail with the JSON path for JSON results', () =>
     Effect.gen(function* () {
       const error = yield* decode(ListTicketComments)(
-        Str.replace('"2026-10-20 11:38"', '"20-10-2026 11:38"')(fixture('ListTicketComments')),
+        Str.replace(fixture('ListTicketComments'), '"2026-10-20 11:38"', '"20-10-2026 11:38"'),
       ).pipe(Effect.flip);
 
       expect(error.message).toContain('["comments"][0]["date"]');

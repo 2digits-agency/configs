@@ -62,7 +62,7 @@ export function barrelModuleSource(source: string, moduleName: string): Opt.Opti
 export function submoduleName(source: string): Opt.Option<string> {
   const isSubmodule =
     !isNamedImportEffectSource(source) &&
-    (Str.startsWith('effect/')(source) || Str.startsWith('alchemy/')(source) || isEffectPackageSubmodule(source));
+    (Str.startsWith(source, 'effect/') || Str.startsWith(source, 'alchemy/') || isEffectPackageSubmodule(source));
 
   return isSubmodule ? Opt.liftPredicate(Arr.lastNonEmpty(Str.split(source, '/')), isModuleName) : Opt.none();
 }

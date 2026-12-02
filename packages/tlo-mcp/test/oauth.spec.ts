@@ -255,7 +255,7 @@ describe('orbit OAuth', () => {
       const fetchMock: typeof globalThis.fetch = (input, init) => {
         const url = input instanceof Request ? input.url : String(input);
 
-        const isToken = Str.endsWith('/access_token')(url);
+        const isToken = Str.endsWith(url, '/access_token');
 
         if (isToken) {
           refreshes++;

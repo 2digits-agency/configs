@@ -42,7 +42,7 @@ const attributeProbePattern =
   /^(?:;\s*(?:HttpOnly|Secure|Partitioned|Path|Domain|Max-Age|Expires|SameSite)\b|HttpOnly$|Max-Age=|SameSite=)/iu;
 
 function isCookieName(name: string): boolean {
-  return Str.includes('cookie')(Str.toLowerCase(name));
+  return Str.includes(Str.toLowerCase(name), 'cookie');
 }
 
 /**

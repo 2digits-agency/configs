@@ -124,7 +124,7 @@ tester.run('no-function-config-default binding proof', noFunctionConfigDefault, 
       `import { withDefault as fallback } from 'effect/Config'; fallback(${thunk});`,
     ],
     (body) => {
-      const column = Opt.getOrThrow(Str.indexOf(thunk)(body));
+      const column = Opt.getOrThrow(Str.indexOf(body, thunk));
 
       return {
         code: `${configImport}\n${body}`,

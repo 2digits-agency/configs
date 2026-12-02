@@ -147,7 +147,7 @@ export const GetBoardContextHandler = Effect.gen(function* () {
     // ListTodos shows "<card> | <board>"; both names can contain " | ", so cut the known board name off the end.
     const suffix = ` | ${board.name}`;
 
-    const unnamed = Arr.filter(cards, ({ heading }) => !Str.endsWith(suffix)(heading));
+    const unnamed = Arr.filter(cards, ({ heading }) => !Str.endsWith(heading, suffix));
 
     if (!params.details && Arr.isReadonlyArrayNonEmpty(unnamed)) {
       return yield* Effect.fail(
@@ -168,7 +168,7 @@ export const GetBoardContextHandler = Effect.gen(function* () {
     const boardCards = Arr.map(cards, (card, index) => {
       const detail = details[index];
 
-      return boardCard(card, detail?.name ?? Str.slice(0, card.heading.length - suffix.length)(card.heading), detail);
+      return boardCard(card, detail?.name ?? Str.slice(card.heading, 0, card.heading.length - suffix.length), detail);
     });
 
     return BoardContext.make({

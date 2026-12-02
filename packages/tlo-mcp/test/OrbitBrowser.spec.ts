@@ -102,18 +102,18 @@ describe('orbit browser and operation cleanup', () => {
             signals.push(init.signal);
           }
 
-          if (Str.endsWith('/register')(url)) {
+          if (Str.endsWith(url, '/register')) {
             registrations++;
           }
 
-          if (Str.endsWith('/access_token')(url)) {
+          if (Str.endsWith(url, '/access_token')) {
             grants++;
           }
 
           const response = Response.json(
-            Str.endsWith('/register')(url)
+            Str.endsWith(url, '/register')
               ? { client_id: 'client' }
-              : Str.endsWith('/access_token')(url)
+              : Str.endsWith(url, '/access_token')
                 ? { access_token: 'access', token_type: 'Bearer', expires_in: 3600 }
                 : metadata,
           );
@@ -243,7 +243,7 @@ describe('orbit browser and operation cleanup', () => {
             '',
           );
 
-          expect(Str.includes(`Open this URL in your browser:\n${url.href}\n`)(output)).toBe(
+          expect(Str.includes(output, `Open this URL in your browser:\n${url.href}\n`)).toBe(
             outcome === 'nonzero' || outcome === 'timeout',
           );
         }).pipe(
@@ -284,7 +284,7 @@ describe('orbit browser and operation cleanup', () => {
           signals.push(init.signal);
         }
 
-        if (!Str.endsWith('/register')(url)) {
+        if (!Str.endsWith(url, '/register')) {
           discoveries++;
 
           return Promise.resolve(Response.json(discoveries === 1 ? {} : metadata));

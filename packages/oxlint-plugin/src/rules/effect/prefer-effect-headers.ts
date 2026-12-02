@@ -188,8 +188,8 @@ function isDestination(owner: ESTree.Node, destination: ESTree.Expression): bool
 
 function hasComma(node: ESTree.Node): boolean {
   return (
-    (isStringLiteral(node) && Str.includes(',')(node.value)) ||
-    (node.type === 'TemplateElement' && Str.includes(',')(node.value.cooked ?? node.value.raw))
+    (isStringLiteral(node) && Str.includes(node.value, ',')) ||
+    (node.type === 'TemplateElement' && Str.includes(node.value.cooked ?? node.value.raw, ','))
   );
 }
 

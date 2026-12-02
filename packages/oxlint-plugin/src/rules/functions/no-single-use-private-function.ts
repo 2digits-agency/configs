@@ -113,7 +113,7 @@ export const noSingleUsePrivateFunction = Rule.define({
 
     const imports = yield* importBindings;
 
-    if (Str.endsWith('.d.ts')(ctx.filename)) {
+    if (Str.endsWith(ctx.filename, '.d.ts')) {
       return {};
     }
 

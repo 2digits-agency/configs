@@ -41,7 +41,7 @@ describe(PackageManagerService, () => {
 
           const root = yield* service.resolveRoot();
 
-          assertTrue(Str.includes(dir)(root));
+          assertTrue(Str.includes(root, dir));
         }),
       );
     });
@@ -121,7 +121,7 @@ describe(PackageManagerService, () => {
 
           // Should have executed a pnpm add command
           const addCommand = Opt.getOrUndefined(
-            Arr.findFirst(executed, (cmd) => Str.includes('add')(cmd.command) || cmd.shell === true),
+            Arr.findFirst(executed, (cmd) => Str.includes(cmd.command, 'add') || cmd.shell === true),
           );
 
           assertTrue(P.isNotUndefined(addCommand));
@@ -174,9 +174,9 @@ describe(PackageManagerService, () => {
           const cmd = yield* service.runScriptCommand({ script: 'test' });
 
           // Should return a pnpm command
-          assertTrue(Str.includes('pnpm')(cmd));
+          assertTrue(Str.includes(cmd, 'pnpm'));
 
-          assertTrue(Str.includes('test')(cmd));
+          assertTrue(Str.includes(cmd, 'test'));
 
           expect(cmd).toMatchInlineSnapshot(`"pnpm run test"`);
         }),

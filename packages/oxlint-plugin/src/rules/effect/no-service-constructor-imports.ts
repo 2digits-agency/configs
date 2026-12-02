@@ -31,7 +31,7 @@ export const noServiceConstructorImports = Rule.define({
   *create() {
     const ctx = yield* RuleContext;
 
-    if (isTestFilename(Str.replaceAll('\\', '/')(ctx.filename))) {
+    if (isTestFilename(Str.replaceAll(ctx.filename, '\\', '/'))) {
       return {};
     }
 

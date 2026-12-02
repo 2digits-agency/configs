@@ -17,11 +17,11 @@ export default defineConfig({
       {
         name: 'replace-version',
         transform(code) {
-          if (!Str.includes('__REPLACE_VERSION__')(code)) {
+          if (!Str.includes(code, '__REPLACE_VERSION__')) {
             return;
           }
 
-          return Str.replaceAll('__REPLACE_VERSION__', pkg.version)(code);
+          return Str.replaceAll(code, '__REPLACE_VERSION__', pkg.version);
         },
       },
     ],

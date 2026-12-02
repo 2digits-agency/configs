@@ -59,7 +59,7 @@ export const OrbitLive = Layer.effect(
 
         const isTextError = Arr.some(
           result.content,
-          (block) => block.type === 'text' && Str.startsWith(TEXT_ERROR_PREFIX)(block.text),
+          (block) => block.type === 'text' && Str.startsWith(block.text, TEXT_ERROR_PREFIX),
         );
 
         if (isTextError || result.isError === true) {

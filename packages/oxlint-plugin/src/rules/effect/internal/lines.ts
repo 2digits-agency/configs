@@ -61,7 +61,7 @@ const lineBreakPattern = /^(?:\(\?:|[()|?*+[\]]|\\r|\\n)+$/u;
 export function isNewlineSeparator(node: ESTree.Node): boolean {
   return (
     Opt.exists(staticString(node), (text) => text === '\n' || text === '\r\n') ||
-    Opt.exists(regexPattern(node), (pattern) => Str.includes(String.raw`\n`)(pattern) && lineBreakPattern.test(pattern))
+    Opt.exists(regexPattern(node), (pattern) => Str.includes(pattern, String.raw`\n`) && lineBreakPattern.test(pattern))
   );
 }
 

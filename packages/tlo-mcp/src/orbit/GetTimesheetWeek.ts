@@ -149,7 +149,7 @@ const IGNORE = [/^\|---/, /^Week total: /, /^Entries:$/, /^Planned entries can b
 function sections(text: string) {
   const [header = '', ...lines] = Arr.filter(
     Str.split(text, '\r\n'),
-    (line) => Str.isNonEmpty(Str.trim(line)) && !Arr.some(IGNORE, (pattern) => pattern.test(line)),
+    (line) => Str.hasNonWhitespace(line) && !Arr.some(IGNORE, (pattern) => pattern.test(line)),
   );
 
   const isEntry = Str.startsWith('- ');

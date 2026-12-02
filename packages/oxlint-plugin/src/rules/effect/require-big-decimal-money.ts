@@ -94,7 +94,7 @@ const nonAmountWords: ReadonlySet<string> = new Set([
  * @param name Field name.
  */
 function nameWords(name: string): ReadonlyArray<string> {
-  const spaced = Str.replaceAll(/([a-z\d])([A-Z])/gu, '$1 $2')(name);
+  const spaced = Str.replaceAll(name, /([a-z\d])([A-Z])/gu, '$1 $2');
 
   return Arr.filter(Str.split(Str.toLowerCase(spaced), /[\s_-]+/u), Str.isNonEmpty);
 }
@@ -147,7 +147,7 @@ export const requireBigDecimalMoney = Rule.define({
                   name,
                   schema,
                   // `Schema.BigDecimal` encodes to a JSON string; a string input needs the decoding variant.
-                  replacement: Str.endsWith('FromString')(schema)
+                  replacement: Str.endsWith(schema, 'FromString')
                     ? 'Schema.BigDecimalFromString'
                     : 'Schema.BigDecimal (its JSON codec encodes a string)',
                 },

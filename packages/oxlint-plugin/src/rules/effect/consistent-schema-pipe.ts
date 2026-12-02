@@ -184,7 +184,7 @@ function hasPipe(
 
   if (Opt.isSome(member)) {
     // Schema.Constraint and its subtypes are not Pipeable, unlike Schema.Top and the schemas built on it.
-    return Opt.some(!Str.startsWith('Constraint')(member.value));
+    return Opt.some(!Str.startsWith(member.value, 'Constraint'));
   }
 
   const { typeName } = declared;

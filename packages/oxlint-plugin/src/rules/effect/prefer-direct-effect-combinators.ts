@@ -779,7 +779,7 @@ function replaceRange(sourceCode: OxlintSourceCode, node: ESTree.Node, range: Ra
 
   const [start, end] = node.range;
 
-  return `${Str.slice(start, Tuple.get(range, 0))(source)}${text}${Str.slice(Tuple.get(range, 1), end)(source)}`;
+  return `${Str.slice(source, start, Tuple.get(range, 0))}${text}${Str.slice(source, Tuple.get(range, 1), end)}`;
 }
 
 /**

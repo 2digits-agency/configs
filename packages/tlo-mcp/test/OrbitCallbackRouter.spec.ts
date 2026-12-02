@@ -27,7 +27,7 @@ describe('orbit callback router', () => {
       expect(Number(redirect.port)).toBeGreaterThan(0);
 
       for (const url of [
-        Str.replace('/callback', '/wrong?state=secret&code=valid')(callback.redirectUri),
+        Str.replace(callback.redirectUri, '/callback', '/wrong?state=secret&code=valid'),
         `${callback.redirectUri}?code=valid`,
         `${callback.redirectUri}?state=wrong&code=valid`,
         `${callback.redirectUri}?state=secret&state=secret&code=valid`,
