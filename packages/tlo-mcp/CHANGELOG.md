@@ -1,3 +1,18 @@
+## @2digits/tlo-mcp@2.8.2
+
+### Update `effect` to 4.2.0
+
+The package now builds on `effect` 4.2.0 and `@effect/platform-node` 4.2.0.
+
+### Keep Effect's tool error classification on composite failures
+
+Composite tools that fail now keep the `website.effect/toolError` entry Effect 4.2.0 adds to a tool result's `_meta`,
+next to `tlo-mcp/httpStatus` and `tlo-mcp/retryAfter`, so clients can tell a declared failure from an internal error.
+
+### Update `@yielded/oauth` to 0.1.0-beta.50
+
+The gateway now builds on `@yielded/oauth` 0.1.0-beta.50 and its new discovery, grant and client authentication APIs.
+
 ## @2digits/tlo-mcp@2.8.1
 
 ### Wait out Orbit rate limits while the gateway starts

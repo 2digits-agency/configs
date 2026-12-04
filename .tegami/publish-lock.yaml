@@ -1,32 +1,87 @@
 core:changelogs:
-  - content: "---\npackages:\n  \"@2digits/tlo-mcp\":\n    type: patch\n---\n\n### Wait out Orbit rate limits while the gateway starts\n\nWhen Orbit answers the startup handshake or tool discovery (`initialize`, `notifications/initialized`, `tools/list`) with HTTP 429, the gateway now waits for its `Retry-After` and sends the request again, instead of exiting. Orbit can limit a session to one MCP request per minute, so startup can take a few minutes; it is bounded by 10 minutes per phase. Tool calls are still never replayed.\n"
-    filename: 2026-11-19-tlo-mcp-startup-retry-after.md
+  - content: "---\npackages:\n  \"@2digits/config-monorepo\":\n    type: patch\n---\n\n### Update the workspace tooling\n\n- Updated `@effect/vitest` to `4.2.0`, `@useblacksmith/vitest` to `0.7.2`, `knip` to `6.50.0` and `renovate` to\n  `45.12.1`\n"
+    filename: 2026-12-02-150cdb7f.md
+    v: 0.0.0
+  - content: "---\npackages:\n  \"@2digits/config-monorepo\":\n    type: patch\n---\n\n### Update the workspace tooling\n\n- Updated pnpm to 12.26.0, `vite-plus` to 1.9.0, `tsrs` to 7.1.0-beta.tsrs8, `@effect/tsgo` to 0.74.4,\n  `@useblacksmith/vitest` to 0.8.3, `knip` to 6.51.1 and `renovate` to 45.14.1.\n- `vite-plus` now resolves `tsrs` from the catalog, because `effect-tsgo` patches that copy too.\n"
+    filename: 2026-12-04-e5a7c9d1.md
+    v: 0.0.0
+  - content: "---\npackages:\n  \"@2digits/eslint-config\":\n    type: patch\n---\n\n### Update the JSDoc plugin and `globals`\n\nUpdated `eslint-plugin-jsdoc` to 65.6.3 and `globals` to 17.15.0.\n"
+    filename: 2026-12-02-1e39d427.md
+    v: 0.0.0
+  - content: "---\npackages:\n  \"@2digits/eslint-config\":\n    type: patch\n---\n\n### Update the Storybook plugin to 11 and other ESLint plugins\n\n- Updated `eslint-plugin-storybook` to 11.0.2. Storybook 11 replaces `storybook/meta-inline-properties` with\n  `storybook/static-csf-properties`, which the config now enables. Rename the rule in your own overrides.\n- Updated `@eslint-react/eslint-plugin` to 5.30.8, `@next/eslint-plugin-next` to 16.5.0 and `eslint-plugin-jsdoc` to\n  65.7.0.\n"
+    filename: 2026-12-04-a1c3e5f7.md
+    v: 0.0.0
+  - content: "---\npackages:\n  \"@2digits/opencode-plugin\":\n    type: patch\n---\n\n### Update `posthog-node` to 6.3.0\n\nThe plugin now sends its events with `posthog-node` 6.3.0.\n"
+    filename: 2026-12-02-e593def5.md
+    v: 0.0.0
+  - content: "---\npackages:\n  \"@2digits/opencode-plugin\":\n    type: patch\n---\n\n### Update `posthog-node` to 6.4.2\n\nThe plugin now sends its events with `posthog-node` 6.4.2.\n"
+    filename: 2026-12-04-d4f6b8c0.md
+    v: 0.0.0
+  - content: "---\npackages:\n  npm:@2digits/oxlint-config:\n    type: minor\n---\n\n## Ship a `fixing-oxlint-errors` agent skill\n\nThe package now ships an agent skill that explains, per rule, how to fix a failure the way the config intends: the\nfix to make, the shortcut that only hides it (casts, `!`, disable comments), and when a scoped override is right, such\nas Vitest rules on Playwright tests or the Astro environment for `.astro` files. It covers the rules that fail in\n2digits projects today, each on its own page with failing code and the fix, and warns that the Effect String\nautofixes need `effect` 4.2.0.\n\npnpm 12.11 and later links it into your agent skill directories on install once you approve it with\n`pnpm approve @2digits/oxlint-config`, or add this to `pnpm-workspace.yaml`:\n\n```yaml\npermissions:\n  '@2digits/oxlint-config':\n    skills: true\n```\n\nWithout pnpm, install it with the [skills](https://www.skills.sh/) CLI:\n`npx skills add 2digits-agency/configs --skill fixing-oxlint-errors`.\n"
+    filename: 2026-12-03-098ab525.md
+    v: 0.0.0
+  - content: "---\npackages:\n  \"@2digits/oxlint-plugin\":\n    type: patch\n  \"@2digits/tlo-mcp\":\n    type: patch\n---\n\n### Update `effect` to 4.2.0\n\nThe package now builds on `effect` 4.2.0 and `@effect/platform-node` 4.2.0.\n"
+    filename: 2026-12-02-236ff889.md
+    v: 0.0.0
+  - content: "---\npackages:\n  \"@2digits/oxlint-plugin\":\n    type: minor\n---\n\n### Use the String and Yaml APIs of Effect 4.2.0\n\n- New `prefer-data-first-call` reports a data-last String API that is called at once, such as\n  `Str.includes('x')(text)`, and fixes it to the data-first form Effect 4.2.0 adds: `Str.includes(text, 'x')`. The fix\n  needs `effect` 4.2.0 or later.\n- `prefer-direct-effect-combinators` reports `Str.trim`, `Str.trimStart` or `Str.trimEnd` followed by `Str.isNonEmpty`\n  or `Str.isEmpty`, nested or in a `pipe` or `flow`, and fixes it to `Str.hasNonWhitespace`, new in Effect 4.2.0\n  (negated for `isEmpty`).\n- `prefer-effect-format-parser` now also reports the `yaml` and `js-yaml` serializers (`YAML.stringify`, `dump`) and\n  `js-yaml`'s `loadAll`, since Effect 4.2.0 adds `Yaml.stringify`, `Yaml.stringifyAll` and `Yaml.parseAll`.\n"
+    filename: 2026-12-02-55210b60.md
+    v: 0.0.0
+  - content: "---\npackages:\n  \"@2digits/oxlint-plugin\":\n    type: minor\n---\n\n### Report cause handlers that ignore their Cause\n\nNew `no-cause-blind-catch` reports `Effect.catchCause`, `Effect.matchCause`, `matchCauseEffect` and their Eager\nvariants whose failure handler ignores the Cause. Such a handler also recovers from defects and from interruptions in\nthe cause as if they were typed failures, and drops the cause. It suggests `Effect.catch`, `match`, `matchEffect` or\n`matchEager`. Handlers right after an `Effect.tapCause` step and test files are exempt.\n"
+    filename: 2026-12-02-d5243a55.md
+    v: 0.0.0
+  - content: "---\npackages:\n  \"@2digits/prettier-config\":\n    type: patch\n---\n\n### Update `prettier` to 3.10.2\n\nThe config now expects `prettier` 3.10.2.\n"
+    filename: 2026-12-04-c3e5a7b9.md
+    v: 0.0.0
+  - content: "---\npackages:\n  \"@2digits/tlo-mcp\":\n    type: patch\n---\n\n### Keep Effect's tool error classification on composite failures\n\nComposite tools that fail now keep the `website.effect/toolError` entry Effect 4.2.0 adds to a tool result's `_meta`,\nnext to `tlo-mcp/httpStatus` and `tlo-mcp/retryAfter`, so clients can tell a declared failure from an internal error.\n"
+    filename: 2026-12-02-bb21a03f.md
+    v: 0.0.0
+  - content: "---\npackages:\n  \"@2digits/tlo-mcp\":\n    type: patch\n---\n\n### Update `@yielded/oauth` to 0.1.0-beta.50\n\nThe gateway now builds on `@yielded/oauth` 0.1.0-beta.50 and its new discovery, grant and client authentication APIs.\n"
+    filename: 2026-12-04-b2d4f6a8.md
     v: 0.0.0
 core:packages:
-  - id: npm:@2digits/config-monorepo
-    updated: false
+  - changelogIds:
+      - 2026-12-02-150cdb7f.md
+      - 2026-12-04-e5a7c9d1.md
+    id: npm:@2digits/config-monorepo
+    updated: true
   - id: npm:@2digits/cli
     updated: false
   - id: npm:@2digits/constants
     updated: false
-  - id: npm:@2digits/eslint-config
-    updated: false
+  - changelogIds:
+      - 2026-12-02-1e39d427.md
+      - 2026-12-04-a1c3e5f7.md
+    id: npm:@2digits/eslint-config
+    updated: true
   - id: npm:@2digits/eslint-plugin
     updated: false
-  - id: npm:@2digits/opencode-plugin
-    updated: false
+  - changelogIds:
+      - 2026-12-02-e593def5.md
+      - 2026-12-04-d4f6b8c0.md
+    id: npm:@2digits/opencode-plugin
+    updated: true
   - id: npm:@2digits/oxfmt-config
     updated: false
-  - id: npm:@2digits/oxlint-config
-    updated: false
-  - id: npm:@2digits/oxlint-plugin
-    updated: false
-  - id: npm:@2digits/prettier-config
-    updated: false
+  - changelogIds:
+      - 2026-12-03-098ab525.md
+    id: npm:@2digits/oxlint-config
+    updated: true
+  - changelogIds:
+      - 2026-12-02-236ff889.md
+      - 2026-12-02-55210b60.md
+      - 2026-12-02-d5243a55.md
+    id: npm:@2digits/oxlint-plugin
+    updated: true
+  - changelogIds:
+      - 2026-12-04-c3e5a7b9.md
+    id: npm:@2digits/prettier-config
+    updated: true
   - id: npm:@2digits/renovate-config
     updated: false
   - changelogIds:
-      - 2026-11-19-tlo-mcp-startup-retry-after.md
+      - 2026-12-02-236ff889.md
+      - 2026-12-02-bb21a03f.md
+      - 2026-12-04-b2d4f6a8.md
     id: npm:@2digits/tlo-mcp
     updated: true
   - id: npm:@2digits/tsconfig
