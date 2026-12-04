@@ -5997,11 +5997,6 @@ Backward pagination arguments
    */
   'storybook/hierarchy-separator'?: Linter.RuleEntry<[]>
   /**
-   * Meta should only have inline properties
-   * @see https://github.com/storybookjs/storybook/blob/next/code/lib/eslint-plugin/docs/rules/meta-inline-properties.md
-   */
-  'storybook/meta-inline-properties'?: Linter.RuleEntry<StorybookMetaInlineProperties>
-  /**
    * Meta should use `satisfies Meta`
    * @see https://github.com/storybookjs/storybook/blob/next/code/lib/eslint-plugin/docs/rules/meta-satisfies-type.md
    */
@@ -6017,7 +6012,7 @@ Backward pagination arguments
    */
   'storybook/no-renderer-packages'?: Linter.RuleEntry<[]>
   /**
-   * storiesOf is deprecated and should not be used
+   * storiesOf was removed in Storybook 8.0; use CSF instead.
    * @see https://github.com/storybookjs/storybook/blob/next/code/lib/eslint-plugin/docs/rules/no-stories-of.md
    */
   'storybook/no-stories-of'?: Linter.RuleEntry<[]>
@@ -6036,6 +6031,11 @@ Backward pagination arguments
    * @see https://github.com/storybookjs/storybook/blob/next/code/lib/eslint-plugin/docs/rules/prefer-pascal-case.md
    */
   'storybook/prefer-pascal-case'?: Linter.RuleEntry<[]>
+  /**
+   * CSF properties that Storybook reads statically must be analyzable
+   * @see https://github.com/storybookjs/storybook/blob/next/code/lib/eslint-plugin/docs/rules/static-csf-properties.md
+   */
+  'storybook/static-csf-properties'?: Linter.RuleEntry<[]>
   /**
    * A story file must contain at least one story export
    * @see https://github.com/storybookjs/storybook/blob/next/code/lib/eslint-plugin/docs/rules/story-exports.md
@@ -12285,6 +12285,13 @@ type JsdocRequireThrows = []|[{
   })[]
   
   exemptedBy?: string[]
+  
+  publicOnly?: (boolean | {
+    ancestorsOnly?: boolean
+    cjs?: boolean
+    esm?: boolean
+    window?: boolean
+  })
 }]
 // ----- jsdoc/require-yields -----
 type JsdocRequireYields = []|[{
@@ -14682,10 +14689,6 @@ type SpacedComment = []|[("always" | "never")]|[("always" | "never"), {
     markers?: string[]
     balanced?: boolean
   }
-}]
-// ----- storybook/meta-inline-properties -----
-type StorybookMetaInlineProperties = []|[{
-  csfVersion?: number
 }]
 // ----- storybook/no-uninstalled-addons -----
 type StorybookNoUninstalledAddons = []|[{
