@@ -289,8 +289,8 @@ catalogs:
       specifier: 1.6.28
       version: 1.6.28
     '@yielded/oauth':
-      specifier: 0.1.0-beta.49
-      version: 0.1.0-beta.49
+      specifier: 0.1.0-beta.50
+      version: 0.1.0-beta.50
     dedent:
       specifier: 1.7.2
       version: 1.7.2
@@ -1201,7 +1201,7 @@ importers:
         version: 0.7.0(effect@4.2.0)(undici@8.13.1)
       '@yielded/oauth':
         specifier: 'catalog:'
-        version: 0.1.0-beta.49(effect@4.2.0)
+        version: 0.1.0-beta.50(effect@4.2.0)
       dedent:
         specifier: 'catalog:'
         version: 1.7.2
@@ -4608,10 +4608,10 @@ packages:
     engines: {node: '>=18.12.0'}
     hasBin: true
 
-  '@yielded/oauth@0.1.0-beta.49':
-    resolution: {integrity: sha512-72QK+QroH2umLKLTeeW+eaErNWgCWoTfx3tjvvEeChWrTj4P5EqpdHw13KLbFM3/OnqJocRuYwX5XR1GxluMVg==}
+  '@yielded/oauth@0.1.0-beta.50':
+    resolution: {integrity: sha512-hWfDGul5ZXhCi8tmLXJpvs/o27UrLIiC/VShi37eOgS2qYQ7ir3JyqhMNAUcDGUHHmVQsAcMsqAPKXWPTjC/pw==}
     peerDependencies:
-      effect: ^4.1.2
+      effect: ^4.1.4
 
   '@yuku-core/binding-android-arm64@0.19.0':
     resolution: {integrity: sha512-wdL2XmTiZixAOaHk9Z0JJZ8u9Qm8d333Zjpc6gaxXFX+UR5BlsfxZ7a2+2Rm71pamppsPYGUGFq2oVLbh6DISw==}
@@ -11457,7 +11457,7 @@ snapshots:
     transitivePeerDependencies:
       - typanion
 
-  '@yielded/oauth@0.1.0-beta.49(effect@4.2.0)':
+  '@yielded/oauth@0.1.0-beta.50(effect@4.2.0)':
     dependencies:
       effect: 4.2.0
 
