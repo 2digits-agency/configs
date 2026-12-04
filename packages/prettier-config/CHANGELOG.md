@@ -1,3 +1,9 @@
+## @2digits/prettier-config@4.0.56
+
+### Update `prettier` to 3.10.2
+
+The config now expects `prettier` 3.10.2.
+
 ## @2digits/prettier-config@4.0.55
 
 ### Update `prettier` to 3.10.1

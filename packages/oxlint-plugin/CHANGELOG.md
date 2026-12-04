@@ -1,3 +1,27 @@
+## @2digits/oxlint-plugin@0.16.0
+
+### Update `effect` to 4.2.0
+
+The package now builds on `effect` 4.2.0 and `@effect/platform-node` 4.2.0.
+
+### Use the String and Yaml APIs of Effect 4.2.0
+
+- New `prefer-data-first-call` reports a data-last String API that is called at once, such as
+  `Str.includes('x')(text)`, and fixes it to the data-first form Effect 4.2.0 adds: `Str.includes(text, 'x')`. The fix
+  needs `effect` 4.2.0 or later.
+- `prefer-direct-effect-combinators` reports `Str.trim`, `Str.trimStart` or `Str.trimEnd` followed by `Str.isNonEmpty`
+  or `Str.isEmpty`, nested or in a `pipe` or `flow`, and fixes it to `Str.hasNonWhitespace`, new in Effect 4.2.0
+  (negated for `isEmpty`).
+- `prefer-effect-format-parser` now also reports the `yaml` and `js-yaml` serializers (`YAML.stringify`, `dump`) and
+  `js-yaml`'s `loadAll`, since Effect 4.2.0 adds `Yaml.stringify`, `Yaml.stringifyAll` and `Yaml.parseAll`.
+
+### Report cause handlers that ignore their Cause
+
+New `no-cause-blind-catch` reports `Effect.catchCause`, `Effect.matchCause`, `matchCauseEffect` and their Eager
+variants whose failure handler ignores the Cause. Such a handler also recovers from defects and from interruptions in
+the cause as if they were typed failures, and drops the cause. It suggests `Effect.catch`, `match`, `matchEffect` or
+`matchEager`. Handlers right after an `Effect.tapCause` step and test files are exempt.
+
 ## @2digits/oxlint-plugin@0.15.1
 
 ### Ignore methods and accessors named like data properties

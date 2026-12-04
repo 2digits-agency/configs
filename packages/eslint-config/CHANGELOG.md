@@ -1,3 +1,16 @@
+## @2digits/eslint-config@5.13.7
+
+### Update the JSDoc plugin and `globals`
+
+Updated `eslint-plugin-jsdoc` to 65.6.3 and `globals` to 17.15.0.
+
+### Update the Storybook plugin to 11 and other ESLint plugins
+
+- Updated `eslint-plugin-storybook` to 11.0.2. Storybook 11 replaces `storybook/meta-inline-properties` with
+  `storybook/static-csf-properties`, which the config now enables. Rename the rule in your own overrides.
+- Updated `@eslint-react/eslint-plugin` to 5.30.8, `@next/eslint-plugin-next` to 16.5.0 and `eslint-plugin-jsdoc` to
+  65.7.0.
+
 ## @2digits/eslint-config@5.13.6
 
 ### Update the JSDoc plugin and require Node.js 26.14.0
