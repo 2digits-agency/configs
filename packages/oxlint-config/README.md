@@ -20,6 +20,28 @@ export default twoDigits(
 );
 ```
 
+## Agent skill: fixing lint failures
+
+The package ships the `fixing-oxlint-errors` agent skill. It tells an agent, per rule, how the config expects a
+failure to be fixed, which shortcuts only hide it, and when a scoped override is the right fix, such as Vitest rules
+on Playwright tests. pnpm 12.11 and later links it into your agent skill directories on install once you approve it
+with `pnpm approve @2digits/oxlint-config`, or add this to `pnpm-workspace.yaml`:
+
+```yaml
+permissions:
+  '@2digits/oxlint-config':
+    skills: true
+```
+
+Without pnpm, install it with the [skills](https://www.skills.sh/) CLI:
+
+```sh
+npx skills add 2digits-agency/configs --skill fixing-oxlint-errors
+```
+
+Each rule has a page in `skills/fixing-oxlint-errors/rules/` with failing code and the expected fix. The package's
+tests lint every example against the config, so a page can't drift from what the rule reports.
+
 ## React web checks
 
 Enable the web profile explicitly with `twoDigits({ react: { web: true } })`. These additional web checks stay off by
