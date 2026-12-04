@@ -427,8 +427,8 @@ catalogs:
       specifier: 6.3.0
       version: 6.3.0
     prettier:
-      specifier: 3.10.1
-      version: 3.10.1
+      specifier: 3.10.2
+      version: 3.10.2
     prettier-plugin-jsdoc:
       specifier: 1.8.1
       version: 1.8.1
@@ -973,7 +973,7 @@ importers:
         version: 0.81.0(vite-plus@1.8.0(@arethetypeswrong/core@0.18.5)(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@typescript/native-preview@7.0.0-dev.20260707.2)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@arethetypeswrong/core@0.18.5)(@types/node@26.6.11)(@typescript/native-preview@7.0.0-dev.20260707.2)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(jiti@2.7.0)(oxlint-tsgolint@7.0.2009)(publint@0.3.25)(typescript@7.1.0-beta)(vitest@5.1.1)(yaml@2.9.1))
       prettier:
         specifier: 'catalog:'
-        version: 3.10.1
+        version: 3.10.2
       publint:
         specifier: 'catalog:'
         version: 0.3.25
@@ -1122,22 +1122,22 @@ importers:
         version: link:../constants
       '@ianvs/prettier-plugin-sort-imports':
         specifier: 'catalog:'
-        version: 4.7.1(@prettier/plugin-oxc@0.2.4)(prettier@3.10.1)(supports-color@7.2.0)
+        version: 4.7.1(@prettier/plugin-oxc@0.2.4)(prettier@3.10.2)(supports-color@7.2.0)
       '@prettier/plugin-oxc':
         specifier: 'catalog:'
         version: 0.2.4
       '@prettier/plugin-xml':
         specifier: 'catalog:'
-        version: 3.4.2(prettier@3.10.1)
+        version: 3.4.2(prettier@3.10.2)
       local-pkg:
         specifier: 'catalog:'
         version: 2.0.0
       prettier-plugin-jsdoc:
         specifier: 'catalog:'
-        version: 1.8.1(prettier@3.10.1)(supports-color@7.2.0)
+        version: 1.8.1(prettier@3.10.2)(supports-color@7.2.0)
       prettier-plugin-tailwindcss:
         specifier: 'catalog:'
-        version: 0.8.1(@ianvs/prettier-plugin-sort-imports@4.7.1(@prettier/plugin-oxc@0.2.4)(prettier@3.10.1)(supports-color@7.2.0))(@prettier/plugin-oxc@0.2.4)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.1)(supports-color@7.2.0))(prettier@3.10.1)
+        version: 0.8.1(@ianvs/prettier-plugin-sort-imports@4.7.1(@prettier/plugin-oxc@0.2.4)(prettier@3.10.2)(supports-color@7.2.0))(@prettier/plugin-oxc@0.2.4)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.2)(supports-color@7.2.0))(prettier@3.10.2)
     devDependencies:
       '@2digits/tsconfig':
         specifier: workspace:*
@@ -1153,7 +1153,7 @@ importers:
         version: 7.0.0-dev.20260707.2
       prettier:
         specifier: 'catalog:'
-        version: 3.10.1
+        version: 3.10.2
       publint:
         specifier: 'catalog:'
         version: 0.3.25
@@ -7275,6 +7275,11 @@ packages:
     engines: {node: '>=14'}
     hasBin: true
 
+  prettier@3.10.2:
+    resolution: {integrity: sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ==}
+    engines: {node: '>=14'}
+    hasBin: true
+
   pretty-format@27.5.1:
     resolution: {integrity: sha512-Qb1gy5OrP5+zDf2Bvnzdl3jsTf1qXVMazbvCoKhtKqVs4/YK4ozX4gKQJJVyNe+cajNPn0KoC0MC3FUmaHWEmQ==}
     engines: {node: ^10.13.0 || ^12.13.0 || ^14.15.0 || >=15.0.0}
@@ -9475,13 +9480,13 @@ snapshots:
 
   '@humanwhocodes/retry@0.4.3': {}
 
-  '@ianvs/prettier-plugin-sort-imports@4.7.1(@prettier/plugin-oxc@0.2.4)(prettier@3.10.1)(supports-color@7.2.0)':
+  '@ianvs/prettier-plugin-sort-imports@4.7.1(@prettier/plugin-oxc@0.2.4)(prettier@3.10.2)(supports-color@7.2.0)':
     dependencies:
       '@babel/generator': 7.28.5
       '@babel/parser': 7.28.6
       '@babel/traverse': 7.28.3(supports-color@7.2.0)
       '@babel/types': 7.28.6
-      prettier: 3.10.1
+      prettier: 3.10.2
       semver: 7.8.5
     optionalDependencies:
       '@prettier/plugin-oxc': 0.2.4
@@ -10490,10 +10495,10 @@ snapshots:
     dependencies:
       oxc-parser: 0.158.0
 
-  '@prettier/plugin-xml@3.4.2(prettier@3.10.1)':
+  '@prettier/plugin-xml@3.4.2(prettier@3.10.2)':
     dependencies:
       '@xml-tools/parser': 1.0.11
-      prettier: 3.10.1
+      prettier: 3.10.2
 
   '@protobufjs/aspromise@1.1.2': {}
 
@@ -14329,24 +14334,26 @@ snapshots:
 
   prelude-ls@1.2.1: {}
 
-  prettier-plugin-jsdoc@1.8.1(prettier@3.10.1)(supports-color@7.2.0):
+  prettier-plugin-jsdoc@1.8.1(prettier@3.10.2)(supports-color@7.2.0):
     dependencies:
       binary-searching: 2.0.5
       comment-parser: 1.4.9
       mdast-util-from-markdown: 2.0.3(supports-color@7.2.0)
-      prettier: 3.10.1
+      prettier: 3.10.2
     transitivePeerDependencies:
       - supports-color
 
-  prettier-plugin-tailwindcss@0.8.1(@ianvs/prettier-plugin-sort-imports@4.7.1(@prettier/plugin-oxc@0.2.4)(prettier@3.10.1)(supports-color@7.2.0))(@prettier/plugin-oxc@0.2.4)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.1)(supports-color@7.2.0))(prettier@3.10.1):
+  prettier-plugin-tailwindcss@0.8.1(@ianvs/prettier-plugin-sort-imports@4.7.1(@prettier/plugin-oxc@0.2.4)(prettier@3.10.2)(supports-color@7.2.0))(@prettier/plugin-oxc@0.2.4)(prettier-plugin-jsdoc@1.8.1(prettier@3.10.2)(supports-color@7.2.0))(prettier@3.10.2):
     dependencies:
-      prettier: 3.10.1
+      prettier: 3.10.2
     optionalDependencies:
-      '@ianvs/prettier-plugin-sort-imports': 4.7.1(@prettier/plugin-oxc@0.2.4)(prettier@3.10.1)(supports-color@7.2.0)
+      '@ianvs/prettier-plugin-sort-imports': 4.7.1(@prettier/plugin-oxc@0.2.4)(prettier@3.10.2)(supports-color@7.2.0)
       '@prettier/plugin-oxc': 0.2.4
-      prettier-plugin-jsdoc: 1.8.1(prettier@3.10.1)(supports-color@7.2.0)
+      prettier-plugin-jsdoc: 1.8.1(prettier@3.10.2)(supports-color@7.2.0)
 
   prettier@3.10.1: {}
+
+  prettier@3.10.2: {}
 
   pretty-format@27.5.1:
     dependencies:
