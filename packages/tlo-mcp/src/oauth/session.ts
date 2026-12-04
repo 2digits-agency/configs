@@ -1,4 +1,5 @@
-import type * as OAuth from '@yielded/oauth/OAuth';
+import * as ClientAuth from '@yielded/oauth/ClientAuth';
+import type * as Grant from '@yielded/oauth/Grant';
 import * as P from 'effect/Predicate';
 import * as Redacted from 'effect/Redacted';
 import * as Schema from 'effect/Schema';
@@ -25,7 +26,7 @@ export class Session extends Schema.Class<Session, { readonly brand: unique symb
    */
   static update(
     client: Pick<Session, 'clientId' | 'clientSecret' | 'refreshToken'>,
-    tokens: OAuth.TokenSet,
+    tokens: Grant.TokenSet,
     now: number,
   ) {
     const refreshToken = tokens.refreshToken ?? client.refreshToken;
@@ -52,8 +53,8 @@ export class OrbitAuthError extends Schema.TaggedError<OrbitAuthError, { readonl
   },
 ) {}
 
-export function authentication(session: Pick<Session, 'clientSecret'>): OAuth.Authentication {
+export function authentication(session: Pick<Session, 'clientSecret'>): ClientAuth.Method {
   return P.isUndefined(session.clientSecret)
-    ? { method: 'none', publicClient: true }
-    : { method: 'client_secret_post', secret: session.clientSecret.pipe(Redacted.value, Redacted.make) };
+    ? ClientAuth.none
+    : ClientAuth.secretPost(session.clientSecret.pipe(Redacted.value, Redacted.make));
 }

@@ -1,3 +1,5 @@
+import * as Discovery from '@yielded/oauth/Discovery';
+import * as Grant from '@yielded/oauth/Grant';
 import * as OAuth from '@yielded/oauth/OAuth';
 import * as Pkce from '@yielded/oauth/Pkce';
 import * as Clock from 'effect/Clock';
@@ -13,6 +15,7 @@ import * as Schema from 'effect/Schema';
 import * as Semaphore from 'effect/Semaphore';
 import * as Digest from 'effect/crypto/Digest';
 import * as SecureRandom from 'effect/crypto/SecureRandom';
+import * as Base64Url from 'effect/encoding/Base64Url';
 import * as FetchHttpClient from 'effect/http/FetchHttpClient';
 import * as HttpClient from 'effect/http/HttpClient';
 import * as HttpClientRequest from 'effect/http/HttpClientRequest';
@@ -65,7 +68,7 @@ export const OrbitAuthLayer = Layer.effect(
           return yield* OrbitAuthError.make({ message: 'Could not discover Orbit OAuth endpoints.' });
         }
 
-        const metadata = yield* response.json.pipe(Effect.flatMap(Schema.decodeUnknownEffect(OAuth.Metadata)));
+        const metadata = yield* response.json.pipe(Effect.flatMap(Schema.decodeUnknownEffect(Discovery.Metadata)));
 
         if (
           metadata.issuer !== ORBIT_ORIGIN ||
@@ -75,7 +78,7 @@ export const OrbitAuthLayer = Layer.effect(
           return yield* OrbitAuthError.make({ message: 'Unexpected Orbit endpoints; refusing to send credentials.' });
         }
 
-        return metadata;
+        return yield* Discovery.makeLocal(metadata);
       },
       Effect.scoped,
       Effect.timeout('15 seconds'),
@@ -111,18 +114,17 @@ export const OrbitAuthLayer = Layer.effect(
         });
       }
 
-      const metadata = yield* discover;
+      const discovery = yield* discover;
 
       const client = yield* OAuth.make({
-        metadata,
         clientId: session.clientId,
-        authentication: authentication(session),
-        timeoutMs: 15_000,
-      });
+        clientAuth: authentication(session),
+        timeout: '15 seconds',
+      }).pipe(Effect.provideService(Discovery.Discovery, discovery));
 
-      const tokens = yield* client
-        .refreshGrant({ refreshToken: session.refreshToken, resources: [ORBIT_RESOURCE] })
-        .pipe(Effect.flatMap(OAuth.tokens));
+      const tokens = yield* client.exchange(
+        Grant.refreshToken({ refreshToken: session.refreshToken, resources: [ORBIT_RESOURCE] }),
+      );
 
       const currentTime = yield* Clock.currentTimeMillis;
 
@@ -182,11 +184,11 @@ export const OrbitAuthLayer = Layer.effect(
     );
 
     const login = Effect.fn('OrbitAuth.login')(function* () {
-      const metadata = yield* discover;
+      const discovery = yield* discover;
 
-      const state = yield* Pkce.random();
+      const state = yield* random.randomBytes(32).pipe(Effect.map((bytes) => Redacted.make(Base64Url.encode(bytes))));
 
-      const pkce = yield* Pkce.make();
+      const pkce = yield* Pkce.generate;
 
       const callback = yield* state.pipe(Redacted.value, listenForLogin);
 
@@ -198,11 +200,10 @@ export const OrbitAuthLayer = Layer.effect(
       };
 
       const client = yield* OAuth.make({
-        metadata,
-        ...identity,
-        authentication: authentication(identity),
-        timeoutMs: 15_000,
-      });
+        clientId: identity.clientId,
+        clientAuth: authentication(identity),
+        timeout: '15 seconds',
+      }).pipe(Effect.provideService(Discovery.Discovery, discovery));
 
       const url = yield* client.authorizationUrl({
         redirectUri: callback.redirectUri,
@@ -216,14 +217,14 @@ export const OrbitAuthLayer = Layer.effect(
 
       const code = yield* callback.code;
 
-      const tokens = yield* client
-        .codeGrant({
+      const tokens = yield* client.exchange(
+        Grant.authorizationCode({
           code: Redacted.make(code),
           redirectUri: callback.redirectUri,
           pkceVerifier: pkce.verifier,
           resources: [ORBIT_RESOURCE],
-        })
-        .pipe(Effect.flatMap(OAuth.tokens));
+        }),
+      );
 
       const currentTime = yield* Clock.currentTimeMillis;
 
