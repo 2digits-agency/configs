@@ -7,6 +7,7 @@ import type * as Schema from 'effect/Schema';
 import { argumentAt } from '../../internal/ast';
 import { importBindings } from '../../internal/imports';
 import { ruleMeta } from '../../internal/meta';
+import { isImportedApiIn } from '../../internal/scope';
 
 export const noEmptySchemaStruct = Rule.define({
   name: 'no-empty-schema-struct',
@@ -25,10 +26,13 @@ export const noEmptySchemaStruct = Rule.define({
 
     return Visitor.on('CallExpression', (node) =>
       imports.isApi(node.callee, 'Schema', 'Struct' satisfies keyof typeof Schema) &&
+      // Later arguments, such as Effect 3 index-signature records, make the empty field bag intentional.
+      node.arguments.length === 1 &&
       Opt.exists(
         argumentAt(node, 0),
         (fields) => fields.type === 'ObjectExpression' && Arr.isReadonlyArrayEmpty(fields.properties),
-      )
+      ) &&
+      isImportedApiIn(ctx.sourceCode, node.callee)
         ? ctx.report(Diagnostic.fromId({ node, messageId: 'emptyStruct' }))
         : Effect.void,
     );
