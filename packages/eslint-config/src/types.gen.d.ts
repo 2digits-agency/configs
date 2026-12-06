@@ -6646,6 +6646,16 @@ Backward pagination arguments
    */
   'tanstack-router/create-route-property-order'?: Linter.RuleEntry<[]>
   /**
+   * Require a `select` option when calling React TanStack Router state hooks (`useRouterState`, `useMatches`, `useChildMatches`, `useParentMatches`) to avoid unnecessary re-renders
+   * @see https://tanstack.com/router/latest/docs/eslint/no-unselected-router-state
+   */
+  'tanstack-router/no-unselected-router-state'?: Linter.RuleEntry<[]>
+  /**
+   * Suggest enabling `structuralSharing: true` on React TanStack Router hook calls with `select` when the router does not enable `defaultStructuralSharing: true` and the selected value is structurally shareable
+   * @see https://tanstack.com/router/latest/docs/eslint/prefer-structural-sharing
+   */
+  'tanstack-router/prefer-structural-sharing'?: Linter.RuleEntry<[]>
+  /**
    * Ensure route param names are valid JavaScript identifiers
    * @see https://tanstack.com/router/latest/docs/eslint/route-param-names
    */

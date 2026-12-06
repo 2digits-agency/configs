@@ -10,7 +10,10 @@ export async function tanstackRouter(options: OptionsOverrides = {}): Promise<Ar
 
   const tsRouter = await interopDefault(import('@tanstack/eslint-plugin-router'));
 
-  const recommended = renamePluginsInRules(tsRouter.configs['flat/recommended'].at(0)?.rules ?? {}, PluginNameMap);
+  const recommended = renamePluginsInRules(
+    tsRouter.configs['flat/react-recommended-type-checked'].at(0)?.rules ?? {},
+    PluginNameMap,
+  );
 
   return [
     {
