@@ -1,3 +1,13 @@
+## @2digits/oxlint-plugin@0.17.0
+
+### Remove `prefer-effect-number` in favor of `@effect/tsgo`'s `preferEffectNumber`
+
+`@effect/tsgo` 0.76.0 ships `preferEffectNumber`, which reports the same hand-written arithmetic: clamps, rounding to N
+digits, sums and products, increment and decrement callbacks, subtraction comparators, range checks, zero-checked
+divisions, `Math.max(...values)` and `Number()`/`parseFloat` results checked with `isNaN`. The `2digits/prefer-effect-number`
+rule is removed, so these patterns are no longer reported twice. Enable `preferEffectNumber` through the Effect config of
+`@2digits/tsconfig`, and drop `2digits/prefer-effect-number` from your own overrides.
+
 ## @2digits/oxlint-plugin@0.16.0
 
 ### Update `effect` to 4.2.0
