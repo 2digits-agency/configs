@@ -206,7 +206,7 @@ const openWeek = Effect.fn('CompositeTools.test.openWeek')(function* () {
 });
 
 function plusDays(date: string, days: number) {
-  return DateTime.formatIsoDateUtc(DateTime.add(DateTime.makeUnsafe(date), { days }));
+  return DateTime.makeUnsafe(date).pipe(DateTime.add({ days }), DateTime.formatIsoDateUtc);
 }
 
 /**
@@ -1140,8 +1140,9 @@ describe('getBoardContext', () => {
 
       const detailed = yield* structured(BoardContext, boardContextResult);
 
-      const card = yield* Effect.fromOption(
-        Opt.flatMap(Arr.get(detailed.columns, 2), (column) => Arr.head(column.cards)),
+      const card = yield* Arr.get(detailed.columns, 2).pipe(
+        Opt.flatMap((column) => Arr.head(column.cards)),
+        Effect.fromOption,
       );
 
       expect([card.id, card.checklist, card.linked?.length]).toStrictEqual([
@@ -1191,7 +1192,10 @@ describe('getBoardContext', () => {
 
       const board = yield* structured(BoardContext, boardContextResult);
 
-      const card = yield* Effect.fromOption(Opt.flatMap(Arr.get(board.columns, 1), (column) => Arr.head(column.cards)));
+      const card = yield* Arr.get(board.columns, 1).pipe(
+        Opt.flatMap((column) => Arr.head(column.cards)),
+        Effect.fromOption,
+      );
 
       expect([card, board.cardsTruncated]).toMatchObject([
         { id: 'TD8H65VYHYWE65T', name: 'FE | vragen naar klant sturen', priority: 'high' },

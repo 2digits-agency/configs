@@ -86,11 +86,13 @@ export const alchemyDomainBlockFileName = Rule.define({
       'CallExpression',
       (node) => Opt.filter(declaration(node), isShared),
       (shared) =>
-        Effect.flatMap(Ref.get(hosted), (isHosted) =>
-          isHosted
-            ? Effect.void
-            : // oxlint-disable-next-line unicorn/no-array-for-each -- Effect.forEach is not Array#forEach.
-              Effect.forEach(shared, (found) => report('fileName', found), { concurrency: 1, discard: true }),
+        Ref.get(hosted).pipe(
+          Effect.flatMap((isHosted) =>
+            isHosted
+              ? Effect.void
+              : // oxlint-disable-next-line unicorn/no-array-for-each -- Effect.forEach is not Array#forEach.
+                Effect.forEach(shared, (found) => report('fileName', found), { concurrency: 1, discard: true }),
+          ),
         ),
     );
 

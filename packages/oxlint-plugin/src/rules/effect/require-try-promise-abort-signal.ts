@@ -28,17 +28,20 @@ export const requireTryPromiseAbortSignal = Rule.define({
 
     return Visitor.on('CallExpression', (node) =>
       imports.isApi(node.callee, 'Effect', 'tryPromise' satisfies keyof typeof Effect)
-        ? Opt.match(promiseThunkArgument(argumentAt(node, 0)), {
-            onNone: () => Effect.void,
-            onSome: (thunk) =>
-              Opt.match(firstIdentifierParameter(thunk), {
-                onNone: () => ctx.report(Diagnostic.fromId({ node: thunk, messageId: 'missingSignal' })),
-                onSome: (signal) =>
-                  Str.startsWith(signal.name, '_') || functionUsesFirstParameter(thunk)
-                    ? Effect.void
-                    : ctx.report(Diagnostic.fromId({ node: signal, messageId: 'unusedSignal' })),
-              }),
-          })
+        ? argumentAt(node, 0).pipe(
+            promiseThunkArgument,
+            Opt.match({
+              onNone: () => Effect.void,
+              onSome: (thunk) =>
+                Opt.match(firstIdentifierParameter(thunk), {
+                  onNone: () => ctx.report(Diagnostic.fromId({ node: thunk, messageId: 'missingSignal' })),
+                  onSome: (signal) =>
+                    Str.startsWith(signal.name, '_') || functionUsesFirstParameter(thunk)
+                      ? Effect.void
+                      : ctx.report(Diagnostic.fromId({ node: signal, messageId: 'unusedSignal' })),
+                }),
+            }),
+          )
         : Effect.void,
     );
   },

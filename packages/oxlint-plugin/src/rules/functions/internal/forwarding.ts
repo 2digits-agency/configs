@@ -94,7 +94,7 @@ export function forwardedCall(node: FunctionNode): Opt.Option<Forwarding> {
 
   return Opt.zipWith(
     // The parameter names, or none when a parameter is destructured or has a default.
-    Opt.filter(Opt.all(Arr.map(node.params, parameterName)), Arr.isReadonlyArrayNonEmpty),
+    Opt.all(Arr.map(node.params, parameterName)).pipe(Opt.filter(Arr.isReadonlyArrayNonEmpty<string>)),
     Opt.filter(
       functionResult(node),
       (expression): expression is ESTree.CallExpression => expression.type === 'CallExpression' && !expression.optional,

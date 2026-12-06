@@ -109,7 +109,6 @@ export function moduleImportMember(
 /**
  * The import bindings of the file being linted.
  */
-export const importBindings: Effect.Effect<ImportBindings, never, RuleContext> = Effect.map(
-  Effect.service(RuleContext),
-  (context) => collectImportBindings(context.sourceCode.ast),
+export const importBindings: Effect.Effect<ImportBindings, never, RuleContext> = Effect.service(RuleContext).pipe(
+  Effect.map((context) => collectImportBindings(context.sourceCode.ast)),
 );

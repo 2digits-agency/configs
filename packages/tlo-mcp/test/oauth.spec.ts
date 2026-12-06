@@ -294,11 +294,11 @@ describe('orbit OAuth', () => {
         Object.defineProperty(response, 'url', { value: url });
 
         return isToken
-          ? Effect.runPromiseWith(context)(
-              Deferred.succeed(tokenStarted, undefined).pipe(
-                Effect.andThen(Deferred.await(allowToken)),
-                Effect.as(response),
-              ),
+          ? tokenStarted.pipe(
+              Deferred.succeed(undefined),
+              Effect.andThen(Deferred.await(allowToken)),
+              Effect.as(response),
+              Effect.runPromiseWith(context),
             )
           : Promise.resolve(response);
       };

@@ -29,7 +29,10 @@ export interface DomainFile {
 }
 
 function isImportBinding(sourceCode: OxlintSourceCode, node: ESTree.Node, name: string): boolean {
-  return Opt.exists(soleDefinition(lookupVariable(sourceCode, node, name)), ({ type }) => type === 'ImportBinding');
+  return lookupVariable(sourceCode, node, name).pipe(
+    soleDefinition,
+    Opt.exists(({ type }) => type === 'ImportBinding'),
+  );
 }
 
 /**

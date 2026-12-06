@@ -21,7 +21,7 @@ const isTagged = 'isTagged' satisfies keyof typeof P;
 function isIsTaggedCallee(imports: ImportBindings, callee: ESTree.Node): boolean {
   return (
     imports.isApi(callee, 'Predicate', isTagged) ||
-    Opt.contains(Opt.flatMap(staticPath(callee), namespaceMember('Predicate')), isTagged)
+    staticPath(callee).pipe(Opt.flatMap(namespaceMember('Predicate')), Opt.contains(isTagged))
   );
 }
 

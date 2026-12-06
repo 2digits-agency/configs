@@ -58,9 +58,9 @@ function failureHandler(api: string, node: ESTree.CallExpression) {
   const handler =
     api === 'catchCause'
       ? last
-      : Opt.flatMap(
-          Opt.filter(last, (argument): argument is ESTree.ObjectExpression => argument.type === 'ObjectExpression'),
-          (options) => Opt.map(objectProperty(options, 'onFailure'), Struct.get('value')),
+      : last.pipe(
+          Opt.filter((argument): argument is ESTree.ObjectExpression => argument.type === 'ObjectExpression'),
+          Opt.flatMap((options) => Opt.map(objectProperty(options, 'onFailure'), Struct.get('value'))),
         );
 
   return Opt.filter(handler, (candidate): candidate is FunctionNode => isFunctionNode(candidate));

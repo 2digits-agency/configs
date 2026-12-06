@@ -35,34 +35,33 @@ const register = Effect.fn('OrbitProxy.test.register')(function* (callTool: Orbi
 
   const registrations: Array<Registration> = [];
 
-  const transport = Layer.merge(
-    Layer.effect(
-      McpServer.McpServer,
-      Effect.gen(function* () {
-        const server = yield* McpServer.McpServer.make;
+  const transport = Effect.gen(function* () {
+    const server = yield* McpServer.McpServer.make;
 
-        return McpServer.McpServer.of({
-          ...server,
-          addTool: Effect.fn('OrbitProxy.test.addTool')(function* (registration) {
-            registrations.push(registration);
+    return McpServer.McpServer.of({
+      ...server,
+      addTool: Effect.fn('OrbitProxy.test.addTool')(function* (registration) {
+        registrations.push(registration);
 
-            yield* server.addTool(registration);
-          }),
-        });
+        yield* server.addTool(registration);
+      }),
+    });
+  }).pipe(
+    Layer.effect(McpServer.McpServer),
+    Layer.merge(
+      Layer.succeed(McpSchema.McpServerClient, {
+        clientId: 1,
+        protocolVersion: '2025-06-18',
+        clientCapabilities: McpSchema.ClientCapabilities.make({}),
+        clientInfo: McpSchema.Implementation.make({ name: 'test', version: '1' }),
+        initializePayload: {
+          protocolVersion: '2025-06-18',
+          capabilities: McpSchema.ClientCapabilities.make({}),
+          clientInfo: McpSchema.Implementation.make({ name: 'test', version: '1' }),
+        },
+        getClient: Effect.die('Unexpected reverse request'),
       }),
     ),
-    Layer.succeed(McpSchema.McpServerClient, {
-      clientId: 1,
-      protocolVersion: '2025-06-18',
-      clientCapabilities: McpSchema.ClientCapabilities.make({}),
-      clientInfo: McpSchema.Implementation.make({ name: 'test', version: '1' }),
-      initializePayload: {
-        protocolVersion: '2025-06-18',
-        capabilities: McpSchema.ClientCapabilities.make({}),
-        clientInfo: McpSchema.Implementation.make({ name: 'test', version: '1' }),
-      },
-      getClient: Effect.die('Unexpected reverse request'),
-    }),
   );
 
   yield* Layer.build(

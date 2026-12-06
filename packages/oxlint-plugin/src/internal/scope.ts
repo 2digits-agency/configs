@@ -106,19 +106,20 @@ export function isImportedApiIn(sourceCode: OxlintSourceCode, node: ESTree.Node)
  * @param node API expression.
  */
 export function isImportedApi(node: ESTree.Node): Effect.Effect<boolean, never, RuleContext> {
-  return Effect.map(Effect.service(RuleContext), ({ sourceCode }) => isImportedApiIn(sourceCode, node));
+  return Effect.service(RuleContext).pipe(Effect.map(({ sourceCode }) => isImportedApiIn(sourceCode, node)));
 }
 
 /**
  * Every variable and reference name in the file, for picking collision-free identifiers.
  */
-export const usedNames: Effect.Effect<ReadonlySet<string>, never, RuleContext> = Effect.map(
-  Effect.service(RuleContext),
-  ({ sourceCode }) =>
-    new Set(
-      Arr.flatMap(sourceCode.scopeManager.scopes, (scope) => [
-        ...Arr.map(scope.variables, ({ name }) => name),
-        ...Arr.map(scope.references, ({ identifier }) => identifier.name),
-      ]),
-    ),
+export const usedNames: Effect.Effect<ReadonlySet<string>, never, RuleContext> = Effect.service(RuleContext).pipe(
+  Effect.map(
+    ({ sourceCode }) =>
+      new Set(
+        Arr.flatMap(sourceCode.scopeManager.scopes, (scope) => [
+          ...Arr.map(scope.variables, ({ name }) => name),
+          ...Arr.map(scope.references, ({ identifier }) => identifier.name),
+        ]),
+      ),
+  ),
 );
