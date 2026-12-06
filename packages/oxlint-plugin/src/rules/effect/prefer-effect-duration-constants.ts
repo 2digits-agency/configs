@@ -211,7 +211,10 @@ export const preferEffectDurationConstants = Rule.define({
 
       // Effect reads a plain number passed as `Duration.Input` as milliseconds.
       if (passedAsDuration) {
-        return Opt.some(Opt.orElseSome(namedUnit, (): DurationUnit => 'millis'));
+        return namedUnit.pipe(
+          Opt.orElseSome((): DurationUnit => 'millis'),
+          Opt.some,
+        );
       }
 
       // Zero and negative values are usually sentinels such as "disabled" or "no timeout".
@@ -281,12 +284,11 @@ export const preferEffectDurationConstants = Rule.define({
         ),
       ),
       Visitor.onExit('Program', () =>
-        Effect.flatMap(Ref.get(candidates), (current) =>
+        Ref.get(candidates).pipe(
+          Effect.map(HashMap.toEntries),
+          Effect.map((entries) => Arr.sort(entries, bySourcePosition)),
           // oxlint-disable-next-line unicorn/no-array-for-each -- Effect.forEach is not Array#forEach.
-          Effect.forEach(Arr.sort(HashMap.toEntries(current), bySourcePosition), reportCandidate, {
-            concurrency: 1,
-            discard: true,
-          }),
+          Effect.flatMap(Effect.forEach(reportCandidate, { concurrency: 1, discard: true })),
         ),
       ),
     );

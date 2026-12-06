@@ -33,9 +33,9 @@ const isUnionFilterName = Schema.is(UnionFilterName);
  * @param node Type literal.
  */
 function outermostUnionMember(node: ESTree.Node): ESTree.Node {
-  return Opt.match(
-    Opt.filter(parentOf(node), (parent) => parent.type === 'TSUnionType' || parent.type === 'TSParenthesizedType'),
-    { onNone: () => node, onSome: outermostUnionMember },
+  return parentOf(node).pipe(
+    Opt.filter((parent) => parent.type === 'TSUnionType' || parent.type === 'TSParenthesizedType'),
+    Opt.match({ onNone: () => node, onSome: outermostUnionMember }),
   );
 }
 

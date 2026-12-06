@@ -32,13 +32,6 @@ export const ServiceConstructorName = Schema.String.check(Schema.isPattern(/^mak
  */
 export const ModuleName = Schema.String.check(Schema.isPattern(/^\p{Lu}[^_]*$/u));
 
-export const MinMax = Schema.Literals(['min', 'max'] satisfies ReadonlyArray<keyof Math>);
-
-// Names that read as a bound rather than the clamped value, such as `min`, `maxWidth`, `upperBound` or `hi`.
-export const BoundName = Schema.String.check(
-  Schema.isPattern(/min|max|lower|upper|bound|limit|^(?:lo|hi|low|high)$/iu),
-);
-
 export const ErrorLikeName = Schema.Literals(['error', 'err', 'e', 'cause', 'exception', 'ex']);
 
 export const StatusName = Schema.Literals(['status', 'statusCode']);

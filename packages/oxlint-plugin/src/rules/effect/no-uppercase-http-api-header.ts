@@ -59,7 +59,10 @@ function isEndpointCall(node: ESTree.CallExpression) {
       onNone: () => Effect.succeed(false),
       onSome: (path) =>
         Effect.map(resolveVariable(node, Arr.headNonEmpty(path)), (variable) =>
-          Opt.exists(soleDefinition(variable), (definition) => isEndpointImport(definition, path)),
+          variable.pipe(
+            soleDefinition,
+            Opt.exists((definition) => isEndpointImport(definition, path)),
+          ),
         ),
     }),
   );

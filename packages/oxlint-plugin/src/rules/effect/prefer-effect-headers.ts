@@ -174,15 +174,14 @@ const pathEquivalence = Arr.makeEquivalence(Str.Equivalence);
  * @param destination Setter destination.
  */
 function isDestination(owner: ESTree.Node, destination: ESTree.Expression): boolean {
-  return Opt.getOrElse(
+  return staticPath(owner).pipe(
     Opt.zipWith(
-      staticPath(owner),
       staticPath(destination),
       (ownerPath, destinationPath) =>
         pathEquivalence(ownerPath, destinationPath) ||
         pathEquivalence(ownerPath, Arr.append(destinationPath, 'headers')),
     ),
-    Fn.constFalse,
+    Opt.getOrElse(Fn.constFalse),
   );
 }
 

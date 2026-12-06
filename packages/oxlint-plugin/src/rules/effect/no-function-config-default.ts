@@ -36,18 +36,21 @@ function resolveConst(
 
   return Effect.flatMap(resolveVariable(expression, expression.name), (resolved) => {
     const initializer = Opt.flatMap(resolved, (variable) =>
-      Opt.flatMap(soleDefinition(resolved), (definition) => {
-        const declaration = definition.node;
+      resolved.pipe(
+        soleDefinition,
+        Opt.flatMap((definition) => {
+          const declaration = definition.node;
 
-        return containsSame(seen, variable) ||
-          declaration.type !== 'VariableDeclarator' ||
-          declaration.id.type !== 'Identifier' ||
-          !isConstDeclaration(definition.parent) ||
-          !declaration.init ||
-          Arr.some(variable.references, (reference) => reference.isWrite() && !reference.init)
-          ? Opt.none()
-          : Opt.some([variable, declaration.init] as const);
-      }),
+          return containsSame(seen, variable) ||
+            declaration.type !== 'VariableDeclarator' ||
+            declaration.id.type !== 'Identifier' ||
+            !isConstDeclaration(definition.parent) ||
+            !declaration.init ||
+            Arr.some(variable.references, (reference) => reference.isWrite() && !reference.init)
+            ? Opt.none()
+            : Opt.some([variable, declaration.init] as const);
+        }),
+      ),
     );
 
     return Opt.match(initializer, {

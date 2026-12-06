@@ -462,26 +462,29 @@ export function isLineValue(node: ESTree.Expression, context: LineContext): bool
     return false;
   }
 
-  return Opt.exists(soleDefinition(lookupVariable(context.sourceCode, subject, subject.name)), (definition) => {
-    if (definition.type === 'Parameter') {
-      const owner = definition.node as FunctionNode;
+  return lookupVariable(context.sourceCode, subject, subject.name).pipe(
+    soleDefinition,
+    Opt.exists((definition) => {
+      if (definition.type === 'Parameter') {
+        const owner = definition.node as FunctionNode;
+
+        return (
+          isFunctionNode(owner) &&
+          isSomeSame<ESTree.Node>(Arr.head(owner.params), definition.name) &&
+          isPerLineCallback(owner, context)
+        );
+      }
+
+      const loop = definition.parent?.parent;
 
       return (
-        isFunctionNode(owner) &&
-        isSomeSame<ESTree.Node>(Arr.head(owner.params), definition.name) &&
-        isPerLineCallback(owner, context)
+        definition.type === 'Variable' &&
+        loop?.type === 'ForOfStatement' &&
+        loop.left === definition.parent &&
+        producesCollection(loop.right, lineSource(context), context)
       );
-    }
-
-    const loop = definition.parent?.parent;
-
-    return (
-      definition.type === 'Variable' &&
-      loop?.type === 'ForOfStatement' &&
-      loop.left === definition.parent &&
-      producesCollection(loop.right, lineSource(context), context)
-    );
-  });
+    }),
+  );
 }
 
 /**

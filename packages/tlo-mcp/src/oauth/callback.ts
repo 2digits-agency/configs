@@ -77,7 +77,10 @@ export function validateCallback(url: URL, state: string): Result.Result<string,
     return Result.fail(OrbitAuthError.make({ message: 'Orbit authorization was denied.' }));
   }
 
-  return Result.fromOption(Opt.filter(soleParameter(url, 'code'), Str.isNonEmpty), () => InvalidCallback.make());
+  return soleParameter(url, 'code').pipe(
+    Opt.filter(Str.isNonEmpty),
+    Result.fromOption(() => InvalidCallback.make()),
+  );
 }
 
 export const listenForLogin = Effect.fn('OrbitAuth.listenForLogin')(function* (state: string) {

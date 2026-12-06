@@ -78,7 +78,6 @@ import { preferEffectMatch } from './effect/prefer-effect-match';
 import { preferEffectMatchStatus } from './effect/prefer-effect-match-status';
 import { preferEffectNdjson } from './effect/prefer-effect-ndjson';
 import { preferEffectNetAddress } from './effect/prefer-effect-net-address';
-import { preferEffectNumber } from './effect/prefer-effect-number';
 import { preferEffectPassword } from './effect/prefer-effect-password';
 import { preferEffectPath } from './effect/prefer-effect-path';
 import { preferEffectPredicate } from './effect/prefer-effect-predicate';
@@ -201,7 +200,6 @@ export const rules = {
   'prefer-effect-match-status': preferEffectMatchStatus,
   'prefer-effect-ndjson': preferEffectNdjson,
   'prefer-effect-net-address': preferEffectNetAddress,
-  'prefer-effect-number': preferEffectNumber,
   'prefer-effect-password': preferEffectPassword,
   'prefer-effect-path': preferEffectPath,
   'prefer-effect-predicate': preferEffectPredicate,

@@ -115,7 +115,7 @@ export const GetTicketContextHandler = Effect.gen(function* () {
 
     const entries = yield* orbit.call(ListTimeEntries, {
       dateFrom: DateTime.formatIsoDate(detail.createdDate),
-      dateTo: DateTime.formatIsoDate(DateTime.setZoneNamedUnsafe(now, TIME_ZONE)),
+      dateTo: now.pipe(DateTime.setZoneNamedUnsafe(TIME_ZONE), DateTime.formatIsoDate),
       text: detail.number,
     });
 
