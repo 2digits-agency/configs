@@ -60,11 +60,9 @@ export const preferEffectPassword = Rule.define({
       ),
       // `pbkdf2Sync(password, salt, …)` after `import { pbkdf2Sync } from 'node:crypto'`, or `crypto.pbkdf2(…)`.
       Visitor.on('CallExpression', (node) =>
-        Opt.match(
-          Opt.filter(moduleImportMember(ctx.sourceCode, node.callee, cryptoSources), (name) =>
-            Arr.contains(nodePbkdf2, name),
-          ),
-          { onNone: () => Effect.void, onSome: (name) => report(node, `node:crypto ${name}`) },
+        moduleImportMember(ctx.sourceCode, node.callee, cryptoSources).pipe(
+          Opt.filter((name) => Arr.contains(nodePbkdf2, name)),
+          Opt.match({ onNone: () => Effect.void, onSome: (name) => report(node, `node:crypto ${name}`) }),
         ),
       ),
     );

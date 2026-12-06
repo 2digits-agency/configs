@@ -132,7 +132,8 @@ const WeekText = Schema.Struct({
         days,
         (day, index) =>
           day.weekday === WEEKDAYS[index] &&
-          day.date === DateTime.formatIsoDateUtc(DateTime.add(DateTime.makeUnsafe(header.weekOf), { days: index })),
+          day.date ===
+            DateTime.makeUnsafe(header.weekOf).pipe(DateTime.add({ days: index }), DateTime.formatIsoDateUtc),
       ),
     { expected: 'day rows Mon to Sun with consecutive dates from the week start' },
   ),

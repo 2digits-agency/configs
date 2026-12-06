@@ -255,9 +255,9 @@ function constructedClass(node: ESTree.Node): Opt.Option<ESTree.Node> {
  * @param node Expression.
  */
 function outermostWrapper(node: ESTree.Node): ESTree.Node {
-  return Opt.match(
-    Opt.filter(parentOf(node), (parent) => isWrapperExpressionType(parent.type)),
-    { onNone: () => node, onSome: outermostWrapper },
+  return parentOf(node).pipe(
+    Opt.filter((parent) => isWrapperExpressionType(parent.type)),
+    Opt.match({ onNone: () => node, onSome: outermostWrapper }),
   );
 }
 
@@ -295,11 +295,13 @@ function isFailureValue(node: ESTree.Node, handler: FunctionNode, imports: Impor
  */
 function constructsError(node: ESTree.Node, handler: FunctionNode, imports: ImportBindings): boolean {
   return Opt.exists(constructedClass(node), (errorClass) =>
-    Opt.exists(
-      Opt.flatMap(staticPath(errorClass), Arr.last),
-      (name) =>
-        Str.endsWith(name, 'Error') ||
-        (/^\p{Lu}/u.test(name) && Opt.isNone(imports.path(errorClass)) && isFailureValue(node, handler, imports)),
+    staticPath(errorClass).pipe(
+      Opt.flatMap(Arr.last),
+      Opt.exists(
+        (name) =>
+          Str.endsWith(name, 'Error') ||
+          (/^\p{Lu}/u.test(name) && Opt.isNone(imports.path(errorClass)) && isFailureValue(node, handler, imports)),
+      ),
     ),
   );
 }

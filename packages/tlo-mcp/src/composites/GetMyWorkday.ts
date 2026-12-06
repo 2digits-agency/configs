@@ -118,7 +118,7 @@ function utcDay(date: string) {
 }
 
 function addDays(date: string, days: number) {
-  return DateTime.formatIsoDateUtc(DateTime.add(utcDay(date), { days }));
+  return utcDay(date).pipe(DateTime.add({ days }), DateTime.formatIsoDateUtc);
 }
 
 function mondayOf(date: string) {

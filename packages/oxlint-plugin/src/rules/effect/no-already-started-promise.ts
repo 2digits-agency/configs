@@ -44,7 +44,7 @@ export const noAlreadyStartedPromise = Rule.define({
             return;
           }
 
-          const result = Opt.flatMap(promiseThunkArgument(argumentAt(node, 0)), functionResult);
+          const result = argumentAt(node, 0).pipe(promiseThunkArgument, Opt.flatMap(functionResult));
 
           if (Opt.isNone(result) || result.value.type !== 'Identifier') {
             return;

@@ -173,7 +173,9 @@ export const alchemyDomainPureDecide = Rule.define({
           : Effect.void,
       ),
       Visitor.on('CallExpression', (node) =>
-        Match.value(Opt.getOrElse(globalCallee(node.callee), () => '')).pipe(
+        globalCallee(node.callee).pipe(
+          Opt.getOrElse(() => ''),
+          Match.value,
           Match.when('Date', () => report(node, Opt.some('time'), 'Date()')),
           Match.when('fetch', () => report(node, Opt.some('io'), 'fetch()')),
           Match.orElse(() =>

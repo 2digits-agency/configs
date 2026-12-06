@@ -41,7 +41,7 @@ export const noHashAsIdentity = Rule.define({
       return isHashCall(node, imports)
         ? Effect.succeed(true)
         : node.type === 'Identifier'
-          ? Effect.map(Ref.get(hashBindings), HashSet.has(node.name))
+          ? Ref.get(hashBindings).pipe(Effect.map(HashSet.has(node.name)))
           : Effect.succeed(false);
     }
 
