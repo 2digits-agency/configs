@@ -1,3 +1,9 @@
+## @2digits/opencode-plugin@0.2.66
+
+### Update `posthog-node`
+
+Updated `posthog-node` to 6.8.0.
+
 ## @2digits/opencode-plugin@0.2.65
 
 ### Update `posthog-node`

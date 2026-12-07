@@ -1,3 +1,17 @@
+## @2digits/tlo-mcp@2.8.3
+
+### Fail startup at once on a Retry-After beyond the startup budget
+
+When Orbit rate limits a startup message with a `Retry-After` longer than the 10-minute startup budget, the gateway now
+fails at once with Orbit's 429 instead of timing out after 10 minutes. Other startup 429s are still retried after
+`Retry-After`, now at least a minute later, which is also the wait when Orbit omits the header. Tool calls are still
+never retried.
+
+### Update Effect to 4.2.1
+
+Updated `effect`, `@effect/platform-node` and `@effect/vitest` to 4.2.1. MCP error responses from `@2digits/tlo-mcp`
+no longer include Effect causes, because `McpServer` now uses the strict JSON-RPC serializer.
+
 ## @2digits/tlo-mcp@2.8.2
 
 ### Update `effect` to 4.2.0

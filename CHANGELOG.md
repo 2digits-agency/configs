@@ -1,3 +1,14 @@
+## @2digits/config-monorepo@0.1.31
+
+### Update Effect to 4.2.1
+
+Updated `effect`, `@effect/platform-node` and `@effect/vitest` to 4.2.1. MCP error responses from `@2digits/tlo-mcp`
+no longer include Effect causes, because `McpServer` now uses the strict JSON-RPC serializer.
+
+### Update the workspace tooling
+
+Updated `@useblacksmith/vitest` to 0.8.4, `renovate` to 45.20.1 and `tinyexec` to 1.5.1.
+
 ## @2digits/config-monorepo@0.1.30
 
 ### Update the workspace tooling

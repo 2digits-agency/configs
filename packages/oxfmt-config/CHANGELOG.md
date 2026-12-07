@@ -1,3 +1,9 @@
+## @2digits/oxfmt-config@0.3.38
+
+### Update Oxfmt to 0.82.0
+
+The config now expects `oxfmt` 0.82.0.
+
 ## @2digits/oxfmt-config@0.3.37
 
 ### Update Oxlint to 1.96.0 and Oxfmt to 0.81.0
