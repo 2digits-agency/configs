@@ -1,19 +1,16 @@
 import * as Arr from 'effect/Array';
-import * as Clock from 'effect/Clock';
 import * as Context from 'effect/Context';
-import * as Duration from 'effect/Duration';
 import * as Effect from 'effect/Effect';
 import * as Layer from 'effect/Layer';
 import * as Opt from 'effect/Option';
 import * as P from 'effect/Predicate';
-import * as Result from 'effect/Result';
+import * as Schedule from 'effect/Schedule';
 import * as Schema from 'effect/Schema';
 import * as McpClient from 'effect/ai/McpClient';
 import type * as McpClientError from 'effect/ai/McpClientError';
 import * as McpProtocol from 'effect/ai/McpProtocol';
 import type * as McpSchema from 'effect/ai/McpSchema';
 import * as FetchHttpClient from 'effect/http/FetchHttpClient';
-import * as Headers from 'effect/http/Headers';
 import * as HttpClient from 'effect/http/HttpClient';
 import * as HttpClientError from 'effect/http/HttpClientError';
 import * as HttpClientRequest from 'effect/http/HttpClientRequest';
@@ -61,17 +58,22 @@ function startupMethod(request: HttpClientRequest.HttpClientRequest): string | u
 }
 
 /**
- * The wait a 429 asks for, as seconds or an HTTP date; one minute when Orbit omits it or sends something else.
- *
- * @param response
- * @param now
+ * Retries a 429 on a startup message after its Retry-After, as seconds or an HTTP date, and at least a minute later.
+ * `retryTransient` takes the longer of this schedule's delay and Retry-After, so the minute is also the wait when Orbit
+ * omits the header: a sooner retry would hit the one-request-per-minute limit again. A Retry-After beyond the startup
+ * budget stops the retries before sleeping, so startup fails with Orbit's 429. Other transient statuses still fail at
+ * once.
  */
-function retryAfter(response: HttpClientResponse.HttpClientResponse, now: number): Duration.Duration {
-  return Result.match(Headers.parseRetryAfter(response.headers['retry-after'] ?? ''), {
-    onSuccess: (retryAfter) => Headers.retryAfterDelay(retryAfter, now),
-    onFailure: () => Duration.minutes(1),
-  });
-}
+const startupRetry = Schedule.spaced('1 minute').pipe(
+  Schedule.setInputType<HttpClientResponse.HttpClientResponse>(),
+  Schedule.while(({ input }) => input.status === 429 && input.request.pipe(startupMethod, P.isNotUndefined)),
+  Schedule.while(HttpClient.retryAfterAtMost(STARTUP_TIMEOUT)),
+  Schedule.tap(({ input }) =>
+    Effect.logWarning(
+      `Orbit rate limited ${startupMethod(input.request)}; retrying (Retry-After: ${input.headers['retry-after'] ?? 'none'}).`,
+    ),
+  ),
+);
 
 /**
  * Fetch client that refreshes the Orbit bearer token per request and refuses redirects.
@@ -84,7 +86,7 @@ const OrbitHttpClient = Layer.effect(
     // Fail startup with the typed login error; later refresh failures surface as the transport error's cause.
     yield* auth.accessToken;
 
-    const authorized = (yield* HttpClient.HttpClient).pipe(
+    return (yield* HttpClient.HttpClient).pipe(
       HttpClient.mapRequestEffect((request) =>
         auth.accessToken.pipe(
           Effect.mapBoth({
@@ -97,42 +99,9 @@ const OrbitHttpClient = Layer.effect(
         ),
       ),
       HttpClient.transform(Effect.provideService(FetchHttpClient.RequestInit, { redirect: 'error' })),
+      // Each attempt reruns the request mapping above, so a retry after a long wait signs with a fresh token.
+      HttpClient.retryTransient({ retryOn: 'response-only', schedule: startupRetry }),
     );
-
-    const client: typeof authorized = authorized.pipe(
-      HttpClient.transform((send, request) => {
-        const method = startupMethod(request);
-
-        if (P.isUndefined(method)) {
-          return send;
-        }
-
-        return send.pipe(
-          Effect.flatMap(
-            Effect.fnUntraced(function* (response) {
-              if (response.status !== 429) {
-                return response;
-              }
-
-              const now = yield* Clock.currentTimeMillis;
-
-              const delay = retryAfter(response, now);
-
-              yield* Effect.logWarning(
-                `Orbit rate limited ${method}; retrying in ${Duration.format(delay)} (Retry-After).`,
-              );
-
-              yield* Effect.sleep(delay);
-
-              // Through the whole client, so the retry signs the request with a fresh token after a long wait.
-              return yield* client.execute(request);
-            }),
-          ),
-        );
-      }),
-    );
-
-    return client;
   }),
 ).pipe(Layer.provide(FetchHttpClient.layer));
 

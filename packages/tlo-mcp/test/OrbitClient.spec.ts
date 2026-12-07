@@ -1,6 +1,5 @@
 import { describe, expect, it } from '@effect/vitest';
 import * as Arr from 'effect/Array';
-import * as Context from 'effect/Context';
 import * as Effect from 'effect/Effect';
 import * as Fiber from 'effect/Fiber';
 import * as Layer from 'effect/Layer';
@@ -26,6 +25,8 @@ const Message = Schema.Struct({
 });
 
 const INITIALIZED = 'notifications/initialized';
+
+const TOOLS_LIST = 'tools/list';
 
 const decodeJson = Schema.decodeUnknownEffect(Message.pipe(Schema.fromJsonString));
 
@@ -175,7 +176,7 @@ describe('orbit MCP client', () => {
           session: 'orbit-session',
           redirect: 'error',
         },
-        { method: 'tools/list', authorization: 'Bearer token-4', session: 'orbit-session', redirect: 'error' },
+        { method: TOOLS_LIST, authorization: 'Bearer token-4', session: 'orbit-session', redirect: 'error' },
         { method: 'tools/call', authorization: 'Bearer token-5', session: 'orbit-session', redirect: 'error' },
       ]);
     }).pipe(
@@ -208,54 +209,96 @@ describe('orbit MCP client', () => {
     }).pipe(Effect.provideService(FetchHttpClient.Fetch, fetch), Effect.scoped);
   });
 
-  it.effect('waits out Orbit rate limits on the startup handshake for as long as Retry-After asks', () => {
+  it.effect('waits out Orbit rate limits on the startup handshake for Retry-After, and at least a minute', () => {
     // Orbit allows one request per minute: two 429s on the handshake exceed the MCP client's default 60-second deadline.
-    // The TestClock starts at the epoch, so the tools/list date asks for a wait until 148 seconds.
-    const limits: Record<string, Array<string>> = {
-      [INITIALIZED]: ['59', '59'],
-      'tools/list': ['Thu, 01 Jan 1970 00:02:28 GMT'],
+    // A 59-second Retry-After still waits a minute, as does a 429 without one.
+    // The TestClock starts at the epoch, so the date asks for a wait until 300 seconds.
+    const limits: Record<string, Array<Record<string, string>>> = {
+      [INITIALIZED]: [{ 'retry-after': '90' }, { 'retry-after': '59' }],
+      [TOOLS_LIST]: [{}, { 'retry-after': 'Thu, 01 Jan 1970 00:05:00 GMT' }],
     };
 
     const { sent, fetch } = orbit(
       () => Effect.die('Unexpected tool call'),
       (method) => {
-        const retryAfter = limits[method]?.shift();
+        const headers = limits[method]?.shift();
 
-        return P.isUndefined(retryAfter)
-          ? undefined
-          : new Response(undefined, { status: 429, headers: { 'retry-after': retryAfter } });
+        return P.isUndefined(headers) ? undefined : new Response(undefined, { status: 429, headers });
       },
     );
 
     return Effect.gen(function* () {
       const starting = yield* Layer.build(OrbitClientLive.pipe(Layer.provide(countingAuth()))).pipe(Effect.forkScoped);
 
-      yield* TestClock.adjust('117 seconds');
+      yield* TestClock.adjust('149 seconds');
 
       expect(Arr.map(sent, Struct.get('method'))).toStrictEqual(['initialize', INITIALIZED, INITIALIZED]);
 
-      // The handshake completes at 118 seconds; tools/list then waits until the date Orbit sent.
-      yield* TestClock.adjust('30 seconds');
-
-      expect(starting.pollUnsafe()).toBeUndefined();
-
-      yield* TestClock.adjust('1 second');
-
-      const context = yield* Fiber.join(starting);
-
-      expect(Arr.map(Context.get(context, OrbitClient).tools, Struct.get('name'))).toStrictEqual(['GetProject']);
+      // The handshake completes at 150 seconds; tools/list then waits a minute without Retry-After.
+      yield* TestClock.adjust('1 minute');
 
       expect(Arr.map(sent, Struct.get('method'))).toStrictEqual([
         'initialize',
         INITIALIZED,
         INITIALIZED,
         INITIALIZED,
-        'tools/list',
-        'tools/list',
+        TOOLS_LIST,
+      ]);
+
+      // The second tools/list, at 210 seconds, waits until the date Orbit sent.
+      yield* TestClock.adjust('90 seconds');
+
+      expect(starting.pollUnsafe()).toBeUndefined();
+
+      yield* TestClock.adjust('1 second');
+
+      yield* Fiber.join(starting);
+
+      expect(Arr.map(sent, Struct.get('method'))).toStrictEqual([
+        'initialize',
+        INITIALIZED,
+        INITIALIZED,
+        INITIALIZED,
+        TOOLS_LIST,
+        TOOLS_LIST,
+        TOOLS_LIST,
       ]);
 
       // Each retry fetches its own token, so one that expired during the wait is refreshed.
       expect(new Set(Arr.map(sent, Struct.get('authorization'))).size).toBe(sent.length);
+    }).pipe(Effect.provideService(FetchHttpClient.Fetch, fetch), Effect.scoped);
+  });
+
+  it.effect('fails startup with the 429 when Retry-After exceeds the startup budget, without waiting', () => {
+    const { sent, fetch } = orbit(
+      () => Effect.die('Unexpected tool call'),
+      (method) =>
+        method === INITIALIZED
+          ? new Response(undefined, { status: 429, headers: { 'retry-after': '601' } })
+          : undefined,
+    );
+
+    return Effect.gen(function* () {
+      const starting = yield* Layer.build(OrbitClientLive.pipe(Layer.provide(countingAuth()))).pipe(
+        Effect.flip,
+        Effect.forkScoped,
+      );
+
+      yield* TestClock.adjust('1 second');
+
+      expect(starting.pollUnsafe()).toBeDefined();
+
+      const error = yield* Fiber.join(starting);
+
+      if (!McpClientError.isMcpClientError(error)) {
+        return yield* Effect.die(error);
+      }
+
+      expect(error.reason).toBeInstanceOf(McpClientError.HttpError);
+
+      expect(error.reason).toMatchObject({ status: 429, retryAfter: '601' });
+
+      expect(Arr.map(sent, Struct.get('method'))).toStrictEqual(['initialize', INITIALIZED]);
     }).pipe(Effect.provideService(FetchHttpClient.Fetch, fetch), Effect.scoped);
   });
 
