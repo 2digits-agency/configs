@@ -1,3 +1,10 @@
+## @2digits/oxlint-plugin@0.17.1
+
+### Update Effect to 4.2.1
+
+Updated `effect`, `@effect/platform-node` and `@effect/vitest` to 4.2.1. MCP error responses from `@2digits/tlo-mcp`
+no longer include Effect causes, because `McpServer` now uses the strict JSON-RPC serializer.
+
 ## @2digits/oxlint-plugin@0.17.0
 
 ### Remove `prefer-effect-number` in favor of `@effect/tsgo`'s `preferEffectNumber`

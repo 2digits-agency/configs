@@ -1,3 +1,10 @@
+## @2digits/eslint-config@5.13.9
+
+### Update ESLint plugins
+
+Updated `@next/eslint-plugin-next` to 16.5.1, `@stylistic/eslint-plugin` to 6.1.0, `eslint-plugin-antfu` to 3.3.2,
+`eslint-plugin-jsdoc` to 65.7.4 and `eslint-plugin-storybook` to 11.0.3.
+
 ## @2digits/eslint-config@5.13.8
 
 ### Enable the React TanStack Router rules and update ESLint plugins

@@ -1,3 +1,9 @@
+## @2digits/oxlint-config@3.7.2
+
+### Update the Stylistic plugin
+
+Updated `@stylistic/eslint-plugin` to 6.1.0.
+
 ## @2digits/oxlint-config@3.7.1
 
 ### Remove `prefer-effect-number` in favor of `@effect/tsgo`'s `preferEffectNumber`
