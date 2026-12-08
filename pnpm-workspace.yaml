@@ -21,19 +21,19 @@ catalog:
   '@manypkg/cli': 0.25.1
   '@next/eslint-plugin-next': 16.5.1
   '@opencode-ai/plugin': 1.19.6
-  '@oxc-node/cli': 1.0.3
+  '@oxc-node/cli': 1.0.4
   '@oxlint/plugins': 1.96.0
   '@prettier/plugin-oxc': 0.2.4
   '@prettier/plugin-xml': 3.4.2
   '@stylistic/eslint-plugin': 6.1.0
-  '@tanstack/eslint-plugin-query': 5.108.6
+  '@tanstack/eslint-plugin-query': 5.108.7
   '@tanstack/eslint-plugin-router': 1.163.0
   '@types/node': 26.6.11
   '@types/react': 19.3.3
   '@typescript/native-preview': 7.0.0-dev.20260707.2
-  '@typescript-eslint/parser': 8.74.0
-  '@typescript-eslint/scope-manager': 8.74.0
-  '@typescript-eslint/utils': 8.74.0
+  '@typescript-eslint/parser': 8.75.0
+  '@typescript-eslint/scope-manager': 8.75.0
+  '@typescript-eslint/utils': 8.75.0
   '@useblacksmith/vitest': 0.8.4
   '@vitest/eslint-plugin': 1.6.28
   dedent: 1.7.2
@@ -41,7 +41,7 @@ catalog:
   effect: 4.2.1
   empathic: 2.1.0
   eslint-config-flat-gitignore: 2.4.0
-  eslint-config-prettier: 10.1.9
+  eslint-config-prettier: 10.2.0
   eslint-flat-config-utils: 3.2.0
   eslint-merge-processors: 2.0.0
   eslint-plugin-antfu: 3.3.2
@@ -49,7 +49,7 @@ catalog:
   eslint-plugin-depend: 1.5.0
   eslint-plugin-drizzle: 1.0.0-rc.5
   eslint-plugin-github-action: 0.5.0
-  eslint-plugin-jsdoc: 65.7.4
+  eslint-plugin-jsdoc: 65.7.5
   eslint-plugin-jsonc: 3.4.2
   eslint-plugin-n: 18.6.0
   eslint-plugin-pnpm: 1.9.1
@@ -79,13 +79,13 @@ catalog:
   oxlint-flat-config: 0.4.0
   pkg-pr-new: 0.0.95
   pkg-types: 2.4.0
-  posthog-node: 6.8.0
+  posthog-node: 6.8.2
   prettier-plugin-jsdoc: 1.8.1
   prettier-plugin-tailwindcss: 0.8.1
   prettier: 3.10.2
   publint: 0.3.25
   react: 19.3.1
-  renovate: 45.20.1
+  renovate: 45.22.0
   tailwind-csstree: 0.4.3
   tailwindcss: 4.3.5
   tegami: 1.5.0
@@ -94,7 +94,7 @@ catalog:
   ts-api-utils: 2.5.0
   tsrs: 7.1.0-beta.tsrs9
   turbo: 2.11.14
-  typescript-eslint: 8.74.0
+  typescript-eslint: 8.75.0
   typescript: 7.1.0-beta
   vite-plus: 1.9.0
   vite: npm:@voidzero-dev/vite-plus-core@8.4.0
@@ -108,8 +108,8 @@ catalog:
 overrides:
   '@opentunnel/client>effect': 'catalog:'
   '@opentunnel/protocol>effect': 'catalog:'
-  baseline-browser-mapping: 2.11.42
-  '@typescript-eslint/types': 8.74.0
+  baseline-browser-mapping: 2.11.43
+  '@typescript-eslint/types': 8.75.0
   eslint-plugin-sonarjs>typescript: 'catalog:eslint'
   eslint-plugin-zod>typescript: 'catalog:eslint'
   globalthis: npm:@nolyfill/globalthis@1.0.44
@@ -126,14 +126,7 @@ packageExtensions:
     dependencies:
       typescript: '*'
 
-peerDependencyRules:
-  allowAny:
-    - vite
-  allowedVersions:
-    vite: '*'
-
 catalogMode: strict
-cleanupUnusedCatalogs: true
 minimumReleaseAge: 0
 optimisticRepeatInstall: true
 preferWorkspacePackages: true

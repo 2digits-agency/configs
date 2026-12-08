@@ -33,6 +33,10 @@ export async function pnpm(): Promise<Array<TypedFlatConfigItem>> {
       },
       rules: {
         'pnpm/yaml-blank-lines': 'error',
+        /**
+         * `cleanupUnusedCatalogs` is not enforced: pnpm 13 drops it, and `pnpm/yaml-no-unused-catalog-item` removes
+         * unused catalog entries instead.
+         */
         'pnpm/yaml-enforce-settings': [
           'error',
           {
@@ -41,7 +45,6 @@ export async function pnpm(): Promise<Array<TypedFlatConfigItem>> {
               catalogMode: 'strict',
               savePrefix: '',
               preferWorkspacePackages: true,
-              cleanupUnusedCatalogs: true,
               verifyDepsBeforeRun: 'warn',
             },
           },
