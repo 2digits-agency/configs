@@ -1,3 +1,14 @@
+## @2digits/config-monorepo@0.1.32
+
+### Update the workspace tooling
+
+Updated pnpm to 12.28.0, `@oxc-node/cli` to 1.0.4 and `renovate` to 45.22.0.
+
+### Drop deprecated pnpm settings
+
+Removed `cleanupUnusedCatalogs` and `peerDependencyRules` from `pnpm-workspace.yaml`, so pnpm 12.28 no longer warns
+about settings that pnpm 13 ignores.
+
 ## @2digits/config-monorepo@0.1.31
 
 ### Update Effect to 4.2.1
