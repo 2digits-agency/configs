@@ -126,14 +126,7 @@ packageExtensions:
     dependencies:
       typescript: '*'
 
-peerDependencyRules:
-  allowAny:
-    - vite
-  allowedVersions:
-    vite: '*'
-
 catalogMode: strict
-cleanupUnusedCatalogs: true
 minimumReleaseAge: 0
 optimisticRepeatInstall: true
 preferWorkspacePackages: true
