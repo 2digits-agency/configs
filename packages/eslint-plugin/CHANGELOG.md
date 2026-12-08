@@ -1,3 +1,9 @@
+## @2digits/eslint-plugin@4.1.4
+
+### Update `typescript-eslint`
+
+Updated `@typescript-eslint/scope-manager` and `@typescript-eslint/utils` to 8.75.0.
+
 ## @2digits/eslint-plugin@4.1.3
 
 ### Update the ESLint toolchain

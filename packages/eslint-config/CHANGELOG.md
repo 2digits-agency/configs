@@ -1,3 +1,15 @@
+## @2digits/eslint-config@5.13.10
+
+### Update ESLint plugins
+
+Updated `@tanstack/eslint-plugin-query` to 5.108.7, `eslint-config-prettier` to 10.2.0, `eslint-plugin-jsdoc` to 65.7.5
+and `typescript-eslint` to 8.75.0.
+
+### Stop enforcing `cleanupUnusedCatalogs`
+
+`pnpm-workspace.yaml` no longer needs `cleanupUnusedCatalogs: true`. pnpm 12.28 deprecates it and pnpm 13 ignores it;
+`pnpm/yaml-no-unused-catalog-item` already removes unused catalog entries.
+
 ## @2digits/eslint-config@5.13.9
 
 ### Update ESLint plugins

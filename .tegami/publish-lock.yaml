@@ -1,29 +1,22 @@
 core:changelogs:
-  - content: "---\npackages:\n  \"@2digits/oxlint-plugin\":\n    type: patch\n  \"@2digits/tlo-mcp\":\n    type: patch\n  \"@2digits/config-monorepo\":\n    type: patch\n---\n\n### Update Effect to 4.2.1\n\nUpdated `effect`, `@effect/platform-node` and `@effect/vitest` to 4.2.1. MCP error responses from `@2digits/tlo-mcp`\nno longer include Effect causes, because `McpServer` now uses the strict JSON-RPC serializer.\n"
-    filename: 2026-12-07-93344874.md
+  - content: "---\npackages:\n  \"@2digits/config-monorepo\":\n    type: patch\n---\n\n### Update the workspace tooling\n\nUpdated pnpm to 12.28.0, `@oxc-node/cli` to 1.0.4 and `renovate` to 45.22.0.\n\n### Drop deprecated pnpm settings\n\nRemoved `cleanupUnusedCatalogs` and `peerDependencyRules` from `pnpm-workspace.yaml`, so pnpm 12.28 no longer warns\nabout settings that pnpm 13 ignores.\n"
+    filename: 2026-12-08-4a22bbd6.md
     v: 0.0.0
-  - content: "---\npackages:\n  \"@2digits/config-monorepo\":\n    type: patch\n---\n\n### Update the workspace tooling\n\nUpdated `@useblacksmith/vitest` to 0.8.4, `renovate` to 45.20.1 and `tinyexec` to 1.5.1.\n"
-    filename: 2026-12-07-f0d5c3a8.md
+  - content: "---\npackages:\n  \"@2digits/eslint-config\":\n    type: patch\n---\n\n### Update ESLint plugins\n\nUpdated `@tanstack/eslint-plugin-query` to 5.108.7, `eslint-config-prettier` to 10.2.0, `eslint-plugin-jsdoc` to 65.7.5\nand `typescript-eslint` to 8.75.0.\n"
+    filename: 2026-12-08-3ef54b48.md
     v: 0.0.0
-  - content: "---\npackages:\n  \"@2digits/eslint-config\":\n    type: patch\n---\n\n### Update ESLint plugins\n\nUpdated `@next/eslint-plugin-next` to 16.5.1, `@stylistic/eslint-plugin` to 6.1.0, `eslint-plugin-antfu` to 3.3.2,\n`eslint-plugin-jsdoc` to 65.7.4 and `eslint-plugin-storybook` to 11.0.3.\n"
-    filename: 2026-12-07-5d2e8b17.md
+  - content: "---\npackages:\n  \"@2digits/eslint-config\":\n    type: patch\n---\n\n### Stop enforcing `cleanupUnusedCatalogs`\n\n`pnpm-workspace.yaml` no longer needs `cleanupUnusedCatalogs: true`. pnpm 12.28 deprecates it and pnpm 13 ignores it;\n`pnpm/yaml-no-unused-catalog-item` already removes unused catalog entries.\n"
+    filename: 2026-12-08-9d71b2e0.md
     v: 0.0.0
-  - content: "---\npackages:\n  \"@2digits/opencode-plugin\":\n    type: patch\n---\n\n### Update `posthog-node`\n\nUpdated `posthog-node` to 6.8.0.\n"
-    filename: 2026-12-07-e47b9a35.md
+  - content: "---\npackages:\n  \"@2digits/eslint-plugin\":\n    type: patch\n---\n\n### Update `typescript-eslint`\n\nUpdated `@typescript-eslint/scope-manager` and `@typescript-eslint/utils` to 8.75.0.\n"
+    filename: 2026-12-08-c59cff6e.md
     v: 0.0.0
-  - content: "---\npackages:\n  \"@2digits/oxfmt-config\":\n    type: patch\n---\n\n### Update Oxfmt to 0.82.0\n\nThe config now expects `oxfmt` 0.82.0.\n"
-    filename: 2026-12-07-c61f04d9.md
-    v: 0.0.0
-  - content: "---\npackages:\n  \"@2digits/oxlint-config\":\n    type: patch\n---\n\n### Update the Stylistic plugin\n\nUpdated `@stylistic/eslint-plugin` to 6.1.0.\n"
-    filename: 2026-12-07-a8c3f640.md
-    v: 0.0.0
-  - content: "---\npackages:\n  \"@2digits/tlo-mcp\":\n    type: patch\n---\n\n### Fail startup at once on a Retry-After beyond the startup budget\n\nWhen Orbit rate limits a startup message with a `Retry-After` longer than the 10-minute startup budget, the gateway now\nfails at once with Orbit's 429 instead of timing out after 10 minutes. Other startup 429s are still retried after\n`Retry-After`, now at least a minute later, which is also the wait when Orbit omits the header. Tool calls are still\nnever retried.\n"
-    filename: 2026-12-07-4f1c9a2e.md
+  - content: "---\npackages:\n  \"@2digits/opencode-plugin\":\n    type: patch\n---\n\n### Update `posthog-node`\n\nUpdated `posthog-node` to 6.8.2.\n"
+    filename: 2026-12-08-6834a481.md
     v: 0.0.0
 core:packages:
   - changelogIds:
-      - 2026-12-07-93344874.md
-      - 2026-12-07-f0d5c3a8.md
+      - 2026-12-08-4a22bbd6.md
     id: npm:@2digits/config-monorepo
     updated: true
   - id: npm:@2digits/cli
@@ -31,36 +24,30 @@ core:packages:
   - id: npm:@2digits/constants
     updated: false
   - changelogIds:
-      - 2026-12-07-5d2e8b17.md
+      - 2026-12-08-3ef54b48.md
+      - 2026-12-08-9d71b2e0.md
     id: npm:@2digits/eslint-config
     updated: true
-  - id: npm:@2digits/eslint-plugin
-    updated: false
   - changelogIds:
-      - 2026-12-07-e47b9a35.md
+      - 2026-12-08-c59cff6e.md
+    id: npm:@2digits/eslint-plugin
+    updated: true
+  - changelogIds:
+      - 2026-12-08-6834a481.md
     id: npm:@2digits/opencode-plugin
     updated: true
-  - changelogIds:
-      - 2026-12-07-c61f04d9.md
-    id: npm:@2digits/oxfmt-config
-    updated: true
-  - changelogIds:
-      - 2026-12-07-a8c3f640.md
-    id: npm:@2digits/oxlint-config
-    updated: true
-  - changelogIds:
-      - 2026-12-07-93344874.md
-    id: npm:@2digits/oxlint-plugin
-    updated: true
+  - id: npm:@2digits/oxfmt-config
+    updated: false
+  - id: npm:@2digits/oxlint-config
+    updated: false
+  - id: npm:@2digits/oxlint-plugin
+    updated: false
   - id: npm:@2digits/prettier-config
     updated: false
   - id: npm:@2digits/renovate-config
     updated: false
-  - changelogIds:
-      - 2026-12-07-4f1c9a2e.md
-      - 2026-12-07-93344874.md
-    id: npm:@2digits/tlo-mcp
-    updated: true
+  - id: npm:@2digits/tlo-mcp
+    updated: false
   - id: npm:@2digits/tsconfig
     updated: false
 npm:packages:
