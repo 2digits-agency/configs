@@ -445,8 +445,8 @@ catalogs:
       specifier: 45.22.0
       version: 45.22.0
     tailwind-csstree:
-      specifier: 0.4.3
-      version: 0.4.3
+      specifier: 0.4.4
+      version: 0.4.4
     tailwindcss:
       specifier: 4.3.5
       version: 4.3.5
@@ -790,7 +790,7 @@ importers:
         version: 2.4.0
       tailwind-csstree:
         specifier: 'catalog:'
-        version: 0.4.3(@eslint/css@2.0.1)
+        version: 0.4.4(@eslint/css@2.0.1)
       typescript-eslint:
         specifier: 'catalog:'
         version: 8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
@@ -5524,6 +5524,7 @@ packages:
   glob@13.0.7:
     resolution: {integrity: sha512-wfsFgXQ8A3SEI9XGf7Nl3Y9l7ffSrGh7SUCT7vU/2CzYPep9kjxAn1S40F9OPKxAMGCVl7HtNlJhrCJUeUq83g==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@14.0.7:
     resolution: {integrity: sha512-ob8P0VbyEjcLG2ycNYmzYhZj65kkcN5b7tt5moGhTq3rkXtuU8MB+i0GIzPtLnSHVF2DkK4M+nQRojDvsOGVJw==}
@@ -7379,8 +7380,8 @@ packages:
     peerDependencies:
       tailwindcss: ^3.3.0 || ^4.0.0 || ^4.0.0-beta
 
-  tailwind-csstree@0.4.3:
-    resolution: {integrity: sha512-M5ZXh9OSO55lcI4L1cZFJUkD3CGUu4Fwcv2O76JJdoAnj3A8neky5mNcdTiQmUQxtl8Z4yZoqY9dOZg1jvhqaw==}
+  tailwind-csstree@0.4.4:
+    resolution: {integrity: sha512-gRtdjVliiDSplHqd4M5ZwHLE90UNW8vt64ITFNsIO/NuaC8L628u0e5uXR26hFY5uLA4LI2g05m1lv5Rr24uDQ==}
     engines: {node: '>=18.18'}
     peerDependencies:
       '@eslint/css': '>=1.0.0'
@@ -14307,7 +14308,7 @@ snapshots:
       local-pkg: 1.2.1
       tailwindcss: 4.3.5
 
-  tailwind-csstree@0.4.3(@eslint/css@2.0.1):
+  tailwind-csstree@0.4.4(@eslint/css@2.0.1):
     optionalDependencies:
       '@eslint/css': 2.0.1
 
