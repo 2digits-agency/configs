@@ -1,3 +1,10 @@
+## @2digits/eslint-config@5.13.11
+
+### Update `tailwind-csstree` and require Node.js 26.15.0
+
+Updated `tailwind-csstree` to 0.4.4. The package's `engines` field and the Node.js version the `n` plugin checks against
+are now 26.15.0.
+
 ## @2digits/eslint-config@5.13.10
 
 ### Update ESLint plugins
