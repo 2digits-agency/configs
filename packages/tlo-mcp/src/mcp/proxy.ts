@@ -57,7 +57,7 @@ function readErrorResult(result: McpSchema.CallToolResult | McpSchema.InputRequi
   return Opt.match(block?.type === 'text' ? decodeReadError(block.text) : Opt.none(), {
     onNone: () => result,
     onSome: ({ message, status, retryAfter }) => {
-      const { content, _meta } =
+      const { content, _meta = {} } =
         status === 429
           ? rateLimited(retryAfter)
           : McpSchema.CallToolResult.make({ isError: true, content: [{ type: 'text', text: message }] });
@@ -65,7 +65,7 @@ function readErrorResult(result: McpSchema.CallToolResult | McpSchema.InputRequi
       return McpSchema.CallToolResult.make({
         isError: true,
         content,
-        _meta: Struct.assign(result._meta ?? {}, _meta ?? {}),
+        _meta: Struct.assign(result._meta ?? {}, _meta),
       });
     },
   });
