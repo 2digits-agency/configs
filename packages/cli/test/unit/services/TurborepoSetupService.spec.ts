@@ -13,10 +13,14 @@ import * as R from 'effect/Record';
 import * as Schema from 'effect/Schema';
 import * as Struct from 'effect/Struct';
 
-import { PackageManagerService } from '../../../src/services/PackageManagerService.js';
-import { ProjectDetectionService } from '../../../src/services/ProjectDetectionService.js';
-import { TurborepoSetupService } from '../../../src/services/TurborepoSetupService.js';
-import { clearExecutedCommands, getExecutedCommands, MockCommandExecutor } from '../../helpers/MockCommandService.js';
+import { PackageManagerService, PackageManagerServiceLive } from '../../../src/services/PackageManagerService.js';
+import { ProjectDetectionService, ProjectDetectionServiceLive } from '../../../src/services/ProjectDetectionService.js';
+import { TurborepoSetupService, TurborepoSetupServiceLive } from '../../../src/services/TurborepoSetupService.js';
+import {
+  clearExecutedCommands,
+  getExecutedCommands,
+  MockCommandExecutorLive,
+} from '../../helpers/MockCommandService.js';
 import { copyFixture, withTempTestEnv } from '../../helpers/testEnv.js';
 
 const TurboConfigSchema = Schema.Struct({
@@ -34,10 +38,10 @@ const encodeUnknownTurboConfigJson = Schema.encodeUnknownEffect(TurboConfigJson)
 
 describe(TurborepoSetupService, () => {
   const testLayer = Layer.mergeAll(
-    TurborepoSetupService.layer,
-    ProjectDetectionService.layer,
-    PackageManagerService.layer,
-    MockCommandExecutor.layer,
+    TurborepoSetupServiceLive,
+    ProjectDetectionServiceLive,
+    PackageManagerServiceLive,
+    MockCommandExecutorLive,
     NodeFileSystem.layer,
     NodePath.layer,
   );

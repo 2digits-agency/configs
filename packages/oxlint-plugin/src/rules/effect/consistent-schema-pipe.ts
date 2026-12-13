@@ -12,6 +12,7 @@ import * as Struct from 'effect/Struct';
 import * as Tuple from 'effect/Tuple';
 
 import {
+  type Nullable,
   argumentAt,
   containsRange,
   containsSame,
@@ -90,7 +91,7 @@ function schemaMember(node: ESTree.Node, env: Env): Opt.Option<string> {
   );
 }
 
-function allPure(nodes: ReadonlyArray<ESTree.Node | null>, env: Env): boolean {
+function allPure(nodes: ReadonlyArray<Nullable<ESTree.Node>>, env: Env): boolean {
   return Arr.every(nodes, (node) => P.isNull(node) || isPure(node, env));
 }
 
@@ -169,7 +170,7 @@ function typeParameter(name: string, from: ESTree.Node): Opt.Option<ESTree.TSTyp
  * @param seen Type parameters already followed.
  */
 function hasPipe(
-  declared: ESTree.TSType | null,
+  declared: Nullable<ESTree.TSType>,
   from: ESTree.Node,
   imports: ImportBindings,
   seen: ReadonlyArray<ESTree.TSTypeParameter> = [],

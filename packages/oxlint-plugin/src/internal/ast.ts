@@ -11,6 +11,9 @@ import * as Str from 'effect/String';
 
 import { EqualityOperator, FunctionNodeType, WrapperExpressionType } from '../schemas/ast';
 
+// eslint-disable-next-line unicorn/no-null -- Oxlint represents absent AST children and scopes with null.
+export type Nullable<T> = T | null;
+
 export type FunctionNode = ESTree.ArrowFunctionExpression | ESTree.Function;
 
 export type WrapperExpression =
@@ -209,11 +212,11 @@ export function containsIdentifier(root: ESTree.Node, name: string): boolean {
   return walkNodes(root, (node) => node.type === 'Identifier' && node.name === name);
 }
 
-export function isFunctionNode(node: ESTree.Node | null | undefined): node is FunctionNode {
+export function isFunctionNode(node: Nullable<ESTree.Node> | undefined): node is FunctionNode {
   return P.isNotNullish(node) && isFunctionNodeType(node.type);
 }
 
-export const isConstDeclaration = Match.type<ESTree.Node | null | undefined>().pipe(
+export const isConstDeclaration = Match.type<Nullable<ESTree.Node> | undefined>().pipe(
   Match.when({ type: 'VariableDeclaration', kind: 'const' }, Fn.constTrue),
   Match.orElse(Fn.constFalse),
 );
@@ -241,7 +244,7 @@ export function functionUsesFirstParameter(node: FunctionNode): boolean {
  * @param node Child.
  */
 export function parentOf(node: ESTree.Node): Opt.Option<ESTree.Node> {
-  return Opt.fromNullishOr(node.parent as ESTree.Node | null | undefined);
+  return Opt.fromNullishOr(node.parent as Nullable<ESTree.Node> | undefined);
 }
 
 /**

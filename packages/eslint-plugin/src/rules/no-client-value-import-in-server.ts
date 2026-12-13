@@ -30,10 +30,10 @@ export const noClientValueImportInServer = createRule<[], MessageId>({
     defaultOptions: [],
   },
   create(context) {
-    const { parserServices } = context.sourceCode;
+    const { parserServices = {} } = context.sourceCode;
 
     // Only @typescript-eslint/parser with type information provides a program; other parsers get no checks.
-    const { program, esTreeNodeToTSNodeMap, tsNodeToESTreeNodeMap } = parserServices ?? {};
+    const { program, esTreeNodeToTSNodeMap, tsNodeToESTreeNodeMap } = parserServices;
 
     if (!program || !esTreeNodeToTSNodeMap || !tsNodeToESTreeNodeMap) {
       return {};

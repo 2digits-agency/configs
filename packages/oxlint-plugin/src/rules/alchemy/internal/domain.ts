@@ -6,6 +6,7 @@ import * as Schema from 'effect/Schema';
 import * as Tuple from 'effect/Tuple';
 
 import {
+  type Nullable,
   argumentAt,
   isWrapperExpressionType,
   parentOf,
@@ -92,9 +93,9 @@ export interface DomainSection {
   readonly section: string;
 }
 
-function skipWrappers(node: ESTree.Node | null): ESTree.Node | null {
+function skipWrappers(node: Nullable<ESTree.Node>): Nullable<ESTree.Node> {
   return P.isNotNull(node) && isWrapperExpressionType(node.type)
-    ? skipWrappers(node.parent as ESTree.Node | null)
+    ? skipWrappers(node.parent as Nullable<ESTree.Node>)
     : node;
 }
 
@@ -110,7 +111,7 @@ function definitionBlock(definition: ESTree.Node, file: DomainFile): Opt.Option<
   }
 
   // Skip `as const`, `satisfies Definition` and parentheses around the definition.
-  const call = skipWrappers(definition.parent as ESTree.Node | null);
+  const call = skipWrappers(definition.parent as Nullable<ESTree.Node>);
 
   return call?.type === 'CallExpression' &&
     Opt.exists(argumentAt(call, 1), (argument) => unwrapExpression(argument) === definition)

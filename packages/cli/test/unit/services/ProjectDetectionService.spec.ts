@@ -8,16 +8,16 @@ import * as Layer from 'effect/Layer';
 import * as Path from 'effect/Path';
 import * as Str from 'effect/String';
 
-import { PackageManagerService } from '../../../src/services/PackageManagerService.js';
-import { ProjectDetectionService } from '../../../src/services/ProjectDetectionService.js';
-import { MockCommandExecutor } from '../../helpers/MockCommandService.js';
+import { PackageManagerServiceLive } from '../../../src/services/PackageManagerService.js';
+import { ProjectDetectionService, ProjectDetectionServiceLive } from '../../../src/services/ProjectDetectionService.js';
+import { MockCommandExecutorLive } from '../../helpers/MockCommandService.js';
 import { copyFixture, withTempTestEnv } from '../../helpers/testEnv.js';
 
 describe(ProjectDetectionService, () => {
   const testLayer = Layer.mergeAll(
-    ProjectDetectionService.layer,
-    PackageManagerService.layer,
-    MockCommandExecutor.layer,
+    ProjectDetectionServiceLive,
+    PackageManagerServiceLive,
+    MockCommandExecutorLive,
     NodeFileSystem.layer,
     NodePath.layer,
   );

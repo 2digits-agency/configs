@@ -76,18 +76,18 @@ export class MockCommandExecutor extends Context.Service<MockCommandExecutor>()(
       } as const;
     }),
   },
-) {
-  static readonly layer = Layer.effectContext(
-    Effect.gen(function* () {
-      const mock = yield* MockCommandExecutor.make;
+) {}
 
-      return Context.empty().pipe(
-        Context.add(MockCommandExecutor, mock),
-        Context.add(ChildProcessSpawner.ChildProcessSpawner, mock.spawner),
-      );
-    }),
-  );
-}
+export const MockCommandExecutorLive = Layer.effectContext(
+  Effect.gen(function* () {
+    const mock = yield* MockCommandExecutor.make;
+
+    return Context.empty().pipe(
+      Context.add(MockCommandExecutor, mock),
+      Context.add(ChildProcessSpawner.ChildProcessSpawner, mock.spawner),
+    );
+  }),
+);
 
 /**
  * Helper to get the executed commands in tests.

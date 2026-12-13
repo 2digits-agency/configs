@@ -8,16 +8,16 @@ import * as Layer from 'effect/Layer';
 import * as Path from 'effect/Path';
 import * as Str from 'effect/String';
 
-import { EslintDetectionService } from '../../../src/services/EslintDetectionService.js';
-import { PackageManagerService } from '../../../src/services/PackageManagerService.js';
-import { MockCommandExecutor } from '../../helpers/MockCommandService.js';
+import { EslintDetectionService, EslintDetectionServiceLive } from '../../../src/services/EslintDetectionService.js';
+import { PackageManagerServiceLive } from '../../../src/services/PackageManagerService.js';
+import { MockCommandExecutorLive } from '../../helpers/MockCommandService.js';
 import { copyFixture, fixturesBasePath, withTempTestEnv } from '../../helpers/testEnv.js';
 
 describe(EslintDetectionService, () => {
   const testLayer = Layer.mergeAll(
-    EslintDetectionService.layer,
-    PackageManagerService.layer,
-    MockCommandExecutor.layer,
+    EslintDetectionServiceLive,
+    PackageManagerServiceLive,
+    MockCommandExecutorLive,
     NodeFileSystem.layer,
     NodePath.layer,
   );

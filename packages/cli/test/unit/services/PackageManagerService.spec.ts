@@ -15,16 +15,20 @@ import * as Schema from 'effect/Schema';
 import * as Str from 'effect/String';
 import * as Struct from 'effect/Struct';
 
-import { PackageManagerService } from '../../../src/services/PackageManagerService.js';
-import { clearExecutedCommands, getExecutedCommands, MockCommandExecutor } from '../../helpers/MockCommandService.js';
+import { PackageManagerService, PackageManagerServiceLive } from '../../../src/services/PackageManagerService.js';
+import {
+  clearExecutedCommands,
+  getExecutedCommands,
+  MockCommandExecutorLive,
+} from '../../helpers/MockCommandService.js';
 import { copyFixture, withTempTestEnv } from '../../helpers/testEnv.js';
 
 const encodeUnknownJson = Schema.encodeUnknownEffect(Schema.Unknown.pipe(Schema.fromJsonString));
 
 describe(PackageManagerService, () => {
   const testLayer = Layer.mergeAll(
-    PackageManagerService.layer,
-    MockCommandExecutor.layer,
+    PackageManagerServiceLive,
+    MockCommandExecutorLive,
     NodeFileSystem.layer,
     NodePath.layer,
   );

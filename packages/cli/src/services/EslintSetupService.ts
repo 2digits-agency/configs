@@ -12,10 +12,10 @@ import * as R from 'effect/Record';
 import * as Struct from 'effect/Struct';
 
 import type { TurboConfig } from '../schemas/TurboConfig';
-import { EslintDetectionService } from './EslintDetectionService';
-import { ensureScript, hasDependency, PackageManagerService } from './PackageManagerService';
-import { ProjectDetectionService } from './ProjectDetectionService';
-import { TurboConfigService } from './TurboConfigService';
+import { EslintDetectionService, EslintDetectionServiceLive } from './EslintDetectionService';
+import { ensureScript, hasDependency, PackageManagerService, PackageManagerServiceLive } from './PackageManagerService';
+import { ProjectDetectionService, ProjectDetectionServiceLive } from './ProjectDetectionService';
+import { TurboConfigService, TurboConfigServiceLive } from './TurboConfigService';
 
 const ESLINT_CONFIG_PACKAGE = '@2digits/eslint-config';
 
@@ -348,17 +348,17 @@ export class EslintSetupService extends Context.Service<EslintSetupService>()(
       };
     }),
   },
-) {
-  static readonly layer = Layer.effect(this, this.make).pipe(
-    Layer.provide(
-      Layer.mergeAll(
-        NodeFileSystem.layer,
-        NodePath.layer,
-        PackageManagerService.layer,
-        ProjectDetectionService.layer,
-        EslintDetectionService.layer,
-        TurboConfigService.layer,
-      ),
+) {}
+
+export const EslintSetupServiceLive = Layer.effect(EslintSetupService, EslintSetupService.make).pipe(
+  Layer.provide(
+    Layer.mergeAll(
+      NodeFileSystem.layer,
+      NodePath.layer,
+      PackageManagerServiceLive,
+      ProjectDetectionServiceLive,
+      EslintDetectionServiceLive,
+      TurboConfigServiceLive,
     ),
-  );
-}
+  ),
+);

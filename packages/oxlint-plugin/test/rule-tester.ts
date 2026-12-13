@@ -4,6 +4,7 @@ import * as P from 'effect/Predicate';
 import { RuleTester } from 'oxlint/plugins-dev';
 
 import type { RuleName } from '../src';
+import type { Nullable } from '../src/internal/ast';
 
 interface RuleCase {
   readonly invalid: string;
@@ -20,8 +21,8 @@ interface RuleCase {
    */
   readonly invalidFilename?: string;
   readonly options?: RuleTester.ValidTestCase['options'];
-  readonly output?: string | null;
-  readonly suggestions?: Array<RuleTester.ErrorSuggestion> | null;
+  readonly output?: Nullable<string>;
+  readonly suggestions?: Nullable<Array<RuleTester.ErrorSuggestion>>;
 }
 
 RuleTester.describe = describe;

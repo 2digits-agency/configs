@@ -5,7 +5,14 @@ import * as Schema from 'effect/Schema';
 import * as Str from 'effect/String';
 import * as Tuple from 'effect/Tuple';
 
-import { containsRange, isConstDeclaration, isFunctionNode, walkNodes, type FunctionNode } from '../../../internal/ast';
+import {
+  type Nullable,
+  containsRange,
+  isConstDeclaration,
+  isFunctionNode,
+  walkNodes,
+  type FunctionNode,
+} from '../../../internal/ast';
 import type { ImportBindings } from '../../../schemas/imports';
 import { GuardName } from '../../../schemas/names';
 import { functionResult } from '../../effect/internal/callbacks';
@@ -189,7 +196,7 @@ function isSettledAt(definition: Definition, callback: FunctionNode): boolean {
 }
 
 function hoistedBetween(node: ESTree.Node, declaration: ESTree.Node): boolean {
-  const parent = node.parent as ESTree.Node | null | undefined;
+  const parent = node.parent as Nullable<ESTree.Node> | undefined;
 
   if (!parent || containsRange(parent, declaration)) {
     return false;

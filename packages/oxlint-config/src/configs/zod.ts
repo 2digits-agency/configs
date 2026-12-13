@@ -69,6 +69,7 @@ export function zod(options: OptionsOverrides = {}): Array<FlatConfigItem> {
         'zod/consistent-object-property-key-style': undefined,
         'zod/consistent-object-schema-type': undefined,
         'zod/no-unknown-schema': undefined,
+        'zod/union-intersection-style': undefined,
 
         ...overrides,
       },

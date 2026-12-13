@@ -7,16 +7,20 @@ import * as Effect from 'effect/Effect';
 import * as Layer from 'effect/Layer';
 import * as P from 'effect/Predicate';
 
-import { PackageManagerService } from '../../../src/services/PackageManagerService.js';
-import { PrettierSetupService } from '../../../src/services/PrettierSetupService.js';
-import { clearExecutedCommands, getExecutedCommands, MockCommandExecutor } from '../../helpers/MockCommandService.js';
+import { PackageManagerService, PackageManagerServiceLive } from '../../../src/services/PackageManagerService.js';
+import { PrettierSetupService, PrettierSetupServiceLive } from '../../../src/services/PrettierSetupService.js';
+import {
+  clearExecutedCommands,
+  getExecutedCommands,
+  MockCommandExecutorLive,
+} from '../../helpers/MockCommandService.js';
 import { copyFixture, withTempTestEnv } from '../../helpers/testEnv.js';
 
 describe(PrettierSetupService, () => {
   const testLayer = Layer.mergeAll(
-    PrettierSetupService.layer,
-    PackageManagerService.layer,
-    MockCommandExecutor.layer,
+    PrettierSetupServiceLive,
+    PackageManagerServiceLive,
+    MockCommandExecutorLive,
     NodeFileSystem.layer,
     NodePath.layer,
   );
