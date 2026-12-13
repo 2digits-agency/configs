@@ -43,7 +43,7 @@ function createMockProcess(): ChildProcessSpawner.ChildProcessHandle {
  * A spy/intercept implementation of ChildProcessSpawner for testing. Records all commands that would be executed and
  * returns fake successful results.
  */
-export class MockCommandExecutor extends Context.Service<MockCommandExecutor>()(
+class MockCommandExecutor extends Context.Service<MockCommandExecutor>()(
   '@2digits/cli/test/helpers/MockCommandService/MockCommandExecutor',
   {
     make: Effect.gen(function* () {
