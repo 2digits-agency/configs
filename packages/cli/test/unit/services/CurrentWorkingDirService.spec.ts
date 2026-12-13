@@ -6,10 +6,13 @@ import * as Layer from 'effect/Layer';
 import * as Path from 'effect/Path';
 import * as Str from 'effect/String';
 
-import { CurrentWorkingDirService } from '../../../src/services/CurrentWorkingDirService.js';
+import {
+  CurrentWorkingDirService,
+  CurrentWorkingDirServiceLive,
+} from '../../../src/services/CurrentWorkingDirService.js';
 
 describe(CurrentWorkingDirService, () => {
-  const testLayer = Layer.mergeAll(CurrentWorkingDirService.layer, NodePath.layer);
+  const testLayer = Layer.mergeAll(CurrentWorkingDirServiceLive, NodePath.layer);
 
   layer(testLayer)((it) => {
     it('returns process.cwd()', () =>

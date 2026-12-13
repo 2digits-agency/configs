@@ -14,6 +14,7 @@ import * as P from 'effect/Predicate';
 import * as R from 'effect/Record';
 
 import {
+  type Nullable,
   argumentAt,
   enclosingFunction,
   isLiteral,
@@ -27,7 +28,7 @@ import { isGlobalIn } from '../../internal/scope';
 
 type Emptiness = 'empty' | 'nonEmpty';
 
-function isNewSet(node: ESTree.Node | null | undefined, scope: OxlintScope): boolean {
+function isNewSet(node: Nullable<ESTree.Node> | undefined, scope: OxlintScope): boolean {
   return node?.type === 'NewExpression' && node.arguments.length === 1 && isGlobalIn(scope, node.callee, 'Set');
 }
 

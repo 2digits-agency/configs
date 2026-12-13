@@ -8,7 +8,7 @@ import * as P from 'effect/Predicate';
 import * as Str from 'effect/String';
 import * as Tuple from 'effect/Tuple';
 
-import { isFunctionNode, staticPropertyName, unwrapExpression } from '../../internal/ast';
+import { type Nullable, isFunctionNode, staticPropertyName, unwrapExpression } from '../../internal/ast';
 import { argumentText, replaceWithNamespace } from '../../internal/fixes';
 import { importBindings } from '../../internal/imports';
 import { ruleMeta } from '../../internal/meta';
@@ -47,7 +47,7 @@ function hasUntypedParameter(node: ESTree.Node): boolean {
 }
 
 // Struct.assign's `that` parameter is a plain generic, so literal values widen (`'code'` becomes `string`).
-function hasLiteralValue(node: ESTree.Expression | ESTree.SpreadElement | null): boolean {
+function hasLiteralValue(node: Nullable<ESTree.Expression | ESTree.SpreadElement>): boolean {
   if (P.isNull(node) || node.type === 'SpreadElement') {
     return false;
   }

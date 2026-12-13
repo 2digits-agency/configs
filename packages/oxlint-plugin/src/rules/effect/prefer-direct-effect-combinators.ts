@@ -24,6 +24,7 @@ import * as Struct from 'effect/Struct';
 import * as Tuple from 'effect/Tuple';
 
 import {
+  type Nullable,
   containsIdentifier,
   containsRange,
   isFunctionNode,
@@ -974,7 +975,7 @@ function stepText(name: string, args: ReadonlyArray<string>): string {
  * @param replaced Node the text replaces.
  */
 function negated(text: string, replaced: ESTree.Node): string {
-  const parent = replaced.parent as ESTree.Node | null | undefined;
+  const parent = replaced.parent as Nullable<ESTree.Node> | undefined;
 
   const needsParentheses =
     (parent?.type === 'MemberExpression' && parent.object === replaced) ||

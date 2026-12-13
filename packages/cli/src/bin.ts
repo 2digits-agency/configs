@@ -6,15 +6,15 @@ import * as Layer from 'effect/Layer';
 import * as CliConfig from 'effect/cli/CliConfig';
 
 import { cli } from './Cli';
-import { EslintSetupService } from './services/EslintSetupService';
-import { PrettierSetupService } from './services/PrettierSetupService';
-import { TurborepoSetupService } from './services/TurborepoSetupService';
+import { EslintSetupServiceLive } from './services/EslintSetupService';
+import { PrettierSetupServiceLive } from './services/PrettierSetupService';
+import { TurborepoSetupServiceLive } from './services/TurborepoSetupService';
 
 const MainLive = Layer.mergeAll(
   CliConfig.layer(),
-  PrettierSetupService.layer,
-  EslintSetupService.layer,
-  TurborepoSetupService.layer,
+  PrettierSetupServiceLive,
+  EslintSetupServiceLive,
+  TurborepoSetupServiceLive,
   NodeServices.layer,
 );
 

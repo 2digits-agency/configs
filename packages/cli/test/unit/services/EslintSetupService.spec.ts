@@ -11,11 +11,15 @@ import * as P from 'effect/Predicate';
 import * as Schema from 'effect/Schema';
 import * as Str from 'effect/String';
 
-import { EslintDetectionService } from '../../../src/services/EslintDetectionService.js';
-import { EslintSetupService } from '../../../src/services/EslintSetupService.js';
-import { PackageManagerService } from '../../../src/services/PackageManagerService.js';
-import { ProjectDetectionService } from '../../../src/services/ProjectDetectionService.js';
-import { clearExecutedCommands, getExecutedCommands, MockCommandExecutor } from '../../helpers/MockCommandService.js';
+import { EslintDetectionServiceLive } from '../../../src/services/EslintDetectionService.js';
+import { EslintSetupService, EslintSetupServiceLive } from '../../../src/services/EslintSetupService.js';
+import { PackageManagerService, PackageManagerServiceLive } from '../../../src/services/PackageManagerService.js';
+import { ProjectDetectionService, ProjectDetectionServiceLive } from '../../../src/services/ProjectDetectionService.js';
+import {
+  clearExecutedCommands,
+  getExecutedCommands,
+  MockCommandExecutorLive,
+} from '../../helpers/MockCommandService.js';
 import { copyFixture, withTempTestEnv } from '../../helpers/testEnv.js';
 
 const TurboConfigSchema = Schema.Struct({
@@ -33,11 +37,11 @@ const encodeUnknownTurboConfigJson = Schema.encodeUnknownEffect(TurboConfigJson)
 
 describe(EslintSetupService, () => {
   const testLayer = Layer.mergeAll(
-    EslintSetupService.layer,
-    EslintDetectionService.layer,
-    ProjectDetectionService.layer,
-    PackageManagerService.layer,
-    MockCommandExecutor.layer,
+    EslintSetupServiceLive,
+    EslintDetectionServiceLive,
+    ProjectDetectionServiceLive,
+    PackageManagerServiceLive,
+    MockCommandExecutorLive,
     NodeFileSystem.layer,
     NodePath.layer,
   );

@@ -43,7 +43,7 @@ function createMockProcess(): ChildProcessSpawner.ChildProcessHandle {
  * A spy/intercept implementation of ChildProcessSpawner for testing. Records all commands that would be executed and
  * returns fake successful results.
  */
-export class MockCommandExecutor extends Context.Service<MockCommandExecutor>()(
+class MockCommandExecutor extends Context.Service<MockCommandExecutor>()(
   '@2digits/cli/test/helpers/MockCommandService/MockCommandExecutor',
   {
     make: Effect.gen(function* () {
@@ -76,18 +76,18 @@ export class MockCommandExecutor extends Context.Service<MockCommandExecutor>()(
       } as const;
     }),
   },
-) {
-  static readonly layer = Layer.effectContext(
-    Effect.gen(function* () {
-      const mock = yield* MockCommandExecutor.make;
+) {}
 
-      return Context.empty().pipe(
-        Context.add(MockCommandExecutor, mock),
-        Context.add(ChildProcessSpawner.ChildProcessSpawner, mock.spawner),
-      );
-    }),
-  );
-}
+export const MockCommandExecutorLive = Layer.effectContext(
+  Effect.gen(function* () {
+    const mock = yield* MockCommandExecutor.make;
+
+    return Context.empty().pipe(
+      Context.add(MockCommandExecutor, mock),
+      Context.add(ChildProcessSpawner.ChildProcessSpawner, mock.spawner),
+    );
+  }),
+);
 
 /**
  * Helper to get the executed commands in tests.

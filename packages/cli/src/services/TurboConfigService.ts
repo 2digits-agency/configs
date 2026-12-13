@@ -9,7 +9,7 @@ import * as Path from 'effect/Path';
 import * as Schema from 'effect/Schema';
 
 import { type TurboConfig, TurboConfigJson } from '../schemas/TurboConfig';
-import { PackageManagerService } from './PackageManagerService';
+import { PackageManagerService, PackageManagerServiceLive } from './PackageManagerService';
 
 const decodeTurboConfigJson = Schema.decodeEffect(TurboConfigJson);
 
@@ -92,8 +92,8 @@ export class TurboConfigService extends Context.Service<TurboConfigService>()(
       };
     }),
   },
-) {
-  static readonly layer = Layer.effect(this, this.make).pipe(
-    Layer.provide(Layer.mergeAll(NodeFileSystem.layer, NodePath.layer, PackageManagerService.layer)),
-  );
-}
+) {}
+
+export const TurboConfigServiceLive = Layer.effect(TurboConfigService, TurboConfigService.make).pipe(
+  Layer.provide(Layer.mergeAll(NodeFileSystem.layer, NodePath.layer, PackageManagerServiceLive)),
+);

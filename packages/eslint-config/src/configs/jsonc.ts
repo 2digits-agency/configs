@@ -198,5 +198,5 @@ const SHARED_OPTIONS = {
 type FlatConfigName = Extract<keyof typeof configs, `flat/${string}`>;
 
 function collectRules(config: (typeof configs)[FlatConfigName]) {
-  return Object.fromEntries(config.flatMap(({ rules }) => Object.entries(rules ?? {})));
+  return Object.fromEntries(config.flatMap(({ rules = {} }) => Object.entries(rules)));
 }

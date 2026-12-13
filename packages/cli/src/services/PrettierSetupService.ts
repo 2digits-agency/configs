@@ -3,7 +3,12 @@ import * as Effect from 'effect/Effect';
 import * as Layer from 'effect/Layer';
 import * as P from 'effect/Predicate';
 
-import { ensureScript, PackageManagerService, type PackageJson } from './PackageManagerService';
+import {
+  ensureScript,
+  PackageManagerService,
+  PackageManagerServiceLive,
+  type PackageJson,
+} from './PackageManagerService';
 
 export class PrettierSetupService extends Context.Service<PrettierSetupService>()(
   '@2digits/cli/services/PrettierSetupService',
@@ -52,6 +57,8 @@ export class PrettierSetupService extends Context.Service<PrettierSetupService>(
       };
     }),
   },
-) {
-  static readonly layer = Layer.effect(this, this.make).pipe(Layer.provide(PackageManagerService.layer));
-}
+) {}
+
+export const PrettierSetupServiceLive = Layer.effect(PrettierSetupService, PrettierSetupService.make).pipe(
+  Layer.provide(PackageManagerServiceLive),
+);

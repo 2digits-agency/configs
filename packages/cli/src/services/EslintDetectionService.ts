@@ -9,7 +9,7 @@ import * as Opt from 'effect/Option';
 import * as Path from 'effect/Path';
 import * as Str from 'effect/String';
 
-import { hasDependency, PackageManagerService } from './PackageManagerService';
+import { hasDependency, PackageManagerService, PackageManagerServiceLive } from './PackageManagerService';
 
 const ESLINT_CONFIG_FILES = [
   '.eslintrc',
@@ -118,8 +118,8 @@ export class EslintDetectionService extends Context.Service<EslintDetectionServi
       };
     }),
   },
-) {
-  static readonly layer = Layer.effect(this, this.make).pipe(
-    Layer.provide(Layer.mergeAll(NodeFileSystem.layer, NodePath.layer, PackageManagerService.layer)),
-  );
-}
+) {}
+
+export const EslintDetectionServiceLive = Layer.effect(EslintDetectionService, EslintDetectionService.make).pipe(
+  Layer.provide(Layer.mergeAll(NodeFileSystem.layer, NodePath.layer, PackageManagerServiceLive)),
+);

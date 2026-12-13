@@ -15,7 +15,7 @@ export async function typescript(options: OptionsTypeScriptWithTypes = {}): Prom
 
   const strictConfig = renamePluginsInConfigs(configs.strictTypeChecked as never, PluginNameMap);
 
-  const rules = Object.fromEntries(strictConfig.flatMap(({ rules }) => Object.entries(rules ?? {})));
+  const rules = Object.fromEntries(strictConfig.flatMap(({ rules = {} }) => Object.entries(rules)));
 
   return [
     {

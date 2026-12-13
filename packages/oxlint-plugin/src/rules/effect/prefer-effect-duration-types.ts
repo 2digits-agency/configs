@@ -7,6 +7,7 @@ import * as Schema from 'effect/Schema';
 import * as Str from 'effect/String';
 
 import {
+  type Nullable,
   containsRange,
   enclosingFunction,
   findAncestor,
@@ -30,7 +31,7 @@ const isNumberUnionMember = Schema.is(NumberUnionMember);
  *
  * @param annotation Type annotation to inspect.
  */
-function isNumberType(annotation: ESTree.TSTypeAnnotation | null | undefined): boolean {
+function isNumberType(annotation: Nullable<ESTree.TSTypeAnnotation> | undefined): boolean {
   const type = annotation?.typeAnnotation;
 
   if (type?.type === 'TSNumberKeyword') {

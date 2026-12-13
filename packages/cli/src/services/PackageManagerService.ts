@@ -12,7 +12,7 @@ import * as ChildProcess from 'effect/process/ChildProcess';
 import * as nypm from 'nypm';
 import * as pkgTypes from 'pkg-types';
 
-import { CurrentWorkingDirService } from './CurrentWorkingDirService';
+import { CurrentWorkingDirService, CurrentWorkingDirServiceLive } from './CurrentWorkingDirService';
 
 class PackageManagerError extends Schema.TaggedError<PackageManagerError, { readonly brand: unique symbol }>()(
   '@2digits/cli/services/PackageManagerService/PackageManagerError',
@@ -243,8 +243,8 @@ export class PackageManagerService extends Context.Service<PackageManagerService
       };
     }),
   },
-) {
-  static readonly layer = Layer.effect(this, this.make).pipe(
-    Layer.provide(Layer.mergeAll(Path.layer, CurrentWorkingDirService.layer)),
-  );
-}
+) {}
+
+export const PackageManagerServiceLive = Layer.effect(PackageManagerService, PackageManagerService.make).pipe(
+  Layer.provide(Layer.mergeAll(Path.layer, CurrentWorkingDirServiceLive)),
+);

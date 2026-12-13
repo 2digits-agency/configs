@@ -17,6 +17,7 @@ import * as R from 'effect/Record';
 import * as Schema from 'effect/Schema';
 
 import {
+  type Nullable,
   argumentAt,
   findAncestor,
   isSomeSame,
@@ -106,7 +107,7 @@ export const noBrowserApiInRender = Rule.define({
  *
  * @param globalScope The file's global scope.
  */
-function globalReferences(globalScope: OxlintScope | null): ReadonlyArray<Reference> {
+function globalReferences(globalScope: Nullable<OxlintScope>): ReadonlyArray<Reference> {
   return Opt.fromNullishOr(globalScope).pipe(
     Opt.match({
       onNone: () => [],

@@ -9,6 +9,6 @@ export class CurrentWorkingDirService extends Context.Service<CurrentWorkingDirS
       cwd: Effect.sync(() => process.cwd()),
     }),
   },
-) {
-  static readonly layer = Layer.effect(this, this.make);
-}
+) {}
+
+export const CurrentWorkingDirServiceLive = Layer.effect(CurrentWorkingDirService, CurrentWorkingDirService.make);

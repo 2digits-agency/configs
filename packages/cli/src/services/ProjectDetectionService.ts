@@ -8,7 +8,7 @@ import * as Layer from 'effect/Layer';
 import * as Opt from 'effect/Option';
 import * as Path from 'effect/Path';
 
-import { PackageManagerService } from './PackageManagerService';
+import { PackageManagerService, PackageManagerServiceLive } from './PackageManagerService';
 
 export class ProjectDetectionService extends Context.Service<ProjectDetectionService>()(
   '@2digits/cli/services/ProjectDetectionService',
@@ -104,8 +104,8 @@ export class ProjectDetectionService extends Context.Service<ProjectDetectionSer
       };
     }),
   },
-) {
-  static readonly layer = Layer.effect(this, this.make).pipe(
-    Layer.provide(Layer.mergeAll(NodeFileSystem.layer, NodePath.layer, PackageManagerService.layer)),
-  );
-}
+) {}
+
+export const ProjectDetectionServiceLive = Layer.effect(ProjectDetectionService, ProjectDetectionService.make).pipe(
+  Layer.provide(Layer.mergeAll(NodeFileSystem.layer, NodePath.layer, PackageManagerServiceLive)),
+);

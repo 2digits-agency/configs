@@ -168,7 +168,7 @@ export function makeSessionStoreLayer(options: { readonly directory?: string; re
 
           // Fail closed: an existing lock may belong to a live login or a crashed process.
           yield* Effect.acquireRelease(
-            fs.writeFileString(lockFile, process.pid.toString(), { flag: 'wx', mode: 0o600 }).pipe(
+            fs.writeFileString(lockFile, String(process.pid), { flag: 'wx', mode: 0o600 }).pipe(
               Effect.catchReason('PlatformError', 'AlreadyExists', () =>
                 OrbitAuthError.make({
                   message: `OAuth credentials locked. Close other login/refresh processes. After a crash only, remove ${lockFile}.`,

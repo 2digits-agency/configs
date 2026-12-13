@@ -56,7 +56,7 @@ function isWrappedInMemoHook(init: TSESTree.Expression): boolean {
 }
 
 function findVariable(scope: Scope, name: string): Variable | undefined {
-  let currentScope: Scope | null = scope;
+  let currentScope: Scope | undefined = scope;
 
   while (currentScope) {
     const found = currentScope.set.get(name);
@@ -65,7 +65,7 @@ function findVariable(scope: Scope, name: string): Variable | undefined {
       return found;
     }
 
-    currentScope = currentScope.upper;
+    currentScope = currentScope.upper ?? undefined;
   }
 
   return undefined;

@@ -4,7 +4,7 @@ import * as Effect from 'effect/Effect';
 import * as Num from 'effect/Number';
 import * as Opt from 'effect/Option';
 
-import { isEqualityOperator } from '../../internal/ast';
+import { type Nullable, isEqualityOperator } from '../../internal/ast';
 import { importBindings } from '../../internal/imports';
 import { ruleMeta } from '../../internal/meta';
 
@@ -32,7 +32,7 @@ function comparedValue(test: ESTree.Expression, sourceCode: OxlintSourceCode): O
   return isStaticLiteral(test.right) ? Opt.some(sourceCode.getText(test.left)) : Opt.none();
 }
 
-function isBranch(node: ESTree.Node | null): node is Branch {
+function isBranch(node: Nullable<ESTree.Node>): node is Branch {
   return node?.type === 'ConditionalExpression' || node?.type === 'IfStatement';
 }
 

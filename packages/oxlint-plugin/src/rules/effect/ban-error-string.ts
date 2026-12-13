@@ -4,13 +4,20 @@ import * as Effect from 'effect/Effect';
 import * as Opt from 'effect/Option';
 import * as Schema from 'effect/Schema';
 
-import { argumentAt, isErrorConstructor, isSomeSame, parentOfType, staticPath } from '../../internal/ast';
+import {
+  type Nullable,
+  argumentAt,
+  isErrorConstructor,
+  isSomeSame,
+  parentOfType,
+  staticPath,
+} from '../../internal/ast';
 import { ruleMeta } from '../../internal/meta';
 import { ErrorLikeName } from '../../schemas/names';
 
 const isErrorLikeName = Schema.is(ErrorLikeName);
 
-function errorLikeName(node: ESTree.Node | null | undefined): Opt.Option<string> {
+function errorLikeName(node: Nullable<ESTree.Node> | undefined): Opt.Option<string> {
   return node?.type === 'Identifier' && isErrorLikeName(node.name) ? Opt.some(node.name) : Opt.none();
 }
 

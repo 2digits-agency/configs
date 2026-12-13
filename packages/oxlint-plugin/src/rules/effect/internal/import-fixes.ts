@@ -5,7 +5,7 @@ import * as Result from 'effect/Result';
 import * as Str from 'effect/String';
 import * as Tuple from 'effect/Tuple';
 
-import { containsSame, isSomeSame, moduleExportName } from '../../../internal/ast';
+import { type Nullable, containsSame, isSomeSame, moduleExportName } from '../../../internal/ast';
 import { barrelModuleSource, isModuleName, isTypeOnlyImport, namespaceAlias, submoduleName } from './import-style';
 
 /**
@@ -112,8 +112,8 @@ function valueImportFixes(
  * @param target The import's own variable named `alias`, if any.
  */
 function isAliasFree(sourceCode: OxlintSourceCode, alias: string, target: Opt.Option<Variable>): boolean {
-  function isTarget(variable: Variable | null) {
-    return isSomeSame<Variable | null>(target, variable);
+  function isTarget(variable: Nullable<Variable>) {
+    return isSomeSame<Nullable<Variable>>(target, variable);
   }
 
   return !Arr.some(

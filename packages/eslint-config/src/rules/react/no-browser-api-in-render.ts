@@ -102,7 +102,7 @@ function noBrowserApiInRenderImpl(context: RuleContext, { collect, is }: RuleToo
       return;
     }
 
-    const references = getGlobalReferences(context.sourceCode.scopeManager?.globalScope);
+    const references = getGlobalReferences(context.sourceCode.scopeManager?.globalScope ?? undefined);
 
     for (const reference of references) {
       const read = getBrowserApiRead(reference);
@@ -129,7 +129,7 @@ export function browserApiInRenderMessage(name: string): string {
  *
  * @param globalScope The file's global scope.
  */
-function getGlobalReferences(globalScope: Scope | null | undefined): Set<Reference> {
+function getGlobalReferences(globalScope: Scope | undefined): Set<Reference> {
   const references = new Set<Reference>();
 
   if (!globalScope) {
