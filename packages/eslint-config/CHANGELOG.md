@@ -1,3 +1,9 @@
+## @2digits/eslint-config@5.13.12
+
+### Update ESLint to 10.17.0
+
+Updated ESLint to 10.17.0. The shared config also updates Unicorn to 81.0.2 and refreshes rule option types.
+
 ## @2digits/eslint-config@5.13.11
 
 ### Update `tailwind-csstree` and require Node.js 26.15.0

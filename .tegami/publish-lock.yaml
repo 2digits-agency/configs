@@ -1,39 +1,41 @@
 core:changelogs:
-  - content: "---\npackages:\n  \"@2digits/config-monorepo\":\n    type: patch\n---\n\n### Update the workspace tooling\n\nUpdated Node.js to 26.15.0, pnpm to 12.29.0, `vite-plus` to 1.10.0, `tsrs` to 7.1.0-rc.2, `knip` to 6.55.0, `renovate`\nto 45.26.0, `@types/node` to 26.6.12 and `@useblacksmith/vitest` to 0.8.5.\n"
-    filename: 2026-12-09-62272d0d.md
+  - content: "---\npackages:\n  npm:@2digits/eslint-config:\n    type: patch\n  npm:@2digits/eslint-plugin:\n    type: patch\n---\n\n### Update ESLint to 10.17.0\n\nUpdated ESLint to 10.17.0. The shared config also updates Unicorn to 81.0.2 and refreshes rule option types.\n"
+    filename: 2026-12-13-23c8dd.md
     v: 0.0.0
-  - content: "---\npackages:\n  \"@2digits/eslint-config\":\n    type: patch\n---\n\n### Update `tailwind-csstree` and require Node.js 26.15.0\n\nUpdated `tailwind-csstree` to 0.4.4. The package's `engines` field and the Node.js version the `n` plugin checks against\nare now 26.15.0.\n"
-    filename: 2026-12-09-6e177234.md
+  - content: "---\npackages:\n  npm:@2digits/opencode-plugin:\n    type: patch\n---\n\n### Update the PostHog client\n\nUpdated `posthog-node` to 6.9.0.\n"
+    filename: 2026-12-13-2819ac.md
     v: 0.0.0
-  - content: "---\npackages:\n  \"@2digits/opencode-plugin\":\n    type: patch\n---\n\n### Update `posthog-node`\n\nUpdated `posthog-node` to 6.8.4.\n"
-    filename: 2026-12-09-4564a548.md
+  - content: "---\npackages:\n  npm:@2digits/oxlint-config:\n    type: patch\n---\n\n### Update `eslint-plugin-zod` to 5.5.0\n\nUpdated `eslint-plugin-zod` to 5.5.0 and left `zod/union-intersection-style` unset so existing projects keep their style.\n"
+    filename: 2026-12-13-2fa780.md
     v: 0.0.0
-  - content: "---\npackages:\n  \"@2digits/tsconfig\":\n    type: patch\n---\n\n### Update `@effect/tsgo` to 0.76.2\n\nThe Effect config now expects `@effect/tsgo` 0.76.2.\n"
-    filename: 2026-12-09-2ecbb9f2.md
+  - content: "---\npackages:\n  npm:@2digits/tsconfig:\n    type: patch\n---\n\n### Enable two new Effect diagnostics\n\nUpdated `@effect/tsgo` to 0.78.0. The Effect config now reports `emptySchemaStructInTool` and `noStaticLayerOnService`\nas errors.\n"
+    filename: 2026-12-13-6bd58f.md
     v: 0.0.0
 core:packages:
-  - changelogIds:
-      - 2026-12-09-62272d0d.md
-    id: npm:@2digits/config-monorepo
-    updated: true
+  - id: npm:@2digits/config-monorepo
+    updated: false
   - id: npm:@2digits/cli
     updated: false
   - id: npm:@2digits/constants
     updated: false
   - changelogIds:
-      - 2026-12-09-6e177234.md
+      - 2026-12-13-23c8dd.md
     id: npm:@2digits/eslint-config
     updated: true
-  - id: npm:@2digits/eslint-plugin
-    updated: false
   - changelogIds:
-      - 2026-12-09-4564a548.md
+      - 2026-12-13-23c8dd.md
+    id: npm:@2digits/eslint-plugin
+    updated: true
+  - changelogIds:
+      - 2026-12-13-2819ac.md
     id: npm:@2digits/opencode-plugin
     updated: true
   - id: npm:@2digits/oxfmt-config
     updated: false
-  - id: npm:@2digits/oxlint-config
-    updated: false
+  - changelogIds:
+      - 2026-12-13-2fa780.md
+    id: npm:@2digits/oxlint-config
+    updated: true
   - id: npm:@2digits/oxlint-plugin
     updated: false
   - id: npm:@2digits/prettier-config
@@ -43,7 +45,7 @@ core:packages:
   - id: npm:@2digits/tlo-mcp
     updated: false
   - changelogIds:
-      - 2026-12-09-2ecbb9f2.md
+      - 2026-12-13-6bd58f.md
     id: npm:@2digits/tsconfig
     updated: true
 npm:packages:

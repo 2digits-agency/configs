@@ -1,3 +1,9 @@
+## @2digits/oxlint-config@3.7.3
+
+### Update `eslint-plugin-zod` to 5.5.0
+
+Updated `eslint-plugin-zod` to 5.5.0 and left `zod/union-intersection-style` unset so existing projects keep their style.
+
 ## @2digits/oxlint-config@3.7.2
 
 ### Update the Stylistic plugin

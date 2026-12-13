@@ -1,3 +1,9 @@
+## @2digits/eslint-plugin@4.1.5
+
+### Update ESLint to 10.17.0
+
+Updated ESLint to 10.17.0. The shared config also updates Unicorn to 81.0.2 and refreshes rule option types.
+
 ## @2digits/eslint-plugin@4.1.4
 
 ### Update `typescript-eslint`
