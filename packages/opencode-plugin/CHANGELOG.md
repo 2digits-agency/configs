@@ -1,3 +1,9 @@
+## @2digits/opencode-plugin@0.2.69
+
+### Update the PostHog client
+
+Updated `posthog-node` to 6.9.0.
+
 ## @2digits/opencode-plugin@0.2.68
 
 ### Update `posthog-node`

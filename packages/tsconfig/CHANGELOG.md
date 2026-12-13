@@ -1,3 +1,10 @@
+## @2digits/tsconfig@1.2.17
+
+### Enable two new Effect diagnostics
+
+Updated `@effect/tsgo` to 0.78.0. The Effect config now reports `emptySchemaStructInTool` and `noStaticLayerOnService`
+as errors.
+
 ## @2digits/tsconfig@1.2.16
 
 ### Update `@effect/tsgo` to 0.76.2
