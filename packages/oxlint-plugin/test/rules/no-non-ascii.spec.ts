@@ -8,8 +8,11 @@ RuleTester.describe = describe;
 RuleTester.it = it;
 
 const nonBreakingSpace = '\u{A0}';
+
 const zeroWidthJoiner = '\u{200D}';
+
 const emojiSelector = '\u{FE0F}';
+
 const enclosingKeycap = '\u{20E3}';
 
 new RuleTester({ languageOptions: { parserOptions: { lang: 'tsx' } } }).run('no-non-ascii', rules['no-non-ascii'], {
