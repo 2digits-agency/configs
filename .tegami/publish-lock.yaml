@@ -1,22 +1,19 @@
 core:changelogs:
-  - content: "---\npackages:\n  \"@2digits/config-monorepo\":\n    type: patch\n---\n\n### Update the workspace tooling\n\nUpdated pnpm to 12.28.0, `@oxc-node/cli` to 1.0.4 and `renovate` to 45.22.0.\n\n### Drop deprecated pnpm settings\n\nRemoved `cleanupUnusedCatalogs` and `peerDependencyRules` from `pnpm-workspace.yaml`, so pnpm 12.28 no longer warns\nabout settings that pnpm 13 ignores.\n"
-    filename: 2026-12-08-4a22bbd6.md
+  - content: "---\npackages:\n  \"@2digits/config-monorepo\":\n    type: patch\n---\n\n### Update the workspace tooling\n\nUpdated Node.js to 26.15.0, pnpm to 12.29.0, `vite-plus` to 1.10.0, `tsrs` to 7.1.0-rc.2, `knip` to 6.55.0, `renovate`\nto 45.26.0, `@types/node` to 26.6.12 and `@useblacksmith/vitest` to 0.8.5.\n"
+    filename: 2026-12-09-62272d0d.md
     v: 0.0.0
-  - content: "---\npackages:\n  \"@2digits/eslint-config\":\n    type: patch\n---\n\n### Update ESLint plugins\n\nUpdated `@tanstack/eslint-plugin-query` to 5.108.7, `eslint-config-prettier` to 10.2.0, `eslint-plugin-jsdoc` to 65.7.5\nand `typescript-eslint` to 8.75.0.\n"
-    filename: 2026-12-08-3ef54b48.md
+  - content: "---\npackages:\n  \"@2digits/eslint-config\":\n    type: patch\n---\n\n### Update `tailwind-csstree` and require Node.js 26.15.0\n\nUpdated `tailwind-csstree` to 0.4.4. The package's `engines` field and the Node.js version the `n` plugin checks against\nare now 26.15.0.\n"
+    filename: 2026-12-09-6e177234.md
     v: 0.0.0
-  - content: "---\npackages:\n  \"@2digits/eslint-config\":\n    type: patch\n---\n\n### Stop enforcing `cleanupUnusedCatalogs`\n\n`pnpm-workspace.yaml` no longer needs `cleanupUnusedCatalogs: true`. pnpm 12.28 deprecates it and pnpm 13 ignores it;\n`pnpm/yaml-no-unused-catalog-item` already removes unused catalog entries.\n"
-    filename: 2026-12-08-9d71b2e0.md
+  - content: "---\npackages:\n  \"@2digits/opencode-plugin\":\n    type: patch\n---\n\n### Update `posthog-node`\n\nUpdated `posthog-node` to 6.8.4.\n"
+    filename: 2026-12-09-4564a548.md
     v: 0.0.0
-  - content: "---\npackages:\n  \"@2digits/eslint-plugin\":\n    type: patch\n---\n\n### Update `typescript-eslint`\n\nUpdated `@typescript-eslint/scope-manager` and `@typescript-eslint/utils` to 8.75.0.\n"
-    filename: 2026-12-08-c59cff6e.md
-    v: 0.0.0
-  - content: "---\npackages:\n  \"@2digits/opencode-plugin\":\n    type: patch\n---\n\n### Update `posthog-node`\n\nUpdated `posthog-node` to 6.8.2.\n"
-    filename: 2026-12-08-6834a481.md
+  - content: "---\npackages:\n  \"@2digits/tsconfig\":\n    type: patch\n---\n\n### Update `@effect/tsgo` to 0.76.2\n\nThe Effect config now expects `@effect/tsgo` 0.76.2.\n"
+    filename: 2026-12-09-2ecbb9f2.md
     v: 0.0.0
 core:packages:
   - changelogIds:
-      - 2026-12-08-4a22bbd6.md
+      - 2026-12-09-62272d0d.md
     id: npm:@2digits/config-monorepo
     updated: true
   - id: npm:@2digits/cli
@@ -24,16 +21,13 @@ core:packages:
   - id: npm:@2digits/constants
     updated: false
   - changelogIds:
-      - 2026-12-08-3ef54b48.md
-      - 2026-12-08-9d71b2e0.md
+      - 2026-12-09-6e177234.md
     id: npm:@2digits/eslint-config
     updated: true
+  - id: npm:@2digits/eslint-plugin
+    updated: false
   - changelogIds:
-      - 2026-12-08-c59cff6e.md
-    id: npm:@2digits/eslint-plugin
-    updated: true
-  - changelogIds:
-      - 2026-12-08-6834a481.md
+      - 2026-12-09-4564a548.md
     id: npm:@2digits/opencode-plugin
     updated: true
   - id: npm:@2digits/oxfmt-config
@@ -48,8 +42,10 @@ core:packages:
     updated: false
   - id: npm:@2digits/tlo-mcp
     updated: false
-  - id: npm:@2digits/tsconfig
-    updated: false
+  - changelogIds:
+      - 2026-12-09-2ecbb9f2.md
+    id: npm:@2digits/tsconfig
+    updated: true
 npm:packages:
   - id: npm:@2digits/config-monorepo
   - id: npm:@2digits/cli

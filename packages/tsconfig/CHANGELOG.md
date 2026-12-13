@@ -1,3 +1,9 @@
+## @2digits/tsconfig@1.2.16
+
+### Update `@effect/tsgo` to 0.76.2
+
+The Effect config now expects `@effect/tsgo` 0.76.2.
+
 ## @2digits/tsconfig@1.2.15
 
 ### Update `@effect/tsgo` to 0.76.0 and enable `preferEffectNumber`
