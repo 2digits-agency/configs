@@ -1,3 +1,10 @@
+## @2digits/eslint-config@5.13.13
+
+### Update typescript-eslint to 8.76.0
+
+Updated typescript-eslint to 8.76.0, which adds the `allowEnum` option to `ts/strict-boolean-expressions`. The shared
+config also updates the Next.js, JSDoc, Storybook and Turbo plugins.
+
 ## @2digits/eslint-config@5.13.12
 
 ### Update ESLint to 10.17.0
