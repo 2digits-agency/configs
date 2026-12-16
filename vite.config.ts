@@ -1,13 +1,21 @@
 import { defineConfig } from 'vite-plus';
 
-import fmt from './oxfmt.config';
-import lint from './oxlint.config';
-
 const sharedConfigs = ['build:configs'];
 
+// Resolve at runtime so `vp run` can build the config packages before Vite imports them.
+const loadingTasks = process.argv[2] === 'run';
+
+const lint = loadingTasks
+  ? undefined
+  : ((await import(import.meta.resolve('./oxlint.config.ts'))) as typeof import('./oxlint.config'));
+
+const fmt = loadingTasks
+  ? undefined
+  : ((await import(import.meta.resolve('./oxfmt.config.ts'))) as typeof import('./oxfmt.config'));
+
 export default defineConfig({
-  lint,
-  fmt,
+  lint: lint?.default,
+  fmt: fmt?.default,
   run: {
     bail: false,
     tasks: {
