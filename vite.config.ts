@@ -57,7 +57,8 @@ export default defineConfig({
       'lint:pkg:fix': { command: 'manypkg fix', cache: false },
       'format:fix': { dependsOn: sharedConfigs, command: 'vp fmt', cache: false },
 
-      docs: { dependsOn: sharedConfigs, command: 'vp run @2digits/eslint-config#docs' },
+      // The inspector needs the built modules, not the tarballs validated by CI.
+      docs: ['vp run -F @2digits/eslint-config... build --no-attw --no-publint', 'vp run @2digits/eslint-config#docs'],
       'docs:dev': { dependsOn: sharedConfigs, command: 'vp run @2digits/eslint-config#docs:dev', cache: false },
     },
   },
