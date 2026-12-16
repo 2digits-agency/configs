@@ -1,7 +1,9 @@
 {
   "extends": "@2digits/tsconfig/tsconfig.json",
   "compilerOptions": {
-    "types": ["node"]
+    "types": ["node"],
+    "declaration": true,
+    "declarationMap": true
   },
   "include": ["**/*.ts"],
   "exclude": ["dist", "node_modules"]
