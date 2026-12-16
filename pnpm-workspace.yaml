@@ -21,7 +21,6 @@ catalog:
   '@manypkg/cli': 0.25.1
   '@next/eslint-plugin-next': 16.5.2
   '@opencode-ai/plugin': 1.19.6
-  '@oxc-node/cli': 1.0.4
   '@oxlint/plugins': 1.98.0
   '@prettier/plugin-oxc': 0.2.5
   '@prettier/plugin-xml': 3.4.2
@@ -93,7 +92,6 @@ catalog:
   tinyglobby: 0.2.17
   ts-api-utils: 2.5.0
   tsrs: 7.1.0-rc.3
-  turbo: 2.11.16
   typescript-eslint: 8.76.0
   typescript: 7.1.0-beta
   vite-plus: 1.11.0
@@ -116,9 +114,10 @@ overrides:
   safe-buffer: npm:@nolyfill/safe-buffer@1.0.44
   safer-buffer: npm:@nolyfill/safer-buffer@1.0.44
   side-channel: npm:@nolyfill/side-channel@1.0.44
-  vite: 'catalog:'
   # effect-tsgo also patches the tsrs inside vite-plus, so keep it on a supported version.
   vite-plus>tsrs: 'catalog:'
+  vite@*: 'catalog:'
+  vitest@*: 'catalog:'
 
 packageExtensions:
   # The Zod plugin also brings typescript-eslint into the TypeScript 7 Oxlint package.

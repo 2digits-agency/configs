@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { buildGenerationProperties, buildToolSpanProperties, buildTraceProperties } from '../src/capture.js';
 import type { Config, GenerationState, PendingMessage, TraceState } from '../src/types.js';

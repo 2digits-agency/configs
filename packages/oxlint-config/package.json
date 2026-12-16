@@ -37,7 +37,7 @@
     "dev": "vp pack --watch",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "test": "vitest run",
+    "test": "vp test run",
     "types": "tsrs --noEmit"
   },
   "dependencies": {

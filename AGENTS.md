@@ -16,11 +16,11 @@ Single-context: root `GLOSSARY.md` and `docs/adr/`. Before exploring, read `docs
 
 ## Commands
 
-Run tasks through their `package.json` scripts with `vpr <script>`, from the root or from a package directory for
-that package only. Do not run `vp check`, `vp lint`, `vp fmt`, `vp test` or other `vp` task commands directly: they run
-the bundled Vite+ tools instead of this repo's scripts.
+Run `vpr <task>` from the root for workspace tasks in `vite.config.ts` or from a package directory for its scripts.
+Direct commands like `vp check` skip the workspace build and extra checks.
 
-- **Full check**: `vpr check` (test + lint + types + format + knip)
+- **Full check**: `vpr check` builds the workspace and runs the same checks as CI.
+- **Package-local checks**: run `vpr build:configs` from the root after a fresh install or changes to a shared config. Package scripts load the built configs from `dist`.
 - **Build**: `vpr build` | **Test**: `vpr test` | **Types**: `vpr types` | **Lint**: `vpr lint` | **Format**: `vpr format` | **Knip**: `vpr knip`
 - **Single test**: `vpr test path/to/test.ts` from the package directory
 - **Fix**: `vpr lint:fix`, `vpr lint:oxlint:fix` and `vpr format:fix`
@@ -65,7 +65,7 @@ npx opensrc <owner>/<repo>      # GitHub repo (e.g., npx opensrc vercel/ai)
 This repo uses Vite+, which bundles Vitest, Oxlint, Oxfmt and tsdown.
 
 - Import test utilities and config helpers from `vite-plus` (`vite-plus/test`), never from `vite` or `vitest`.
-- Do not install Vitest, Oxlint, Oxfmt or tsdown directly; Vite+ provides them.
+- Use the bundled tools for development. Keep direct dependencies where Blacksmith requires a Vitest peer or a package tests the standalone Oxlint or Oxfmt API.
 
 # Release workflow
 
@@ -171,14 +171,3 @@ Rules:
 - Only tidy unpublished local history unless the user explicitly authorizes changing pushed or shared history.
 
 <!-- gitbutler-agent-setup:end -->
-
-<!-- BEGIN:turborepo-agent-rules -->
-
-# This is NOT the Turborepo you know
-
-Turborepo configuration, task behavior, and CLI commands can vary between installed versions and may differ from your training data. Resolve the `turbo` package from this file's directory or relevant workspace; in monorepos, it may not be visible from the repository root. For example, run `node -p "require.resolve('turbo/package.json')"` from a workspace that depends on `turbo`.
-
-Read `docs/README.md` inside that installed package first, then read the relevant pages from its `docs/` directory before changing Turborepo configuration or commands. Heed deprecation notices. These bundled docs match the installed package version and are available without network access.
-
-This block is written and re-added by `turbo` before repository-scoped commands when an AI agent is detected. In the Turborepo source repository, its template is defined in `crates/turborepo-cli/src/cli/agent_guidance.rs`. Removing the managed block while updates are enabled means a later qualifying invocation will add it again. Set `"agentGuidance": false` in the root `turbo.json` or `turbo.jsonc` to opt out; this does not remove an existing block. Keep the block committed with your work to avoid an uncommitted change on the next agent invocation.
-<!-- END:turborepo-agent-rules -->

@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 import { format as formatOxfmt } from 'oxfmt';
 import { format as formatPrettier } from 'prettier';
-import { describe, it } from 'vitest';
+import { describe, it } from 'vite-plus/test';
 
 import prettierConfig from '@2digits/prettier-config';
 

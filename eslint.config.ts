@@ -1,6 +1,3 @@
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-
 import { twoDigits } from '@2digits/eslint-config';
 
 export default twoDigits({
@@ -19,7 +16,7 @@ export default twoDigits({
       '.agents/skills/',
     ],
     gitIgnore: {
-      cwd: path.dirname(fileURLToPath(import.meta.url)),
+      cwd: import.meta.dirname,
       files: ['.gitignore'],
     },
   },
@@ -30,7 +27,6 @@ export default twoDigits({
   graphql: true,
   tanstackQuery: true,
   tanstackRouter: true,
-  turbo: true,
   drizzle: true,
   ts: { tsconfigRootDir: import.meta.dirname },
   pnpm: true,

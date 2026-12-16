@@ -1,4 +1,3 @@
-import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { tegami } from 'tegami';
@@ -15,7 +14,7 @@ const paper = tegami({
     },
     updateLockFile: true,
   },
-  cwd: path.resolve(fileURLToPath(import.meta.url), '../../'),
+  cwd: fileURLToPath(new URL('..', import.meta.url)),
   plugins: [
     github({
       repo: '2digits-agency/configs',

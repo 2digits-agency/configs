@@ -21,13 +21,13 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "bin": "oxnode ./src/bin.ts",
+    "bin": "vpx ./src/bin.ts",
     "build": "vp pack --minify",
     "dev": "vp pack --watch",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "test": "vitest run",
-    "test:watch": "vitest",
+    "test": "vp test run",
+    "test:watch": "vp test",
     "types": "tsrs --noEmit"
   },
   "dependencies": {
@@ -39,7 +39,6 @@
   "devDependencies": {
     "@2digits/tsconfig": "workspace:*",
     "@effect/vitest": "catalog:",
-    "@oxc-node/cli": "catalog:",
     "@useblacksmith/vitest": "catalog:",
     "publint": "catalog:",
     "tsrs": "catalog:",

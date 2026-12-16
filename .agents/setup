@@ -9,7 +9,7 @@ export VP_HOME="${VP_HOME:-$HOME/.vite-plus}"
 if [[ ! -x "$VP_HOME/bin/vp" || ! -f "$VP_HOME/env" ]]; then
   started_at=$SECONDS
   printf 'Installing Vite+...\n'
-  curl -fsSL https://vite.plus | VP_HOME="$VP_HOME" VP_NODE_MANAGER=yes bash
+  curl --compressed -fsSL https://viteplus.dev/install.sh | VP_HOME="$VP_HOME" VP_NODE_MANAGER=yes bash
   printf 'Installed Vite+ in %ss.\n' "$((SECONDS - started_at))"
 fi
 
@@ -21,12 +21,8 @@ printf 'Installing workspace dependencies...\n'
 vp install --frozen-lockfile
 printf 'Installed workspace dependencies in %ss.\n' "$((SECONDS - started_at))"
 
-# Package-local checks load these configs directly, without Turbo building them first.
+# Package-local checks load the workspace configs from dist.
 started_at=$SECONDS
 printf 'Building workspace tooling configs...\n'
-vpr build \
-  --filter=@2digits/eslint-config \
-  --filter=@2digits/oxlint-config \
-  --filter=@2digits/oxfmt-config \
-  --filter=@2digits/prettier-config
+vpr build:configs
 printf 'Built workspace tooling configs in %ss.\n' "$((SECONDS - started_at))"

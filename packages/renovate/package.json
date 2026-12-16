@@ -10,7 +10,7 @@
   "type": "module",
   "sideEffects": false,
   "scripts": {
-    "build": "oxnode build.ts",
+    "build": "vpx build.ts",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "test": "renovate-config-validator ./default.json ./src/default.json ./src/nolyfill.json --strict",
@@ -18,7 +18,6 @@
   },
   "devDependencies": {
     "@2digits/tsconfig": "workspace:*",
-    "@oxc-node/cli": "catalog:",
     "@types/node": "catalog:",
     "nolyfill": "catalog:",
     "renovate": "catalog:",
