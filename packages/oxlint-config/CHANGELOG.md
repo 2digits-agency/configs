@@ -1,3 +1,13 @@
+## @2digits/oxlint-config@3.7.4
+
+### Map declarations to TypeScript sources
+
+- Fixed declaration maps to reference the original `.ts` files instead of intermediate `.d.ts` files.
+
+### Update Oxlint to 1.98.0 and Oxfmt to 0.83.0
+
+Updated Oxlint and its plugin API to 1.98.0 and Oxfmt to 0.83.0.
+
 ## @2digits/oxlint-config@3.7.3
 
 ### Update `eslint-plugin-zod` to 5.5.0

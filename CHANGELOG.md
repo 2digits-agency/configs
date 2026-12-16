@@ -1,3 +1,9 @@
+## @2digits/config-monorepo@0.1.34
+
+### Run workspace checks with Vite+
+
+- Replaced Turborepo with Vite+ 1.11.0 for workspace builds and checks. `vpr check` now runs the same tasks locally and in CI.
+
 ## @2digits/config-monorepo@0.1.33
 
 ### Update the workspace tooling

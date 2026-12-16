@@ -1,3 +1,9 @@
+## @2digits/prettier-config@4.0.57
+
+### Update Prettier and the PostHog client
+
+Updated Prettier to 3.10.3, `@prettier/plugin-oxc` to 0.2.5 and `posthog-node` to 6.10.1.
+
 ## @2digits/prettier-config@4.0.56
 
 ### Update `prettier` to 3.10.2

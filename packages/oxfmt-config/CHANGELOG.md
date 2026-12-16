@@ -1,3 +1,9 @@
+## @2digits/oxfmt-config@0.3.39
+
+### Update Oxlint to 1.98.0 and Oxfmt to 0.83.0
+
+Updated Oxlint and its plugin API to 1.98.0 and Oxfmt to 0.83.0.
+
 ## @2digits/oxfmt-config@0.3.38
 
 ### Update Oxfmt to 0.82.0

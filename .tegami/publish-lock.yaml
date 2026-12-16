@@ -1,53 +1,63 @@
 core:changelogs:
-  - content: "---\npackages:\n  npm:@2digits/eslint-config:\n    type: patch\n  npm:@2digits/eslint-plugin:\n    type: patch\n---\n\n### Update ESLint to 10.17.0\n\nUpdated ESLint to 10.17.0. The shared config also updates Unicorn to 81.0.2 and refreshes rule option types.\n"
-    filename: 2026-12-13-23c8dd.md
+  - content: "---\npackages:\n  npm:@2digits/config-monorepo:\n    type: patch\n---\n\n### Run workspace checks with Vite+\n\n- Replaced Turborepo with Vite+ 1.11.0 for workspace builds and checks. `vpr check` now runs the same tasks locally and in CI.\n"
+    filename: 2026-12-16-5e17ca.md
     v: 0.0.0
-  - content: "---\npackages:\n  npm:@2digits/opencode-plugin:\n    type: patch\n---\n\n### Update the PostHog client\n\nUpdated `posthog-node` to 6.9.0.\n"
-    filename: 2026-12-13-2819ac.md
+  - content: "---\npackages:\n  npm:@2digits/eslint-config:\n    type: patch\n  npm:@2digits/eslint-plugin:\n    type: patch\n---\n\n### Update typescript-eslint to 8.76.0\n\nUpdated typescript-eslint to 8.76.0, which adds the `allowEnum` option to `ts/strict-boolean-expressions`. The shared\nconfig also updates the Next.js, JSDoc, Storybook and Turbo plugins.\n"
+    filename: 2026-12-16-7d41a2.md
     v: 0.0.0
-  - content: "---\npackages:\n  npm:@2digits/oxlint-config:\n    type: patch\n---\n\n### Update `eslint-plugin-zod` to 5.5.0\n\nUpdated `eslint-plugin-zod` to 5.5.0 and left `zod/union-intersection-style` unset so existing projects keep their style.\n"
-    filename: 2026-12-13-2fa780.md
+  - content: "---\npackages:\n  npm:@2digits/prettier-config:\n    type: patch\n  npm:@2digits/opencode-plugin:\n    type: patch\n---\n\n### Update Prettier and the PostHog client\n\nUpdated Prettier to 3.10.3, `@prettier/plugin-oxc` to 0.2.5 and `posthog-node` to 6.10.1.\n"
+    filename: 2026-12-16-c52f08.md
     v: 0.0.0
-  - content: "---\npackages:\n  npm:@2digits/tsconfig:\n    type: patch\n---\n\n### Enable two new Effect diagnostics\n\nUpdated `@effect/tsgo` to 0.78.0. The Effect config now reports `emptySchemaStructInTool` and `noStaticLayerOnService`\nas errors.\n"
-    filename: 2026-12-13-6bd58f.md
+  - content: "---\npackages:\n  npm:@2digits/oxlint-config:\n    type: patch\n  npm:@2digits/oxlint-plugin:\n    type: patch\n  npm:@2digits/oxfmt-config:\n    type: patch\n---\n\n### Update Oxlint to 1.98.0 and Oxfmt to 0.83.0\n\nUpdated Oxlint and its plugin API to 1.98.0 and Oxfmt to 0.83.0.\n"
+    filename: 2026-12-16-a93c5e.md
+    v: 0.0.0
+  - content: "---\npackages:\n  npm:@2digits/oxlint-config:\n    type: patch\n---\n\n### Map declarations to TypeScript sources\n\n- Fixed declaration maps to reference the original `.ts` files instead of intermediate `.d.ts` files.\n"
+    filename: 2026-12-16-a603cd.md
     v: 0.0.0
 core:packages:
-  - id: npm:@2digits/config-monorepo
-    updated: false
+  - changelogIds:
+      - 2026-12-16-5e17ca.md
+    id: npm:@2digits/config-monorepo
+    updated: true
   - id: npm:@2digits/cli
     updated: false
   - id: npm:@2digits/constants
     updated: false
   - changelogIds:
-      - 2026-12-13-23c8dd.md
+      - 2026-12-16-7d41a2.md
     id: npm:@2digits/eslint-config
     updated: true
   - changelogIds:
-      - 2026-12-13-23c8dd.md
+      - 2026-12-16-7d41a2.md
     id: npm:@2digits/eslint-plugin
     updated: true
   - changelogIds:
-      - 2026-12-13-2819ac.md
+      - 2026-12-16-c52f08.md
     id: npm:@2digits/opencode-plugin
     updated: true
-  - id: npm:@2digits/oxfmt-config
-    updated: false
   - changelogIds:
-      - 2026-12-13-2fa780.md
+      - 2026-12-16-a93c5e.md
+    id: npm:@2digits/oxfmt-config
+    updated: true
+  - changelogIds:
+      - 2026-12-16-a603cd.md
+      - 2026-12-16-a93c5e.md
     id: npm:@2digits/oxlint-config
     updated: true
-  - id: npm:@2digits/oxlint-plugin
-    updated: false
-  - id: npm:@2digits/prettier-config
-    updated: false
+  - changelogIds:
+      - 2026-12-16-a93c5e.md
+    id: npm:@2digits/oxlint-plugin
+    updated: true
+  - changelogIds:
+      - 2026-12-16-c52f08.md
+    id: npm:@2digits/prettier-config
+    updated: true
   - id: npm:@2digits/renovate-config
     updated: false
   - id: npm:@2digits/tlo-mcp
     updated: false
-  - changelogIds:
-      - 2026-12-13-6bd58f.md
-    id: npm:@2digits/tsconfig
-    updated: true
+  - id: npm:@2digits/tsconfig
+    updated: false
 npm:packages:
   - id: npm:@2digits/config-monorepo
   - id: npm:@2digits/cli
