@@ -28,8 +28,8 @@
     "dev": "vp pack --watch",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "test": "vitest run",
-    "test:watch": "vitest",
+    "test": "vp test run",
+    "test:watch": "vp test",
     "types": "tsrs --noEmit"
   },
   "dependencies": {

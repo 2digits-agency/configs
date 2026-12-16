@@ -617,11 +617,11 @@ describe('oxlint config', () => {
 
   it('warns about text glyphs when the rule is enabled', () => {
     withTemporaryProject(glyphProject("{ '2digits/no-non-ascii': 'warn' }"), (directory) => {
-      const { status, output } = runOxlint(directory, 'example.mjs');
+      const { status, output } = runOxlint(directory, '--format=json', 'example.mjs');
 
       expect(status, output).toBe(0);
 
-      expect(output).toContain('Found 1 warning and 0 errors.');
+      expect(JSON.parse(output)).toMatchObject({ diagnostics: [{ severity: 'warning' }] });
 
       expect(output).toContain('Unexpected symbol or emoji (U+2026).');
 

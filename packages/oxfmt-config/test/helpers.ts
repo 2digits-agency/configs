@@ -2,7 +2,7 @@ import path from 'node:path';
 
 import { format as formatOxfmt } from 'oxfmt';
 import { format as formatPrettier } from 'prettier';
-import { expect } from 'vitest';
+import { expect } from 'vite-plus/test';
 
 import prettierConfig from '@2digits/prettier-config';
 

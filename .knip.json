@@ -1,10 +1,16 @@
 {
   "$schema": "./node_modules/knip/schema.json",
   "ignore": ["mise.local.toml"],
-  "ignoreDependencies": ["vite", "@arethetypeswrong/core", "publint", "@typescript/native-preview", "tsrs"],
+  "ignoreDependencies": ["vite", "@arethetypeswrong/core", "publint", "@typescript/native-preview"],
   "tsdown": { "config": "vite.config.ts" },
   "vitest": { "config": ["vite.config.ts"] },
   "workspaces": {
+    ".": {
+      "entry": ["scripts/tegami.mts"]
+    },
+    "packages/renovate": {
+      "entry": ["build.ts"]
+    },
     "packages/eslint-config": {
       "ignore": ["fixtures/**"],
       "ignoreDependencies": ["react", "@types/react"]

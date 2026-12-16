@@ -1,4 +1,3 @@
-/* eslint-disable turbo/no-undeclared-env-vars */
 import type { PluginInput } from '@opencode-ai/plugin';
 
 import { DEFAULT_HOST, DEFAULT_MAX_ATTRIBUTE_LENGTH, DEFAULT_SESSION_WINDOW_MINUTES, LIB_NAME } from './constants.js';

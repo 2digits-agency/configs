@@ -37,20 +37,5 @@ jobs:
           node-version-file: package.json
           cache: true
 
-      - name: 🧱 Build
-        run: vp run build
-
-      - name: 🏷️ Type-check
-        run: vp run types
-
-      - name: 🧪 Test
-        run: vp run test
-
-      - name: 🔍 Lint
-        run: vp run lint
-
-      - name: 🪄 Format
-        run: vp run format
-
-      - name: ✂️ Knip
-        run: vp run knip
+      - name: 🧱 Build and check workspace
+        run: vp run check

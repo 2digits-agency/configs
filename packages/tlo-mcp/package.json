@@ -23,8 +23,8 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "run": "vp run build && node ./dist/bin.mjs",
-    "test": "vitest run",
-    "test:watch": "vitest",
+    "test": "vp test run",
+    "test:watch": "vp test",
     "types": "tsrs --noEmit"
   },
   "dependencies": {
