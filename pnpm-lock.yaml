@@ -364,8 +364,8 @@ catalogs:
       specifier: 1.5.1
       version: 1.5.1
     eslint-plugin-turbo:
-      specifier: 2.11.16
-      version: 2.11.16
+      specifier: 2.11.17
+      version: 2.11.17
     eslint-plugin-unicorn:
       specifier: 81.0.2
       version: 81.0.2
@@ -740,7 +740,7 @@ importers:
         version: 1.5.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       eslint-plugin-turbo:
         specifier: 'catalog:'
-        version: 2.11.16(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(turbo@2.11.16)
+        version: 2.11.17(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(turbo@2.11.16)
       eslint-plugin-unicorn:
         specifier: 'catalog:'
         version: 81.0.2(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(typescript@6.0.3)
@@ -4988,8 +4988,8 @@ packages:
     peerDependencies:
       eslint: '>=9.38.0'
 
-  eslint-plugin-turbo@2.11.16:
-    resolution: {integrity: sha512-VQli+fRveg27JTcP9ubFNHOg+iQsLXGEiSw3YVf/wA5PFlAR+Num/wGvuc5+4OEUZXI/rAaEo8BCjkEH+gP4YA==}
+  eslint-plugin-turbo@2.11.17:
+    resolution: {integrity: sha512-3KBEdMcDRiv73imnoSkpXmy0Z0icrdFi0cF5WgGUiItEkoiQcYlnVWLdfwdxYxtHRRblZ07zv7PihWwPIGKiwA==}
     peerDependencies:
       eslint: '>6.6.0'
       turbo: '>2.0.0'
@@ -5326,6 +5326,7 @@ packages:
   glob@13.0.7:
     resolution: {integrity: sha512-wfsFgXQ8A3SEI9XGf7Nl3Y9l7ffSrGh7SUCT7vU/2CzYPep9kjxAn1S40F9OPKxAMGCVl7HtNlJhrCJUeUq83g==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@14.0.8:
     resolution: {integrity: sha512-w68coPgTFGTQL94gtdcEn5pStLRCySYfa4ixIAjvGPBt5mAsLGc4idY61sWUiy8SO3EfZ10UPzAgcnSikzYh7g==}
@@ -11483,7 +11484,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-plugin-turbo@2.11.16(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(turbo@2.11.16):
+  eslint-plugin-turbo@2.11.17(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(turbo@2.11.16):
     dependencies:
       dotenv: 16.0.3
       turbo: 2.11.16
