@@ -334,8 +334,8 @@ catalogs:
       specifier: 0.5.0
       version: 0.5.0
     eslint-plugin-jsdoc:
-      specifier: 65.8.4
-      version: 65.8.4
+      specifier: 65.8.8
+      version: 65.8.8
     eslint-plugin-jsonc:
       specifier: 3.4.2
       version: 3.4.2
@@ -710,7 +710,7 @@ importers:
         version: 0.5.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       eslint-plugin-jsdoc:
         specifier: 'catalog:'
-        version: 65.8.4(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0-rc.3)(typescript@6.0.3)
+        version: 65.8.8(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0-rc.3)(typescript@6.0.3)
       eslint-plugin-jsonc:
         specifier: 'catalog:'
         version: 3.4.2(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
@@ -1668,8 +1668,8 @@ packages:
     resolution: {integrity: sha512-K8M2b2ixqOiF5B+qYJIWIznFtvbD8biX2mj31pXmXAaTRUUd2x6anAFZk4GVGXz7sX9tOkx+z6TaQc/paeVCeg==}
     engines: {node: ^22.16.0 || >=24.0.0}
 
-  '@es-joy/jsdoccomment@1.2.11':
-    resolution: {integrity: sha512-uvX3jZu6b31M7Qhzi3AufzuGze4X59cf6BkzILr49v9h58TNpC1ZcT8uTNMQEg/RiP43Q96NX9yoEJ2W1W5qnA==}
+  '@es-joy/jsdoccomment@1.2.13':
+    resolution: {integrity: sha512-5wMja1UDaHCqdUTmHL0lkubv5EckS78v3ECwqqI3jE86Erc25IU1CoxdabPvNbog2kzNFdZp7c8sGHocs/ImCQ==}
     engines: {node: ^22.22.2 || >=24.15.0}
 
   '@es-joy/resolve.exports@1.2.0':
@@ -4855,8 +4855,8 @@ packages:
     peerDependencies:
       eslint: ^9.5.0 || ^10.0.0
 
-  eslint-plugin-jsdoc@65.8.4:
-    resolution: {integrity: sha512-J/0t/DDvpHzmTfwcgmMU3LPolmcP7ohRaBN3Jbcv2ga4jNVt8dSu2UmXohQTrh46HV8AKugY395mLXNrU1Avag==}
+  eslint-plugin-jsdoc@65.8.8:
+    resolution: {integrity: sha512-7IWXZf90AKijRn4xz4VMzi0hO8mXDgriXbtPet6sfcxz01NBYNUHEbTYd5DmY4dTHqHKH1DqR/OwxUEHTWW9aQ==}
     engines: {node: ^22.22.2 || >=24.15.0}
     peerDependencies:
       eslint: ^7.0.0 || ^8.0.0 || ^9.0.0 || ^10.0.0
@@ -5326,6 +5326,7 @@ packages:
   glob@13.0.7:
     resolution: {integrity: sha512-wfsFgXQ8A3SEI9XGf7Nl3Y9l7ffSrGh7SUCT7vU/2CzYPep9kjxAn1S40F9OPKxAMGCVl7HtNlJhrCJUeUq83g==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@14.0.8:
     resolution: {integrity: sha512-w68coPgTFGTQL94gtdcEn5pStLRCySYfa4ixIAjvGPBt5mAsLGc4idY61sWUiy8SO3EfZ10UPzAgcnSikzYh7g==}
@@ -8360,7 +8361,7 @@ snapshots:
     dependencies:
       '@es-joy/estraverse': 7.1.1
       '@es-joy/esutils': 3.0.0
-      '@es-joy/jsdoccomment': 1.2.11
+      '@es-joy/jsdoccomment': 1.2.13
       '@types/estree': 1.0.11
       esprima: 4.0.1
       optionator: 0.9.4
@@ -8373,7 +8374,7 @@ snapshots:
     dependencies:
       '@types/estree': 1.0.11
 
-  '@es-joy/jsdoccomment@1.2.11':
+  '@es-joy/jsdoccomment@1.2.13':
     dependencies:
       '@types/estree': 1.0.11
       '@typescript-eslint/types': 8.76.0
@@ -11221,10 +11222,10 @@ snapshots:
       uncase: 0.3.0
       yaml-eslint-parser: 2.1.0
 
-  eslint-plugin-jsdoc@65.8.4(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0-rc.3)(typescript@6.0.3):
+  eslint-plugin-jsdoc@65.8.8(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0-rc.3)(typescript@6.0.3):
     dependencies:
       '@es-joy/escodegen': 5.0.1
-      '@es-joy/jsdoccomment': 1.2.11
+      '@es-joy/jsdoccomment': 1.2.13
       '@es-joy/resolve.exports': 1.2.0
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0-rc.3)(typescript@6.0.3)
       are-docs-informative: 0.1.2
