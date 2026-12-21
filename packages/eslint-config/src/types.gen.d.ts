@@ -12489,6 +12489,8 @@ type JsdocTypeFormatting = []|[{
   
   genericDot?: boolean
   
+  ignoreMultilineTuples?: boolean
+  
   keyValuePostColonSpacing?: string
   
   keyValuePostKeySpacing?: string
@@ -18566,7 +18568,7 @@ type ZodConsistentImport = []|[{
 // ----- zod/consistent-import-source -----
 type ZodConsistentImportSource = []|[{
   
-  sources?: [("zod" | "zod/v4" | "zod/v3"), ...(("zod" | "zod/v4" | "zod/v3"))[]]
+  sources?: [string, ...(string)[]]
 }]
 // ----- zod/consistent-object-property-key-style -----
 type ZodConsistentObjectPropertyKeyStyle = []|[{
