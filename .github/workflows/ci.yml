@@ -24,6 +24,10 @@ jobs:
     name: ⚗️ Lint, typecheck and format
     runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 15
+    permissions:
+      contents: read
+      # Uploads to the Vite+ remote cache authenticate with GitHub OIDC.
+      id-token: write
     env:
       FORCE_COLOR: 1
 
@@ -36,6 +40,9 @@ jobs:
         with:
           node-version-file: package.json
           cache: true
+
+      - name: 🛰️ Connect Vite+ remote cache
+        uses: ./.github/actions/vp-remote-cache
 
       - name: 🧱 Build and check workspace
         run: vp run check

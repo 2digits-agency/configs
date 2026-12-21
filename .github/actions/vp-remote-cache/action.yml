@@ -1,0 +1,41 @@
+name: Vite+ remote cache
+description: >-
+  Connects `vp run` in this job to the 2DIGITS Vite+ remote cache
+  (https://github.com/2digits-agency/vite-plus-remote-cache). Every job reads the cache of its own
+  repository. Pushes to the default branch also upload when the job has `id-token: write`. Run it
+  after installing dependencies, because later steps see the job's token in their environment.
+
+inputs:
+  github-token:
+    description: Token that can read this repository. The cache server checks reads with it.
+    default: ${{ github.token }}
+  url:
+    description: Origin of the cache server.
+    default: https://vp-remote-cache.2digits.workers.dev
+
+runs:
+  using: composite
+  steps:
+    - name: Connect to the Vite+ remote cache
+      shell: bash
+      env:
+        DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        ORIGIN: ${{ inputs.url }}
+        TOKEN: ${{ inputs.github-token }}
+      run: |
+        # The server names a repository's namespace the same way.
+        namespace=$(printf '%s' "${GITHUB_REPOSITORY#*/}" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9-]+/-/g; s/^-+//; s/-+$//' | cut -c1-63)
+        mode=read
+        if [ "$GITHUB_EVENT_NAME" = push ] && [ -n "$DEFAULT_BRANCH" ] && [ "$GITHUB_REF" = "refs/heads/$DEFAULT_BRANCH" ]; then
+          if [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ]; then
+            mode=read-write
+          else
+            echo "::warning::Grant this job id-token: write to upload to the Vite+ remote cache."
+          fi
+        fi
+        {
+          echo "VP_REMOTE_CACHE_URL=$ORIGIN/projects/$namespace"
+          echo "VP_REMOTE_CACHE=$mode"
+          echo "VP_REMOTE_CACHE_HEADER_X_GITHUB_TOKEN=$TOKEN"
+        } >> "$GITHUB_ENV"
+        echo "Vite+ remote cache: $ORIGIN/projects/$namespace ($mode)"
