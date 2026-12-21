@@ -1,3 +1,10 @@
+## @2digits/tsconfig@1.2.18
+
+### Enable two new Effect diagnostics
+
+Updated `@effect/tsgo` to 0.79.0, which supports TypeScript 7.1.2. The Effect config now reports
+`optionMatchBooleanToPredicate` and `optionMatchToCombinator` as errors.
+
 ## @2digits/tsconfig@1.2.17
 
 ### Enable two new Effect diagnostics

@@ -1,3 +1,9 @@
+## @2digits/opencode-plugin@0.2.71
+
+### Update the PostHog client
+
+Updated `posthog-node` to 6.13.2.
+
 ## @2digits/opencode-plugin@0.2.70
 
 ### Update Prettier and the PostHog client
