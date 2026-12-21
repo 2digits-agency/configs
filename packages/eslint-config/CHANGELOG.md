@@ -1,3 +1,10 @@
+## @2digits/eslint-config@5.13.14
+
+### Update the ESLint plugins and Node.js
+
+Updated `@eslint/markdown` to 9.1.0, JSDoc to 65.9.0, Zod to 5.6.2, Storybook to 11.0.7, Turbo to 2.11.17, the Next.js
+plugin to 16.5.3 and the TanStack Query plugin to 5.108.9. The package now requires Node.js 26.15.1.
+
 ## @2digits/eslint-config@5.13.13
 
 ### Update typescript-eslint to 8.76.0

@@ -1,3 +1,10 @@
+## @2digits/oxlint-config@3.7.5
+
+### Update oxlint-tsgolint to 7.1.2000
+
+Updated `oxlint-tsgolint` to 7.1.2000, which fixes false reports in several type-aware rules. The shared config also
+uses `eslint-plugin-zod` 5.6.2.
+
 ## @2digits/oxlint-config@3.7.4
 
 ### Map declarations to TypeScript sources
